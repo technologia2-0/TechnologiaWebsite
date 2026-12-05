@@ -89,9 +89,9 @@ export default async function AdminOverviewPage() {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#303030] pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#26372C] pb-6">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#C62828]">
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#00C853]">
             TECHNOLOGIA 2.0 • CENTRAL COMMAND
           </p>
           <h1 className="mt-1 font-[family-name:var(--font-space-grotesk)] text-3xl font-black text-white">
@@ -101,13 +101,13 @@ export default async function AdminOverviewPage() {
         <div className="flex flex-wrap gap-2">
           <Link
             href="/admin/analytics"
-            className="rounded-xl border border-[#303030] bg-[#151515] px-4 py-2 text-xs font-semibold text-white hover:border-[#C62828]"
+            className="rounded-xl border border-[#26372C] bg-[#0A120D] px-4 py-2 text-xs font-semibold text-white hover:border-[#00C853]"
           >
             Interactive Analytics →
           </Link>
           <Link
             href="/admin/reports"
-            className="rounded-xl bg-[#C62828] px-4 py-2 text-xs font-semibold text-white hover:bg-[#A61E1E]"
+            className="rounded-xl bg-[#00C853] px-4 py-2 text-xs font-semibold text-white hover:bg-[#00A85E]"
           >
             Download Reports →
           </Link>
@@ -122,11 +122,11 @@ export default async function AdminOverviewPage() {
             <Link
               key={kpi.label}
               href={kpi.href}
-              className="rounded-2xl border border-[#303030] bg-[#1D1D1D] p-4 hover:border-[#C62828]/60 transition-colors"
+              className="rounded-2xl border border-[#26372C] bg-[#101B14] p-4 hover:border-[#00C853]/60 transition-colors"
             >
-              <div className="flex items-center justify-between text-[#A1A1AA]">
+              <div className="flex items-center justify-between text-[#A3ADA5]">
                 <span className="text-[11px] font-semibold">{kpi.label}</span>
-                <Icon className="h-4 w-4 text-[#C62828]" />
+                <Icon className="h-4 w-4 text-[#00C853]" />
               </div>
               <p className="mt-2 font-mono text-2xl font-black text-white">{kpi.value}</p>
             </Link>
@@ -136,15 +136,15 @@ export default async function AdminOverviewPage() {
 
       {/* Breakdown Rows */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="rounded-2xl border border-[#303030] bg-[#1D1D1D] p-6 space-y-4">
+        <div className="rounded-2xl border border-[#26372C] bg-[#101B14] p-6 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-bold text-white">Registrations by Event</h2>
-            <Link href="/admin/events" className="text-xs text-[#C62828] hover:underline">
+            <Link href="/admin/events" className="text-xs text-[#00C853] hover:underline">
               Manage Events →
             </Link>
           </div>
           {regsByEvent.size === 0 ? (
-            <p className="text-sm text-[#A1A1AA]">No registrations recorded in the database yet.</p>
+            <p className="text-sm text-[#A3ADA5]">No registrations recorded in the database yet.</p>
           ) : (
             <div className="space-y-3">
               {Array.from(regsByEvent.entries()).map(([title, count]) => {
@@ -153,12 +153,12 @@ export default async function AdminOverviewPage() {
                   <div key={title} className="space-y-1">
                     <div className="flex justify-between text-xs">
                       <span className="font-semibold text-white">{title}</span>
-                      <span className="font-mono text-[#A1A1AA]">
+                      <span className="font-mono text-[#A3ADA5]">
                         {count} ({pct}%)
                       </span>
                     </div>
-                    <div className="h-2 rounded-full bg-[#151515] overflow-hidden">
-                      <div className="h-full bg-[#C62828]" style={{ width: `${pct}%` }} />
+                    <div className="h-2 rounded-full bg-[#0A120D] overflow-hidden">
+                      <div className="h-full bg-[#00C853]" style={{ width: `${pct}%` }} />
                     </div>
                   </div>
                 );
@@ -167,20 +167,20 @@ export default async function AdminOverviewPage() {
           )}
         </div>
 
-        <div className="rounded-2xl border border-[#303030] bg-[#1D1D1D] p-6 space-y-4">
+        <div className="rounded-2xl border border-[#26372C] bg-[#101B14] p-6 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-bold text-white">Department-wise Registrations</h2>
-            <Link href="/admin/students" className="text-xs text-[#C62828] hover:underline">
+            <Link href="/admin/students" className="text-xs text-[#00C853] hover:underline">
               Student Directory →
             </Link>
           </div>
           {regsByDept.size === 0 ? (
-            <p className="text-sm text-[#A1A1AA]">No departmental registration data yet.</p>
+            <p className="text-sm text-[#A3ADA5]">No departmental registration data yet.</p>
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {Array.from(regsByDept.entries()).map(([dept, count]) => (
-                <div key={dept} className="rounded-xl border border-[#303030] bg-[#151515] p-3.5">
-                  <p className="text-xs font-bold text-[#C62828]">{dept}</p>
+                <div key={dept} className="rounded-xl border border-[#26372C] bg-[#0A120D] p-3.5">
+                  <p className="text-xs font-bold text-[#00C853]">{dept}</p>
                   <p className="mt-1 font-mono text-2xl font-extrabold text-white">{count}</p>
                 </div>
               ))}
@@ -191,29 +191,29 @@ export default async function AdminOverviewPage() {
 
       {/* Recent Activities + Upcoming Schedule */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="rounded-2xl border border-[#303030] bg-[#1D1D1D] p-6 space-y-4">
+        <div className="rounded-2xl border border-[#26372C] bg-[#101B14] p-6 space-y-4">
           <h2 className="text-lg font-bold text-white flex items-center gap-2">
-            <Activity className="h-5 w-5 text-[#C62828]" /> Recent Audited Activities
+            <Activity className="h-5 w-5 text-[#00C853]" /> Recent Audited Activities
           </h2>
           {!auditLogs || auditLogs.length === 0 ? (
-            <p className="text-sm text-[#A1A1AA]">No audited activities logged yet.</p>
+            <p className="text-sm text-[#A3ADA5]">No audited activities logged yet.</p>
           ) : (
             <div className="space-y-2.5">
               {auditLogs.map((log) => (
                 <div
                   key={log.id}
-                  className="flex items-center justify-between rounded-xl border border-[#303030] bg-[#151515] px-4 py-2.5 text-xs"
+                  className="flex items-center justify-between rounded-xl border border-[#26372C] bg-[#0A120D] px-4 py-2.5 text-xs"
                 >
                   <div>
                     <Badge variant="outline" className="mr-2 font-mono">
                       {log.action}
                     </Badge>
                     <span className="text-zinc-300">{log.entity}</span>
-                    <span className="text-[#71717A] ml-2">
+                    <span className="text-[#6E7A72] ml-2">
                       by {(log.profiles as { full_name?: string } | null)?.full_name || "System"}
                     </span>
                   </div>
-                  <span className="text-[#71717A]">
+                  <span className="text-[#6E7A72]">
                     {new Date(log.created_at).toLocaleTimeString()}
                   </span>
                 </div>
@@ -222,17 +222,17 @@ export default async function AdminOverviewPage() {
           )}
         </div>
 
-        <div className="rounded-2xl border border-[#303030] bg-[#1D1D1D] p-6 space-y-4">
+        <div className="rounded-2xl border border-[#26372C] bg-[#101B14] p-6 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-bold text-white flex items-center gap-2">
-              <Clock className="h-5 w-5 text-[#C62828]" /> Upcoming Schedule
+              <Clock className="h-5 w-5 text-[#00C853]" /> Upcoming Schedule
             </h2>
-            <Link href="/admin/schedule" className="text-xs text-[#C62828] hover:underline flex items-center gap-1">
+            <Link href="/admin/schedule" className="text-xs text-[#00C853] hover:underline flex items-center gap-1">
               Edit <ArrowRight className="h-3 w-3" />
             </Link>
           </div>
           {!schedules || schedules.length === 0 ? (
-            <p className="text-sm text-[#A1A1AA]">
+            <p className="text-sm text-[#A3ADA5]">
               No schedule slots created yet. Add slots in /admin/schedule.
             </p>
           ) : (
@@ -240,15 +240,15 @@ export default async function AdminOverviewPage() {
               {schedules.map((s) => (
                 <div
                   key={s.id}
-                  className="flex items-center justify-between rounded-xl border border-[#303030] bg-[#151515] px-4 py-2.5 text-xs"
+                  className="flex items-center justify-between rounded-xl border border-[#26372C] bg-[#0A120D] px-4 py-2.5 text-xs"
                 >
                   <div>
                     <p className="font-bold text-white">{s.title}</p>
-                    <p className="text-[#A1A1AA]">{s.venue}</p>
+                    <p className="text-[#A3ADA5]">{s.venue}</p>
                   </div>
                   <div className="text-right font-mono text-zinc-300">
                     <div>{s.schedule_date}</div>
-                    <div className="text-[#C62828]">{s.start_time}</div>
+                    <div className="text-[#00C853]">{s.start_time}</div>
                   </div>
                 </div>
               ))}

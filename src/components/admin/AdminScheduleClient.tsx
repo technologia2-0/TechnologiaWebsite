@@ -71,11 +71,11 @@ export function AdminScheduleClient({
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-[#303030] pb-6">
+      <div className="border-b border-[#26372C] pb-6">
         <h1 className="font-[family-name:var(--font-space-grotesk)] text-3xl font-black text-white">
           Schedule Management
         </h1>
-        <p className="text-sm text-[#A1A1AA]">
+        <p className="text-sm text-[#A3ADA5]">
           Central timetable synced to /schedule and /dashboard/schedule, with automatic participant alerts.
         </p>
       </div>
@@ -83,7 +83,7 @@ export function AdminScheduleClient({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         <form
           onSubmit={handleSubmit}
-          className="lg:col-span-5 rounded-2xl border border-[#303030] bg-[#1D1D1D] p-6 space-y-4"
+          className="lg:col-span-5 rounded-2xl border border-[#26372C] bg-[#101B14] p-6 space-y-4"
         >
           <h2 className="text-lg font-bold text-white">
             {editId ? "Edit Schedule Slot" : "Add Schedule Slot"}
@@ -91,7 +91,7 @@ export function AdminScheduleClient({
           {error && <ErrorBanner message={error} />}
 
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-[#A1A1AA]">Linked Event</label>
+            <label className="text-xs font-semibold text-[#A3ADA5]">Linked Event</label>
             <Select
               value={eventId}
               onChange={(e) => {
@@ -155,24 +155,24 @@ export function AdminScheduleClient({
           {schedules.map((s) => (
             <div
               key={s.id}
-              className="flex items-center justify-between gap-4 rounded-2xl border border-[#303030] bg-[#1D1D1D] p-4 text-xs"
+              className="flex items-center justify-between gap-4 rounded-2xl border border-[#26372C] bg-[#101B14] p-4 text-xs"
             >
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <Badge variant="crimson">Day {s.day_number}</Badge>
+                  <Badge variant="emerald">Day {s.day_number}</Badge>
                   <span className="font-mono text-zinc-300">
                     {s.schedule_date} • {s.start_time}{s.end_time ? `–${s.end_time}` : ""}
                   </span>
                   <Badge variant="outline" className="capitalize">{s.status}</Badge>
                 </div>
                 <p className="text-sm font-bold text-white">{s.title}</p>
-                <p className="text-[#A1A1AA]">{s.venue} {s.coordinator_name ? `• ${s.coordinator_name}` : ""}</p>
+                <p className="text-[#A3ADA5]">{s.venue} {s.coordinator_name ? `• ${s.coordinator_name}` : ""}</p>
               </div>
               <div className="flex gap-2">
                 <button type="button" onClick={() => loadForEdit(s)} className="text-zinc-300 hover:text-white">
                   <Edit3 className="h-4 w-4" />
                 </button>
-                <button type="button" onClick={() => deleteScheduleAction(s.id)} className="text-red-400 hover:text-red-300">
+                <button type="button" onClick={() => deleteScheduleAction(s.id)} className="text-amber-400 hover:text-amber-200">
                   <Trash2 className="h-4 w-4" />
                 </button>
               </div>

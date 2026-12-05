@@ -38,12 +38,12 @@ export function NotificationsClient({ items }: { items: StudentNotificationItem[
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#303030] pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#26372C] pb-6">
         <div>
           <h1 className="font-[family-name:var(--font-space-grotesk)] text-3xl font-black text-white">
             Notifications
           </h1>
-          <p className="text-sm text-[#A1A1AA]">
+          <p className="text-sm text-[#A3ADA5]">
             {unreadCount} unread alert{unreadCount === 1 ? "" : "s"} across your events & announcements.
           </p>
         </div>
@@ -68,8 +68,8 @@ export function NotificationsClient({ items }: { items: StudentNotificationItem[
               key={item.recipientId}
               className={`rounded-2xl border p-5 transition-colors ${
                 item.isRead
-                  ? "border-[#303030] bg-[#151515]"
-                  : "border-[#C62828]/60 bg-[#1D1D1D] crimson-glow-border"
+                  ? "border-[#26372C] bg-[#0A120D]"
+                  : "border-[#00C853]/60 bg-[#101B14] emerald-glow-border"
               }`}
             >
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
@@ -78,7 +78,7 @@ export function NotificationsClient({ items }: { items: StudentNotificationItem[
                     <Badge
                       variant={
                         item.type === "urgent"
-                          ? "crimson"
+                          ? "emerald"
                           : item.type === "success"
                           ? "success"
                           : "default"
@@ -87,13 +87,13 @@ export function NotificationsClient({ items }: { items: StudentNotificationItem[
                     >
                       {item.type}
                     </Badge>
-                    {!item.isRead && <Badge variant="crimson">Unread</Badge>}
-                    <span className="text-xs text-[#71717A]">
+                    {!item.isRead && <Badge variant="emerald">Unread</Badge>}
+                    <span className="text-xs text-[#6E7A72]">
                       {new Date(item.createdAt).toLocaleString()}
                     </span>
                   </div>
                   <h2 className="text-base font-bold text-white">{item.title}</h2>
-                  <p className="text-sm text-[#A1A1AA] leading-relaxed">{item.message}</p>
+                  <p className="text-sm text-[#A3ADA5] leading-relaxed">{item.message}</p>
                 </div>
 
                 {!item.isRead && (

@@ -9,7 +9,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       <input
         type={type}
         className={cn(
-          "flex h-10 w-full rounded-xl border border-[#303030] bg-[#151515] px-3.5 py-2 text-sm text-white placeholder:text-[#71717A] transition-colors focus-visible:outline-none focus-visible:border-[#C62828] focus-visible:ring-1 focus-visible:ring-[#C62828] disabled:cursor-not-allowed disabled:opacity-50",
+          "flex h-10 w-full rounded-xl border border-[#26372C] bg-[#0A120D] px-3.5 py-2 text-sm text-[#F5F7F5] placeholder:text-[#6E7A72] transition-colors focus-visible:outline-none focus-visible:border-[#00C853] focus-visible:ring-1 focus-visible:ring-[#00C853] disabled:cursor-not-allowed disabled:opacity-50",
           className
         )}
         ref={ref}
@@ -27,7 +27,7 @@ export const Textarea = React.forwardRef<
   <textarea
     ref={ref}
     className={cn(
-      "flex min-h-[96px] w-full rounded-xl border border-[#303030] bg-[#151515] px-3.5 py-2.5 text-sm text-white placeholder:text-[#71717A] transition-colors focus-visible:outline-none focus-visible:border-[#C62828] focus-visible:ring-1 focus-visible:ring-[#C62828] disabled:cursor-not-allowed disabled:opacity-50",
+      "flex min-h-[96px] w-full rounded-xl border border-[#26372C] bg-[#0A120D] px-3.5 py-2.5 text-sm text-[#F5F7F5] placeholder:text-[#6E7A72] transition-colors focus-visible:outline-none focus-visible:border-[#00C853] focus-visible:ring-1 focus-visible:ring-[#00C853] disabled:cursor-not-allowed disabled:opacity-50",
       className
     )}
     {...props}
@@ -42,7 +42,7 @@ export const Select = React.forwardRef<
   <select
     ref={ref}
     className={cn(
-      "flex h-10 w-full rounded-xl border border-[#303030] bg-[#151515] px-3.5 py-2 text-sm text-white transition-colors focus-visible:outline-none focus-visible:border-[#C62828] focus-visible:ring-1 focus-visible:ring-[#C62828] disabled:cursor-not-allowed disabled:opacity-50",
+      "flex h-10 w-full rounded-xl border border-[#26372C] bg-[#0A120D] px-3.5 py-2 text-sm text-[#F5F7F5] transition-colors focus-visible:outline-none focus-visible:border-[#00C853] focus-visible:ring-1 focus-visible:ring-[#00C853] disabled:cursor-not-allowed disabled:opacity-50",
       className
     )}
     {...props}

@@ -30,24 +30,24 @@ export default async function GalleryPage() {
   return (
     <PublicShell>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-16 space-y-12">
-        <header className="space-y-3 border-b border-[#303030] pb-8">
-          <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#C62828]">
+        <header className="space-y-3 border-b border-[#26372C] pb-8">
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#00C853]">
             MEDIA CHRONICLES
           </p>
-          <h1 className="font-[family-name:var(--font-space-grotesk)] text-4xl sm:text-5xl font-black text-white">
+          <h1 className="font-[family-name:var(--font-space-grotesk)] text-4xl sm:text-5xl font-black text-metallic">
             Fest Gallery
           </h1>
-          <p className="max-w-2xl text-base text-[#A1A1AA]">
+          <p className="max-w-2xl text-base text-[#A3ADA5]">
             Captured moments, event highlights, and behind-the-scenes snapshots across Technologia 2.0.
           </p>
         </header>
 
         {albums && albums.length > 0 && (
           <section className="space-y-4">
-            <h2 className="text-lg font-bold text-white">Albums</h2>
+            <h2 className="text-lg font-bold text-[#F5F7F5]">Albums</h2>
             <div className="flex flex-wrap gap-3">
               {albums.map((alb) => (
-                <Badge key={alb.id} variant="crimson" className="px-4 py-1.5 text-xs">
+                <Badge key={alb.id} variant="emerald" className="px-4 py-1.5 text-xs">
                   {alb.title}
                 </Badge>
               ))}
@@ -66,9 +66,9 @@ export default async function GalleryPage() {
             {photos.map((item) => (
               <figure
                 key={item.id}
-                className="group overflow-hidden rounded-2xl border border-[#303030] bg-[#1D1D1D]"
+                className="group overflow-hidden rounded-2xl border border-[#26372C] bg-[#101B14]"
               >
-                <div className="relative aspect-video w-full overflow-hidden bg-[#151515]">
+                <div className="relative aspect-video w-full overflow-hidden bg-[#0A120D]">
                   <Image
                     src={item.url}
                     alt={item.title || item.event_name || "Technologia photo"}
@@ -81,7 +81,7 @@ export default async function GalleryPage() {
                 {(item.title || item.event_name || item.description) && (
                   <figcaption className="p-4 space-y-1">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-sm font-bold text-white">
+                      <span className="text-sm font-bold text-[#F5F7F5]">
                         {item.title || item.event_name || "Technologia Highlight"}
                       </span>
                       {item.event_name && (
@@ -91,7 +91,7 @@ export default async function GalleryPage() {
                       )}
                     </div>
                     {item.description && (
-                      <p className="text-xs text-[#A1A1AA] line-clamp-2">{item.description}</p>
+                      <p className="text-xs text-[#A3ADA5] line-clamp-2">{item.description}</p>
                     )}
                   </figcaption>
                 )}

@@ -1,7 +1,9 @@
 "use client";
 
+import * as React from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import Image from "next/image";
+import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { Calendar, MapPin, ArrowRight, UserPlus, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { CountdownTimer } from "@/components/public/CountdownTimer";
@@ -25,97 +27,135 @@ export function DoomsdayHero({
   datesLabel,
   venueName,
 }: DoomsdayHeroProps) {
+  const heroRef = React.useRef<HTMLElement>(null);
+  const prefersReduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+
+  const characterY = useTransform(scrollYProgress, [0, 1], [0, prefersReduced ? 0 : 48]);
+  const portalScale = useTransform(scrollYProgress, [0, 1], [1, prefersReduced ? 1 : 1.08]);
+
   return (
-    <section className="relative overflow-hidden border-b border-[#303030] bg-[#090909] py-20 sm:py-28 multiverse-grid">
-      {/* Original Avengers: Doomsday-inspired radial portal & crimson atmospheric glow */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(198,40,40,0.22)_0%,rgba(139,0,0,0.08)_38%,transparent_72%)]" />
-      <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[540px] w-[540px] rounded-full border border-[#C62828]/20 opacity-60" />
-      <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[740px] w-[740px] rounded-full border border-zinc-700/20 opacity-50" />
+    <section
+      ref={heroRef}
+      className="relative overflow-hidden border-b border-[#26372C] bg-[#050806] py-16 sm:py-24 lg:py-28"
+    >
+      {/* Background Cinematic Character & Emerald Portal Composition */}
+      <motion.div
+        style={{ y: characterY, scale: portalScale }}
+        className="pointer-events-none absolute inset-0"
+      >
+        <Image
+          src="/images/doomsday-hero-character.webp"
+          alt="Armored Doomsday sovereign before an emerald multiverse portal"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[72%_25%] sm:object-right opacity-55 lg:opacity-85"
+        />
+      </motion.div>
 
-      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-2 rounded-full border border-[#C62828]/50 bg-[#151515]/90 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.24em] text-zinc-200 shadow-[0_0_20px_rgba(198,40,40,0.2)]"
-        >
-          <Sparkles className="h-3.5 w-3.5 text-[#C62828]" />
-          <span>{badge}</span>
-        </motion.div>
+      {/* Directional dark forest/obsidian scrims so left-aligned text & buttons remain crystal clear */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#050806] via-[#050806]/90 to-[#050806]/25 lg:to-transparent" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050806] via-transparent to-[#050806]/70" />
 
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.08 }}
-          className="mt-6 font-[family-name:var(--font-space-grotesk)] text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight uppercase text-metallic"
-        >
-          {title}
-        </motion.h1>
+      {/* Subtle emerald portal pulse ring */}
+      {!prefersReduced && (
+        <div className="pointer-events-none absolute right-[12%] top-1/2 -translate-y-1/2 h-[380px] w-[380px] rounded-full border border-[#00C853]/25 blur-[1px] animate-emerald-pulse hidden lg:block" />
+      )}
 
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.14 }}
-          className="mt-4 font-[family-name:var(--font-space-grotesk)] text-sm sm:text-lg font-bold uppercase tracking-[0.22em] text-[#C62828]"
-        >
-          {subtitle}
-        </motion.p>
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="max-w-2xl space-y-6">
+          <motion.div
+            initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="inline-flex items-center gap-2 rounded-full border border-[#00C853]/45 bg-[#101B14]/90 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.24em] text-[#AEB8B1] shadow-[0_0_20px_rgba(0,200,83,0.16)]"
+          >
+            <Sparkles className="h-3.5 w-3.5 text-[#39FF88]" />
+            <span>{badge}</span>
+          </motion.div>
 
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="mx-auto mt-5 max-w-2xl text-base sm:text-lg text-[#A1A1AA] leading-relaxed"
-        >
-          {description}
-        </motion.p>
+          <motion.div
+            initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.08 }}
+            className="space-y-2"
+          >
+            <h1 className="font-[family-name:var(--font-space-grotesk)] text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight uppercase text-metallic drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)]">
+              {title}
+            </h1>
+            <p className="font-[family-name:var(--font-space-grotesk)] text-sm sm:text-lg font-extrabold uppercase tracking-[0.26em] text-emerald-gradient">
+              AVENGERS: DOOMSDAY
+            </p>
+          </motion.div>
 
-        {/* Dates & Venue strip */}
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.24 }}
-          className="mt-8 inline-flex flex-wrap items-center justify-center gap-4 sm:gap-6 rounded-2xl border border-[#303030] bg-[#151515]/85 px-5 py-3 text-xs sm:text-sm text-zinc-200"
-        >
-          <span className="inline-flex items-center gap-2 font-semibold">
-            <Calendar className="h-4 w-4 text-[#C62828]" />
-            {datesLabel}
-          </span>
-          <span className="hidden sm:inline text-[#303030]">|</span>
-          <span className="inline-flex items-center gap-2 font-semibold">
-            <MapPin className="h-4 w-4 text-[#C62828]" />
-            {venueName}
-          </span>
-        </motion.div>
+          <motion.p
+            initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.14 }}
+            className="font-[family-name:var(--font-space-grotesk)] text-base sm:text-xl font-bold tracking-wide text-[#F5F7F5]"
+          >
+            &ldquo;WHEN WORLDS COLLIDE, ONLY THE STRONGEST SURVIVE.&rdquo;
+          </motion.p>
 
-        {/* Fest Countdown */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5, delay: 0.28 }}
-          className="mt-8"
-        >
-          <CountdownTimer targetDate={countdownDate} />
-        </motion.div>
+          <motion.p
+            initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.18 }}
+            className="text-sm sm:text-base text-[#A3ADA5] leading-relaxed"
+          >
+            {description || subtitle}
+          </motion.p>
 
-        {/* Primary CTAs */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.34 }}
-          className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4"
-        >
-          <Link href="/events">
-            <Button size="lg" className="w-full sm:w-auto px-8">
-              Explore Events <ArrowRight className="h-4 w-4" />
-            </Button>
-          </Link>
-          <Link href="/register">
-            <Button size="lg" variant="outline" className="w-full sm:w-auto px-8">
-              <UserPlus className="h-4 w-4" /> Student Registration
-            </Button>
-          </Link>
-        </motion.div>
+          {/* Dates & Venue strip */}
+          <motion.div
+            initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.22 }}
+            className="inline-flex flex-wrap items-center gap-3 sm:gap-5 rounded-2xl border border-[#26372C] bg-[#0A120D]/90 px-4 py-3 text-xs sm:text-sm text-[#F5F7F5] backdrop-blur-md"
+          >
+            <span className="inline-flex items-center gap-2 font-semibold">
+              <Calendar className="h-4 w-4 text-[#00C853]" />
+              {datesLabel}
+            </span>
+            <span className="hidden sm:inline text-[#26372C]">|</span>
+            <span className="inline-flex items-center gap-2 font-semibold text-[#AEB8B1]">
+              <MapPin className="h-4 w-4 text-[#00C853]" />
+              {venueName}
+            </span>
+          </motion.div>
+
+          {/* Countdown */}
+          <motion.div
+            initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.26 }}
+          >
+            <CountdownTimer targetDate={countdownDate} />
+          </motion.div>
+
+          {/* CTAs */}
+          <motion.div
+            initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.32 }}
+            className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1"
+          >
+            <Link href="/events">
+              <Button size="lg" className="w-full sm:w-auto px-8">
+                Explore Events <ArrowRight className="h-4 w-4" />
+              </Button>
+            </Link>
+            <Link href="/register">
+              <Button size="lg" variant="glass" className="w-full sm:w-auto px-8">
+                <UserPlus className="h-4 w-4 text-[#39FF88]" /> Student Registration
+              </Button>
+            </Link>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

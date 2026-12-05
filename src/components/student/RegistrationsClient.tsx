@@ -200,12 +200,12 @@ export function RegistrationsClient({
 
   return (
     <div className="space-y-10">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#303030] pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#26372C] pb-6">
         <div>
           <h1 className="font-[family-name:var(--font-space-grotesk)] text-3xl font-black text-white">
             Registrations & QR Passes
           </h1>
-          <p className="text-sm text-[#A1A1AA]">
+          <p className="text-sm text-[#A3ADA5]">
             Manage your Technologia 2.0 registrations, team rosters, and check-in QR codes.
           </p>
         </div>
@@ -221,7 +221,7 @@ export function RegistrationsClient({
       {/* Active Registrations */}
       <section className="space-y-4">
         <h2 className="text-xl font-bold text-white flex items-center gap-2">
-          <Ticket className="h-5 w-5 text-[#C62828]" /> Active Passes ({activeRegs.length})
+          <Ticket className="h-5 w-5 text-[#00C853]" /> Active Passes ({activeRegs.length})
         </h2>
         {activeRegs.length === 0 ? (
           <EmptyState
@@ -241,7 +241,7 @@ export function RegistrationsClient({
               return (
                 <div
                   key={reg.id}
-                  className="rounded-2xl border border-[#303030] bg-[#1D1D1D] p-5 flex flex-col justify-between gap-4"
+                  className="rounded-2xl border border-[#26372C] bg-[#101B14] p-5 flex flex-col justify-between gap-4"
                 >
                   <div className="flex flex-col sm:flex-row justify-between gap-4">
                     <div className="space-y-2">
@@ -258,28 +258,28 @@ export function RegistrationsClient({
                         >
                           {reg.status}
                         </Badge>
-                        {reg.checked_in && <Badge variant="crimson">Checked In</Badge>}
+                        {reg.checked_in && <Badge variant="emerald">Checked In</Badge>}
                         <span className="font-mono text-xs text-zinc-300">
                           {reg.registration_code}
                         </span>
                       </div>
                       <h3 className="text-xl font-bold text-white">{ev?.title || "Event"}</h3>
-                      <p className="text-xs text-[#A1A1AA] flex items-center gap-2">
-                        <Calendar className="h-3.5 w-3.5 text-[#C62828]" />
+                      <p className="text-xs text-[#A3ADA5] flex items-center gap-2">
+                        <Calendar className="h-3.5 w-3.5 text-[#00C853]" />
                         {ev?.date || "14–16 Dec 2026"} {ev?.time ? `• ${ev.time}` : ""}
                       </p>
-                      <p className="text-xs text-[#A1A1AA] flex items-center gap-2">
-                        <MapPin className="h-3.5 w-3.5 text-[#C62828]" />
+                      <p className="text-xs text-[#A3ADA5] flex items-center gap-2">
+                        <MapPin className="h-3.5 w-3.5 text-[#00C853]" />
                         {ev?.venue || "Main Campus"}
                       </p>
 
                       {reg.team && (
-                        <div className="mt-2 rounded-xl border border-[#303030] bg-[#151515] p-3 text-xs space-y-1">
+                        <div className="mt-2 rounded-xl border border-[#26372C] bg-[#0A120D] p-3 text-xs space-y-1">
                           <p className="font-bold text-white">
                             Team: {reg.team.name} ({reg.team.team_code})
                           </p>
                           {reg.team.team_members && reg.team.team_members.length > 0 && (
-                            <p className="text-[#A1A1AA]">
+                            <p className="text-[#A3ADA5]">
                               Members: {reg.team.team_members.map((m) => m.member_name).join(", ")}
                             </p>
                           )}
@@ -292,15 +292,15 @@ export function RegistrationsClient({
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between border-t border-[#303030] pt-3">
-                    <span className="text-xs text-[#71717A]">
+                  <div className="flex items-center justify-between border-t border-[#26372C] pt-3">
+                    <span className="text-xs text-[#6E7A72]">
                       Registered {new Date(reg.created_at).toLocaleDateString()}
                     </span>
                     {!reg.checked_in && (
                       <Button
                         size="sm"
                         variant="ghost"
-                        className="text-red-400 hover:text-red-300"
+                        className="text-amber-400 hover:text-amber-200"
                         onClick={() => setCancelTarget(reg.id)}
                       >
                         Cancel Registration
@@ -324,11 +324,11 @@ export function RegistrationsClient({
             return (
               <div
                 key={ev.id}
-                className="rounded-2xl border border-[#303030] bg-[#151515] p-5 flex flex-col justify-between gap-4"
+                className="rounded-2xl border border-[#26372C] bg-[#0A120D] p-5 flex flex-col justify-between gap-4"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#C62828]">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#00C853]">
                       {ev.category || ev.event_type}
                     </span>
                     <Badge variant={open ? "success" : "outline"}>
@@ -336,10 +336,10 @@ export function RegistrationsClient({
                     </Badge>
                   </div>
                   <h3 className="text-lg font-bold text-white">{ev.title}</h3>
-                  <p className="mt-1.5 text-xs text-[#A1A1AA] line-clamp-2">{ev.description}</p>
+                  <p className="mt-1.5 text-xs text-[#A3ADA5] line-clamp-2">{ev.description}</p>
                   <div className="mt-3 flex items-center gap-3 text-xs text-zinc-400">
                     <span className="inline-flex items-center gap-1">
-                      <Users className="h-3.5 w-3.5 text-[#C62828]" />
+                      <Users className="h-3.5 w-3.5 text-[#00C853]" />
                       {ev.registration_type === "individual"
                         ? "Solo"
                         : ev.registration_type === "team"
@@ -374,13 +374,13 @@ export function RegistrationsClient({
       </section>
 
       {pastRegs.length > 0 && (
-        <section className="space-y-3 pt-4 border-t border-[#303030]">
-          <h3 className="text-sm font-bold uppercase tracking-wider text-[#A1A1AA]">
+        <section className="space-y-3 pt-4 border-t border-[#26372C]">
+          <h3 className="text-sm font-bold uppercase tracking-wider text-[#A3ADA5]">
             Cancelled History ({pastRegs.length})
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {pastRegs.map((r) => (
-              <div key={r.id} className="rounded-xl border border-[#303030] bg-[#151515] px-4 py-3 flex items-center justify-between text-xs text-[#A1A1AA]">
+              <div key={r.id} className="rounded-xl border border-[#26372C] bg-[#0A120D] px-4 py-3 flex items-center justify-between text-xs text-[#A3ADA5]">
                 <span>{r.event?.title} ({r.registration_code})</span>
                 <Badge variant="outline">Cancelled</Badge>
               </div>
@@ -402,7 +402,7 @@ export function RegistrationsClient({
 
             {selectedEvent.registration_type === "both" && (
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold uppercase tracking-wider text-[#A1A1AA]">
+                <label className="text-xs font-semibold uppercase tracking-wider text-[#A3ADA5]">
                   Participation Mode
                 </label>
                 <div className="grid grid-cols-2 gap-3">
@@ -426,8 +426,8 @@ export function RegistrationsClient({
                       }}
                       className={`rounded-xl border px-4 py-2.5 text-sm font-semibold capitalize cursor-pointer ${
                         mode === m
-                          ? "border-[#C62828] bg-[#C62828]/20 text-white"
-                          : "border-[#303030] bg-[#1D1D1D] text-[#A1A1AA]"
+                          ? "border-[#00C853] bg-[#00C853]/20 text-white"
+                          : "border-[#26372C] bg-[#101B14] text-[#A3ADA5]"
                       }`}
                     >
                       {m}
@@ -438,9 +438,9 @@ export function RegistrationsClient({
             )}
 
             {mode === "team" && (
-              <div className="space-y-4 rounded-xl border border-[#303030] bg-[#1D1D1D] p-4">
+              <div className="space-y-4 rounded-xl border border-[#26372C] bg-[#101B14] p-4">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold uppercase tracking-wider text-[#A1A1AA]">
+                  <label className="text-xs font-semibold uppercase tracking-wider text-[#A3ADA5]">
                     Team Name *
                   </label>
                   <Input
@@ -454,7 +454,7 @@ export function RegistrationsClient({
                 {selectedEvent.slug === "the-vision-project" && (
                   <>
                     <div className="space-y-1.5">
-                      <label className="text-xs font-semibold uppercase tracking-wider text-[#A1A1AA]">
+                      <label className="text-xs font-semibold uppercase tracking-wider text-[#A3ADA5]">
                         Startup / Project Title *
                       </label>
                       <Input
@@ -465,7 +465,7 @@ export function RegistrationsClient({
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <label className="text-xs font-semibold uppercase tracking-wider text-[#A1A1AA]">
+                      <label className="text-xs font-semibold uppercase tracking-wider text-[#A3ADA5]">
                         Problem Statement *
                       </label>
                       <Textarea
@@ -476,7 +476,7 @@ export function RegistrationsClient({
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <label className="text-xs font-semibold uppercase tracking-wider text-[#A1A1AA]">
+                      <label className="text-xs font-semibold uppercase tracking-wider text-[#A3ADA5]">
                         Proposed Solution *
                       </label>
                       <Textarea
@@ -520,7 +520,7 @@ export function RegistrationsClient({
                   {members.map((m, idx) => (
                     <div
                       key={idx}
-                      className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 rounded-xl border border-[#303030] bg-[#151515] p-3"
+                      className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 rounded-xl border border-[#26372C] bg-[#0A120D] p-3"
                     >
                       <Input
                         placeholder={`Member ${idx + 2} Name *`}
@@ -565,7 +565,7 @@ export function RegistrationsClient({
                           <button
                             type="button"
                             onClick={() => setMembers((prev) => prev.filter((_, i) => i !== idx))}
-                            className="rounded-lg border border-[#303030] px-2.5 text-red-400 hover:border-red-500"
+                            className="rounded-lg border border-[#26372C] px-2.5 text-amber-400 hover:border-amber-500"
                             aria-label="Remove member"
                           >
                             <Trash2 className="h-4 w-4" />
@@ -582,9 +582,9 @@ export function RegistrationsClient({
             {["infinity-imagination", "reality-glitch", "the-vision-project"].includes(
               selectedEvent.slug
             ) && (
-              <div className="space-y-3 rounded-xl border border-[#303030] bg-[#1D1D1D] p-4">
+              <div className="space-y-3 rounded-xl border border-[#26372C] bg-[#101B14] p-4">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold uppercase tracking-wider text-[#A1A1AA]">
+                  <label className="text-xs font-semibold uppercase tracking-wider text-[#A3ADA5]">
                     Submission / Portfolio / Deck Link (Optional)
                   </label>
                   <Input
@@ -595,7 +595,7 @@ export function RegistrationsClient({
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold uppercase tracking-wider text-[#A1A1AA]">
+                  <label className="text-xs font-semibold uppercase tracking-wider text-[#A3ADA5]">
                     Prompt / Creative Notes (Optional)
                   </label>
                   <Textarea
@@ -610,14 +610,14 @@ export function RegistrationsClient({
             {/* Admin-configured custom form builder fields */}
             {currentFields.length > 0 && (
               <div className="space-y-4">
-                <p className="text-xs font-bold uppercase tracking-wider text-[#C62828]">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#00C853]">
                   Event Specific Questions
                 </p>
                 {currentFields.map((field) => {
                   const val = answers[field.field_key]?.text ?? "";
                   return (
                     <div key={field.id} className="space-y-1.5">
-                      <label className="text-xs font-semibold uppercase tracking-wider text-[#A1A1AA]">
+                      <label className="text-xs font-semibold uppercase tracking-wider text-[#A3ADA5]">
                         {field.label} {field.is_required ? "*" : ""}
                       </label>
 
@@ -647,8 +647,8 @@ export function RegistrationsClient({
                         </Select>
                       ) : field.field_type === "file_upload" ? (
                         <div className="flex items-center gap-3">
-                          <label className="inline-flex items-center gap-2 rounded-xl border border-[#303030] bg-[#1D1D1D] px-4 py-2 text-xs font-semibold text-white hover:border-[#C62828] cursor-pointer">
-                            <Upload className="h-4 w-4 text-[#C62828]" />
+                          <label className="inline-flex items-center gap-2 rounded-xl border border-[#26372C] bg-[#101B14] px-4 py-2 text-xs font-semibold text-white hover:border-[#00C853] cursor-pointer">
+                            <Upload className="h-4 w-4 text-[#00C853]" />
                             {uploadingKey === field.field_key ? "Uploading..." : "Upload File"}
                             <input
                               type="file"
@@ -681,7 +681,7 @@ export function RegistrationsClient({
               </div>
             )}
 
-            <div className="flex justify-end gap-3 border-t border-[#303030] pt-4">
+            <div className="flex justify-end gap-3 border-t border-[#26372C] pt-4">
               <Button type="button" variant="outline" onClick={() => setSelectedEvent(null)}>
                 Close
               </Button>

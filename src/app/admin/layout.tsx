@@ -15,7 +15,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   }
 
   return (
-    <div className="flex min-h-screen flex-col lg:flex-row bg-[#090909] text-white">
+    <div className="flex min-h-screen flex-col lg:flex-row bg-[#050806] text-[#F5F7F5]">
       <AdminSidebar
         staffName={profile?.full_name || user.email || "Organiser"}
         roleKey={roleKey}

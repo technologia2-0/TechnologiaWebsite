@@ -30,7 +30,7 @@ export default async function StudentDashboardLayout({
   const unreadCount = (recipientUnread ?? 0) + (directUnread ?? 0);
 
   return (
-    <div className="flex min-h-screen flex-col lg:flex-row bg-[#090909] text-white">
+    <div className="flex min-h-screen flex-col lg:flex-row bg-[#050806] text-[#F5F7F5]">
       <StudentSidebar
         studentName={profile?.full_name || user.email || "Student"}
         department={profile?.department_code || profile?.department || "CS"}

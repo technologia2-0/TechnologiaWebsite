@@ -88,11 +88,11 @@ export function AdminNotificationsClient({
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-[#303030] pb-6">
+      <div className="border-b border-[#26372C] pb-6">
         <h1 className="font-[family-name:var(--font-space-grotesk)] text-3xl font-black text-white">
           Notification Centre
         </h1>
-        <p className="text-sm text-[#A1A1AA]">
+        <p className="text-sm text-[#A3ADA5]">
           Broadcast targeted alerts across all students, departments (CS/IT/DS), events, or individuals.
         </p>
       </div>
@@ -100,10 +100,10 @@ export function AdminNotificationsClient({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         <form
           onSubmit={handleFormSubmit}
-          className="lg:col-span-6 rounded-2xl border border-[#303030] bg-[#1D1D1D] p-6 space-y-4"
+          className="lg:col-span-6 rounded-2xl border border-[#26372C] bg-[#101B14] p-6 space-y-4"
         >
           <h2 className="text-lg font-bold text-white flex items-center gap-2">
-            <BellRing className="h-5 w-5 text-[#C62828]" /> Compose Notification
+            <BellRing className="h-5 w-5 text-[#00C853]" /> Compose Notification
           </h2>
 
           {error && <ErrorBanner message={error} />}
@@ -114,18 +114,18 @@ export function AdminNotificationsClient({
           )}
 
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-[#A1A1AA]">Title *</label>
+            <label className="text-xs font-semibold text-[#A3ADA5]">Title *</label>
             <Input required value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Venue update for Quantum Keys" />
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-[#A1A1AA]">Message *</label>
+            <label className="text-xs font-semibold text-[#A3ADA5]">Message *</label>
             <Textarea required value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Write clear instructions for participants..." />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[#A1A1AA]">Priority Type</label>
+              <label className="text-xs font-semibold text-[#A3ADA5]">Priority Type</label>
               <Select value={type} onChange={(e) => setType(e.target.value as typeof type)}>
                 <option value="info">Info / Reminder</option>
                 <option value="urgent">Urgent Alert</option>
@@ -133,7 +133,7 @@ export function AdminNotificationsClient({
               </Select>
             </div>
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[#A1A1AA]">Channel</label>
+              <label className="text-xs font-semibold text-[#A3ADA5]">Channel</label>
               <Select value={channel} onChange={(e) => setChannel(e.target.value as typeof channel)}>
                 <option value="in_app">In-App Dashboard</option>
                 <option value="email">Email Only</option>
@@ -144,7 +144,7 @@ export function AdminNotificationsClient({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[#A1A1AA]">Target Audience</label>
+              <label className="text-xs font-semibold text-[#A3ADA5]">Target Audience</label>
               <Select
                 value={audienceType}
                 onChange={(e) => {
@@ -164,7 +164,7 @@ export function AdminNotificationsClient({
 
             {audienceType === "department" && (
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-[#A1A1AA]">Department</label>
+                <label className="text-xs font-semibold text-[#A3ADA5]">Department</label>
                 <Select value={audienceValue} onChange={(e) => setAudienceValue(e.target.value)}>
                   <option value="CS">CS Students</option>
                   <option value="IT">IT Students</option>
@@ -177,7 +177,7 @@ export function AdminNotificationsClient({
 
             {audienceType === "event" && (
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-[#A1A1AA]">Event</label>
+                <label className="text-xs font-semibold text-[#A3ADA5]">Event</label>
                 <Select value={audienceValue} onChange={(e) => setAudienceValue(e.target.value)}>
                   {events.map((ev) => (
                     <option key={ev.id} value={ev.id}>{ev.title}</option>
@@ -188,7 +188,7 @@ export function AdminNotificationsClient({
 
             {audienceType === "individual" && (
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-[#A1A1AA]">Student</label>
+                <label className="text-xs font-semibold text-[#A3ADA5]">Student</label>
                 <Select value={audienceValue} onChange={(e) => setAudienceValue(e.target.value)}>
                   {students.map((st) => (
                     <option key={st.id} value={st.id}>
@@ -202,7 +202,7 @@ export function AdminNotificationsClient({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[#A1A1AA]">Dispatch Mode</label>
+              <label className="text-xs font-semibold text-[#A3ADA5]">Dispatch Mode</label>
               <Select value={mode} onChange={(e) => setMode(e.target.value as typeof mode)}>
                 {canPublish && <option value="send_now">Send Immediately</option>}
                 <option value="schedule">Schedule Later</option>
@@ -211,7 +211,7 @@ export function AdminNotificationsClient({
             </div>
             {mode === "schedule" && (
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-[#A1A1AA]">Schedule Time</label>
+                <label className="text-xs font-semibold text-[#A3ADA5]">Schedule Time</label>
                 <Input
                   type="datetime-local"
                   required
@@ -223,12 +223,12 @@ export function AdminNotificationsClient({
           </div>
 
           {showPreview && (
-            <div className="rounded-xl border border-[#C62828]/50 bg-[#151515] p-4 space-y-1">
-              <p className="text-[10px] font-bold uppercase tracking-wider text-[#C62828]">
+            <div className="rounded-xl border border-[#00C853]/50 bg-[#0A120D] p-4 space-y-1">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-[#00C853]">
                 Preview • {type.toUpperCase()} • {channel}
               </p>
               <p className="text-sm font-bold text-white">{title || "Untitled Alert"}</p>
-              <p className="text-xs text-[#A1A1AA]">{message || "Message preview..."}</p>
+              <p className="text-xs text-[#A3ADA5]">{message || "Message preview..."}</p>
             </div>
           )}
 
@@ -248,7 +248,7 @@ export function AdminNotificationsClient({
           <h2 className="text-lg font-bold text-white">Notification History & Delivery Status</h2>
           <div className="space-y-3 max-h-[680px] overflow-y-auto pr-1">
             {campaigns.map((c) => (
-              <div key={c.id} className="rounded-2xl border border-[#303030] bg-[#1D1D1D] p-4 space-y-2">
+              <div key={c.id} className="rounded-2xl border border-[#26372C] bg-[#101B14] p-4 space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <Badge
@@ -268,25 +268,25 @@ export function AdminNotificationsClient({
                     <Badge variant="outline">{c.audience_type || "all"}</Badge>
                     <Badge variant="outline">{c.channel}</Badge>
                   </div>
-                  <span className="text-[11px] text-[#71717A]">
+                  <span className="text-[11px] text-[#6E7A72]">
                     {new Date(c.created_at).toLocaleString()}
                   </span>
                 </div>
 
                 <h3 className="text-sm font-bold text-white">{c.title}</h3>
-                <p className="text-xs text-[#A1A1AA] line-clamp-2">{c.message}</p>
+                <p className="text-xs text-[#A3ADA5] line-clamp-2">{c.message}</p>
 
-                <div className="flex items-center justify-between border-t border-[#303030] pt-2 text-[11px] text-zinc-300">
+                <div className="flex items-center justify-between border-t border-[#26372C] pt-2 text-[11px] text-zinc-300">
                   <span>
                     Recipients: <strong>{c.total_recipients}</strong> • Delivered:{" "}
                     <strong className="text-emerald-400">{c.delivered_count}</strong> • Failed:{" "}
-                    <strong className="text-red-400">{c.failed_count}</strong>
+                    <strong className="text-amber-400">{c.failed_count}</strong>
                   </span>
                   {c.failed_count > 0 && canPublish && (
                     <button
                       type="button"
                       onClick={() => retryFailedNotificationAction(c.id)}
-                      className="inline-flex items-center gap-1 text-[#C62828] hover:text-red-400 font-semibold cursor-pointer"
+                      className="inline-flex items-center gap-1 text-[#00C853] hover:text-amber-300 font-semibold cursor-pointer"
                     >
                       <RefreshCw className="h-3 w-3" /> Retry Failed
                     </button>

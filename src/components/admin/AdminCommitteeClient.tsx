@@ -75,17 +75,17 @@ export function AdminCommitteeClient({ members }: { members: CommitteeMemberReco
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-[#303030] pb-6">
+      <div className="border-b border-[#26372C] pb-6">
         <h1 className="font-[family-name:var(--font-space-grotesk)] text-3xl font-black text-white">
           Committee Management
         </h1>
-        <p className="text-sm text-[#A1A1AA]">
+        <p className="text-sm text-[#A3ADA5]">
           Add, assign, or deactivate Technologia 2.0 team members synced automatically to /committee.
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <form onSubmit={handleSubmit} className="lg:col-span-5 rounded-2xl border border-[#303030] bg-[#1D1D1D] p-6 space-y-3">
+        <form onSubmit={handleSubmit} className="lg:col-span-5 rounded-2xl border border-[#26372C] bg-[#101B14] p-6 space-y-3">
           <h2 className="text-lg font-bold text-white">{editId ? "Edit Member" : "Add Committee Member"}</h2>
           {error && <ErrorBanner message={error} />}
           <Input required placeholder="Full Name *" value={name} onChange={(e) => setName(e.target.value)} />
@@ -109,7 +109,7 @@ export function AdminCommitteeClient({ members }: { members: CommitteeMemberReco
           </div>
           <div className="flex gap-2">
             <Input placeholder="Photo URL" value={imageUrl} onChange={(e) => setImageUrl(e.target.value)} />
-            <label className="inline-flex items-center gap-1 rounded-xl border border-[#303030] bg-[#151515] px-3 text-xs cursor-pointer">
+            <label className="inline-flex items-center gap-1 rounded-xl border border-[#26372C] bg-[#0A120D] px-3 text-xs cursor-pointer">
               <Upload className="h-3.5 w-3.5" />
               <input type="file" accept="image/*" className="hidden" onChange={(e) => handleUpload(e.target.files?.[0])} />
             </label>
@@ -133,7 +133,7 @@ export function AdminCommitteeClient({ members }: { members: CommitteeMemberReco
           <h2 className="text-lg font-bold text-white">Committee Roster ({members.length})</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {members.map((m) => (
-              <div key={m.id} className="rounded-xl border border-[#303030] bg-[#1D1D1D] p-4 flex items-center justify-between gap-3">
+              <div key={m.id} className="rounded-xl border border-[#26372C] bg-[#101B14] p-4 flex items-center justify-between gap-3">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
                     <p className="truncate text-sm font-bold text-white">{m.name}</p>
@@ -141,8 +141,8 @@ export function AdminCommitteeClient({ members }: { members: CommitteeMemberReco
                       {m.is_active ? "Active" : "Inactive"}
                     </Badge>
                   </div>
-                  <p className="text-xs text-[#C62828]">{m.team_group || m.designation}</p>
-                  <p className="text-[11px] text-[#A1A1AA]">{m.department} {m.year ? `• ${m.year}` : ""}</p>
+                  <p className="text-xs text-[#00C853]">{m.team_group || m.designation}</p>
+                  <p className="text-[11px] text-[#A3ADA5]">{m.department} {m.year ? `• ${m.year}` : ""}</p>
                 </div>
                 <div className="flex gap-2 shrink-0">
                   <button
@@ -164,7 +164,7 @@ export function AdminCommitteeClient({ members }: { members: CommitteeMemberReco
                   >
                     <Edit3 className="h-4 w-4" />
                   </button>
-                  <button type="button" onClick={() => deleteCommitteeMemberAction(m.id)} className="text-red-400 hover:text-red-300">
+                  <button type="button" onClick={() => deleteCommitteeMemberAction(m.id)} className="text-amber-400 hover:text-amber-200">
                     <Trash2 className="h-4 w-4" />
                   </button>
                 </div>

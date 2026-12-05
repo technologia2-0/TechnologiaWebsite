@@ -62,7 +62,7 @@ export interface AnalyticsDataset {
   }>;
 }
 
-const CHART_COLORS = ["#C62828", "#E53935", "#D4D4D8", "#71717A", "#F59E0B", "#10B981", "#3B82F6"];
+const CHART_COLORS = ["#00C853", "#39FF88", "#008F52", "#AEB8B1", "#52695B", "#10B981", "#F59E0B"];
 
 export function AdminAnalyticsClient({ data }: { data: AnalyticsDataset }) {
   const router = useRouter();
@@ -228,9 +228,9 @@ export function AdminAnalyticsClient({ data }: { data: AnalyticsDataset }) {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#303030] pb-6 no-print">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#26372C] pb-6 no-print">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#C62828]">
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#00C853]">
             INTELLIGENCE CENTRE • REAL DATABASE RECORDS
           </p>
           <h1 className="mt-1 font-[family-name:var(--font-space-grotesk)] text-3xl font-black text-white">
@@ -254,7 +254,7 @@ export function AdminAnalyticsClient({ data }: { data: AnalyticsDataset }) {
       </div>
 
       {/* Filter Bar */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 rounded-2xl border border-[#303030] bg-[#151515] p-4 no-print">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 rounded-2xl border border-[#26372C] bg-[#0A120D] p-4 no-print">
         <Input type="date" value={dateFrom} onChange={(e) => setDateFrom(e.target.value)} title="From date" />
         <Input type="date" value={dateTo} onChange={(e) => setDateTo(e.target.value)} title="To date" />
         <Select value={eventFilter} onChange={(e) => setEventFilter(e.target.value)}>
@@ -306,8 +306,8 @@ export function AdminAnalyticsClient({ data }: { data: AnalyticsDataset }) {
             onClick={() => setActiveTab(key)}
             className={`rounded-xl border px-4 py-2 text-xs font-bold transition-colors cursor-pointer ${
               activeTab === key
-                ? "border-[#C62828] bg-[#C62828]/20 text-white"
-                : "border-[#303030] bg-[#151515] text-[#A1A1AA] hover:text-white"
+                ? "border-[#00C853] bg-[#00C853]/20 text-white"
+                : "border-[#26372C] bg-[#0A120D] text-[#A3ADA5] hover:text-white"
             }`}
           >
             {label}
@@ -329,11 +329,11 @@ export function AdminAnalyticsClient({ data }: { data: AnalyticsDataset }) {
               <ChartPanel title="Registrations by Event">
                 <ResponsiveContainer width="100%" height={280}>
                   <BarChart data={eventChartData}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#27272A" />
-                    <XAxis dataKey="name" stroke="#A1A1AA" fontSize={11} />
-                    <YAxis stroke="#A1A1AA" fontSize={11} allowDecimals={false} />
-                    <Tooltip contentStyle={{ backgroundColor: "#151515", borderColor: "#303030" }} />
-                    <Bar dataKey="total" fill="#C62828" radius={[6, 6, 0, 0]} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#26372C" />
+                    <XAxis dataKey="name" stroke="#A3ADA5" fontSize={11} />
+                    <YAxis stroke="#A3ADA5" fontSize={11} allowDecimals={false} />
+                    <Tooltip contentStyle={{ backgroundColor: "#0A120D", borderColor: "#26372C", color: "#F5F7F5" }} />
+                    <Bar dataKey="total" fill="#00C853" radius={[6, 6, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </ChartPanel>
@@ -346,7 +346,7 @@ export function AdminAnalyticsClient({ data }: { data: AnalyticsDataset }) {
                         <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} />
                       ))}
                     </Pie>
-                    <Tooltip contentStyle={{ backgroundColor: "#151515", borderColor: "#303030" }} />
+                    <Tooltip contentStyle={{ backgroundColor: "#0A120D", borderColor: "#26372C", color: "#F5F7F5" }} />
                     <Legend />
                   </PieChart>
                 </ResponsiveContainer>
@@ -355,11 +355,11 @@ export function AdminAnalyticsClient({ data }: { data: AnalyticsDataset }) {
               <ChartPanel title="Daily Registration Trend">
                 <ResponsiveContainer width="100%" height={280}>
                   <LineChart data={trendChartData}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#27272A" />
-                    <XAxis dataKey="date" stroke="#A1A1AA" fontSize={11} />
-                    <YAxis stroke="#A1A1AA" fontSize={11} allowDecimals={false} />
-                    <Tooltip contentStyle={{ backgroundColor: "#151515", borderColor: "#303030" }} />
-                    <Line type="monotone" dataKey="registrations" stroke="#C62828" strokeWidth={2.5} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#26372C" />
+                    <XAxis dataKey="date" stroke="#A3ADA5" fontSize={11} />
+                    <YAxis stroke="#A3ADA5" fontSize={11} allowDecimals={false} />
+                    <Tooltip contentStyle={{ backgroundColor: "#0A120D", borderColor: "#26372C", color: "#F5F7F5" }} />
+                    <Line type="monotone" dataKey="registrations" stroke="#39FF88" strokeWidth={2.5} />
                   </LineChart>
                 </ResponsiveContainer>
               </ChartPanel>
@@ -367,13 +367,13 @@ export function AdminAnalyticsClient({ data }: { data: AnalyticsDataset }) {
               <ChartPanel title="Individual vs Team Registrations (Stacked)">
                 <ResponsiveContainer width="100%" height={280}>
                   <BarChart data={eventChartData}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#27272A" />
-                    <XAxis dataKey="name" stroke="#A1A1AA" fontSize={11} />
-                    <YAxis stroke="#A1A1AA" fontSize={11} allowDecimals={false} />
-                    <Tooltip contentStyle={{ backgroundColor: "#151515", borderColor: "#303030" }} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#26372C" />
+                    <XAxis dataKey="name" stroke="#A3ADA5" fontSize={11} />
+                    <YAxis stroke="#A3ADA5" fontSize={11} allowDecimals={false} />
+                    <Tooltip contentStyle={{ backgroundColor: "#0A120D", borderColor: "#26372C", color: "#F5F7F5" }} />
                     <Legend />
-                    <Bar dataKey="individual" stackId="a" fill="#D4D4D8" />
-                    <Bar dataKey="team" stackId="a" fill="#C62828" />
+                    <Bar dataKey="individual" stackId="a" fill="#AEB8B1" />
+                    <Bar dataKey="team" stackId="a" fill="#00C853" />
                   </BarChart>
                 </ResponsiveContainer>
               </ChartPanel>
@@ -387,7 +387,7 @@ export function AdminAnalyticsClient({ data }: { data: AnalyticsDataset }) {
                       <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} />
                     ))}
                   </Pie>
-                  <Tooltip contentStyle={{ backgroundColor: "#151515", borderColor: "#303030" }} />
+                  <Tooltip contentStyle={{ backgroundColor: "#0A120D", borderColor: "#26372C", color: "#F5F7F5" }} />
                   <Legend />
                 </PieChart>
               </ResponsiveContainer>
@@ -408,13 +408,13 @@ export function AdminAnalyticsClient({ data }: { data: AnalyticsDataset }) {
               <ChartPanel title="Attendance by Event">
                 <ResponsiveContainer width="100%" height={280}>
                   <BarChart data={eventChartData}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#27272A" />
-                    <XAxis dataKey="name" stroke="#A1A1AA" fontSize={11} />
-                    <YAxis stroke="#A1A1AA" fontSize={11} allowDecimals={false} />
-                    <Tooltip contentStyle={{ backgroundColor: "#151515", borderColor: "#303030" }} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#26372C" />
+                    <XAxis dataKey="name" stroke="#A3ADA5" fontSize={11} />
+                    <YAxis stroke="#A3ADA5" fontSize={11} allowDecimals={false} />
+                    <Tooltip contentStyle={{ backgroundColor: "#0A120D", borderColor: "#26372C", color: "#F5F7F5" }} />
                     <Legend />
-                    <Bar dataKey="total" name="Registered" fill="#52525B" />
-                    <Bar dataKey="present" name="Checked In" fill="#C62828" />
+                    <Bar dataKey="total" name="Registered" fill="#52695B" />
+                    <Bar dataKey="present" name="Checked In" fill="#00C853" />
                   </BarChart>
                 </ResponsiveContainer>
               </ChartPanel>
@@ -423,10 +423,10 @@ export function AdminAnalyticsClient({ data }: { data: AnalyticsDataset }) {
                 <ResponsiveContainer width="100%" height={280}>
                   <PieChart>
                     <Pie data={presentAbsentData} dataKey="value" nameKey="name" innerRadius={55} outerRadius={95} label>
-                      <Cell fill="#10B981" />
-                      <Cell fill="#C62828" />
+                      <Cell fill="#00C853" />
+                      <Cell fill="#52695B" />
                     </Pie>
-                    <Tooltip contentStyle={{ backgroundColor: "#151515", borderColor: "#303030" }} />
+                    <Tooltip contentStyle={{ backgroundColor: "#0A120D", borderColor: "#26372C", color: "#F5F7F5" }} />
                     <Legend />
                   </PieChart>
                 </ResponsiveContainer>
@@ -435,11 +435,11 @@ export function AdminAnalyticsClient({ data }: { data: AnalyticsDataset }) {
               <ChartPanel title="Check-Ins Over Time">
                 <ResponsiveContainer width="100%" height={260}>
                   <LineChart data={checkInTrendData}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#27272A" />
-                    <XAxis dataKey="time" stroke="#A1A1AA" fontSize={11} />
-                    <YAxis stroke="#A1A1AA" fontSize={11} allowDecimals={false} />
-                    <Tooltip contentStyle={{ backgroundColor: "#151515", borderColor: "#303030" }} />
-                    <Line type="monotone" dataKey="checkIns" stroke="#10B981" strokeWidth={2.5} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#26372C" />
+                    <XAxis dataKey="time" stroke="#A3ADA5" fontSize={11} />
+                    <YAxis stroke="#A3ADA5" fontSize={11} allowDecimals={false} />
+                    <Tooltip contentStyle={{ backgroundColor: "#0A120D", borderColor: "#26372C", color: "#F5F7F5" }} />
+                    <Line type="monotone" dataKey="checkIns" stroke="#39FF88" strokeWidth={2.5} />
                   </LineChart>
                 </ResponsiveContainer>
               </ChartPanel>
@@ -447,11 +447,11 @@ export function AdminAnalyticsClient({ data }: { data: AnalyticsDataset }) {
               <ChartPanel title="Department-Wise Attendance">
                 <ResponsiveContainer width="100%" height={260}>
                   <BarChart data={deptChartData}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#27272A" />
-                    <XAxis dataKey="name" stroke="#A1A1AA" fontSize={11} />
-                    <YAxis stroke="#A1A1AA" fontSize={11} allowDecimals={false} />
-                    <Tooltip contentStyle={{ backgroundColor: "#151515", borderColor: "#303030" }} />
-                    <Bar dataKey="present" fill="#C62828" radius={[6, 6, 0, 0]} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#26372C" />
+                    <XAxis dataKey="name" stroke="#A3ADA5" fontSize={11} />
+                    <YAxis stroke="#A3ADA5" fontSize={11} allowDecimals={false} />
+                    <Tooltip contentStyle={{ backgroundColor: "#0A120D", borderColor: "#26372C", color: "#F5F7F5" }} />
+                    <Bar dataKey="present" fill="#00C853" radius={[6, 6, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </ChartPanel>
@@ -460,9 +460,9 @@ export function AdminAnalyticsClient({ data }: { data: AnalyticsDataset }) {
         )}
 
         {activeTab === "events" && (
-          <div className="overflow-x-auto rounded-2xl border border-[#303030] bg-[#1D1D1D]">
+          <div className="overflow-x-auto rounded-2xl border border-[#26372C] bg-[#101B14]">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#303030] bg-[#151515] text-[11px] uppercase text-[#A1A1AA]">
+              <thead className="border-b border-[#26372C] bg-[#0A120D] text-[11px] uppercase text-[#A3ADA5]">
                 <tr>
                   <th className="px-4 py-3">Event</th>
                   <th className="px-4 py-3">Status</th>
@@ -472,7 +472,7 @@ export function AdminAnalyticsClient({ data }: { data: AnalyticsDataset }) {
                   <th className="px-4 py-3">Winners Recorded</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#303030]">
+              <tbody className="divide-y divide-[#26372C]">
                 {data.events.map((ev) => {
                   const row = byEventMap.get(ev.title);
                   const regN = row?.total ?? 0;
@@ -485,7 +485,7 @@ export function AdminAnalyticsClient({ data }: { data: AnalyticsDataset }) {
                       <td className="px-4 py-3 capitalize text-zinc-300">{ev.status.replace(/_/g, " ")}</td>
                       <td className="px-4 py-3 font-mono text-white">{regN}</td>
                       <td className="px-4 py-3 font-mono text-zinc-300">{attN}</td>
-                      <td className="px-4 py-3 font-mono text-[#C62828]">{attRate}%</td>
+                      <td className="px-4 py-3 font-mono text-[#00C853]">{attRate}%</td>
                       <td className="px-4 py-3 font-mono text-zinc-300">{winnersCount}</td>
                     </tr>
                   );
@@ -497,9 +497,9 @@ export function AdminAnalyticsClient({ data }: { data: AnalyticsDataset }) {
 
         {activeTab === "departments" && (
           <div className="space-y-6">
-            <div className="overflow-x-auto rounded-2xl border border-[#303030] bg-[#1D1D1D]">
+            <div className="overflow-x-auto rounded-2xl border border-[#26372C] bg-[#101B14]">
               <table className="w-full text-left text-xs">
-                <thead className="border-b border-[#303030] bg-[#151515] text-[11px] uppercase text-[#A1A1AA]">
+                <thead className="border-b border-[#26372C] bg-[#0A120D] text-[11px] uppercase text-[#A3ADA5]">
                   <tr>
                     <th className="px-4 py-3">Department</th>
                     <th className="px-4 py-3">Classification</th>
@@ -508,20 +508,20 @@ export function AdminAnalyticsClient({ data }: { data: AnalyticsDataset }) {
                     <th className="px-4 py-3">PR Points</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#303030]">
+                <tbody className="divide-y divide-[#26372C]">
                   {deptChartData.map((d) => {
                     const eligible = isDepartmentTrophyEligible(d.name);
                     return (
                       <tr key={d.name}>
                         <td className="px-4 py-3 font-bold text-white">{d.name}</td>
                         <td className="px-4 py-3">
-                          <Badge variant={eligible ? "success" : "crimson"}>
+                          <Badge variant={eligible ? "success" : "emerald"}>
                             {eligible ? "Trophy Eligible" : "Organising (Excluded from Trophy)"}
                           </Badge>
                         </td>
                         <td className="px-4 py-3 font-mono text-white">{d.total}</td>
                         <td className="px-4 py-3 font-mono text-zinc-300">{d.present}</td>
-                        <td className="px-4 py-3 font-mono font-bold text-[#C62828]">{d.pr}</td>
+                        <td className="px-4 py-3 font-mono font-bold text-[#00C853]">{d.pr}</td>
                       </tr>
                     );
                   })}
@@ -560,8 +560,8 @@ export function AdminAnalyticsClient({ data }: { data: AnalyticsDataset }) {
 
 function StatCard({ label, value, small }: { label: string; value: string | number; small?: boolean }) {
   return (
-    <div className="rounded-2xl border border-[#303030] bg-[#1D1D1D] p-4">
-      <p className="text-xs font-semibold text-[#A1A1AA]">{label}</p>
+    <div className="rounded-2xl border border-[#26372C] bg-[#101B14] p-4">
+      <p className="text-xs font-semibold text-[#A3ADA5]">{label}</p>
       <p className={`mt-2 font-mono font-black text-white ${small ? "text-base truncate" : "text-2xl"}`}>
         {value}
       </p>
@@ -571,7 +571,7 @@ function StatCard({ label, value, small }: { label: string; value: string | numb
 
 function ChartPanel({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-2xl border border-[#303030] bg-[#1D1D1D] p-5 space-y-4">
+    <div className="rounded-2xl border border-[#26372C] bg-[#101B14] p-5 space-y-4">
       <h3 className="text-sm font-bold text-white">{title}</h3>
       {children}
     </div>

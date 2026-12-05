@@ -40,14 +40,14 @@ export default async function ResultsPage() {
   return (
     <PublicShell>
       <div className="mx-auto max-w-6xl px-4 sm:px-6 py-16 space-y-10">
-        <header className="space-y-3 border-b border-[#303030] pb-8">
-          <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#C62828]">
+        <header className="space-y-3 border-b border-[#26372C] pb-8">
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#00C853]">
             VERIFIED STANDINGS
           </p>
-          <h1 className="font-[family-name:var(--font-space-grotesk)] text-4xl sm:text-5xl font-black text-white">
+          <h1 className="font-[family-name:var(--font-space-grotesk)] text-4xl sm:text-5xl font-black text-metallic">
             Competition Results
           </h1>
-          <p className="text-base text-[#A1A1AA]">
+          <p className="text-base text-[#A3ADA5]">
             Official locked results across all Technologia 2.0 events. First: 100 PR • Second: 50 PR • Third: 20 PR.
           </p>
         </header>
@@ -61,15 +61,15 @@ export default async function ResultsPage() {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {Array.from(grouped.entries()).map(([eventId, group]) => (
-              <div key={eventId} className="rounded-2xl border border-[#303030] bg-[#1D1D1D] p-6 space-y-4">
-                <div className="flex items-center justify-between border-b border-[#303030] pb-3">
+              <div key={eventId} className="rounded-2xl border border-[#26372C] bg-[#101B14] p-6 space-y-4">
+                <div className="flex items-center justify-between border-b border-[#26372C] pb-3">
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#C62828]">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#00C853]">
                       {group.category}
                     </p>
-                    <h2 className="text-xl font-bold text-white">{group.eventTitle}</h2>
+                    <h2 className="text-xl font-bold text-[#F5F7F5]">{group.eventTitle}</h2>
                   </div>
-                  <Trophy className="h-5 w-5 text-[#C62828]" />
+                  <Trophy className="h-5 w-5 text-[#00C853]" />
                 </div>
 
                 <div className="space-y-2.5">
@@ -82,24 +82,24 @@ export default async function ResultsPage() {
                     return (
                       <div
                         key={item.id}
-                        className="flex items-center justify-between rounded-xl border border-[#303030] bg-[#151515] px-4 py-3"
+                        className="flex items-center justify-between rounded-xl border border-[#26372C] bg-[#0A120D] px-4 py-3"
                       >
                         <div className="flex items-center gap-3">
-                          <Medal className="h-4 w-4 text-[#C62828]" />
+                          <Medal className="h-4 w-4 text-[#00C853]" />
                           <div>
-                            <p className="text-sm font-bold text-white">
+                            <p className="text-sm font-bold text-[#F5F7F5]">
                               {prof?.full_name ?? "Participant"}
                             </p>
-                            <p className="text-xs text-[#A1A1AA]">
+                            <p className="text-xs text-[#A3ADA5]">
                               {(prof?.department_code || prof?.department || "DEPT").toUpperCase()}
                             </p>
                           </div>
                         </div>
                         <div className="text-right">
-                          <Badge variant={item.position === "first" ? "crimson" : "silver"} className="uppercase">
+                          <Badge variant={item.position === "first" ? "emerald" : "silver"} className="uppercase">
                             {item.position}
                           </Badge>
-                          <p className="mt-1 font-mono text-xs text-zinc-300">
+                          <p className="mt-1 font-mono text-xs text-[#AEB8B1]">
                             +{item.points_awarded} PR
                           </p>
                         </div>

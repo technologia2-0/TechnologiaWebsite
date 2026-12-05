@@ -170,12 +170,12 @@ export function AdminEventsClient({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#303030] pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#26372C] pb-6">
         <div>
           <h1 className="font-[family-name:var(--font-space-grotesk)] text-3xl font-black text-white">
             Event Management
           </h1>
-          <p className="text-sm text-[#A1A1AA]">
+          <p className="text-sm text-[#A3ADA5]">
             Create, edit, archive events, configure custom registration fields, and monitor capacities.
           </p>
         </div>
@@ -194,11 +194,11 @@ export function AdminEventsClient({
           return (
             <div
               key={ev.id}
-              className="rounded-2xl border border-[#303030] bg-[#1D1D1D] p-5 flex flex-col justify-between gap-4"
+              className="rounded-2xl border border-[#26372C] bg-[#101B14] p-5 flex flex-col justify-between gap-4"
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#C62828]">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#00C853]">
                     {ev.category || ev.event_type}
                   </span>
                   <div className="flex items-center gap-2">
@@ -209,7 +209,7 @@ export function AdminEventsClient({
                   </div>
                 </div>
                 <h2 className="text-xl font-bold text-white">{ev.title}</h2>
-                <p className="text-xs text-[#A1A1AA] line-clamp-2">{ev.description}</p>
+                <p className="text-xs text-[#A3ADA5] line-clamp-2">{ev.description}</p>
                 <div className="flex flex-wrap gap-3 pt-2 text-xs text-zinc-300">
                   <span>Registrations: <strong className="font-mono">{regCount}{ev.registration_limit ? `/${ev.registration_limit}` : ""}</strong></span>
                   <span>• {ev.date || "TBA"} {ev.time || ""}</span>
@@ -218,7 +218,7 @@ export function AdminEventsClient({
                 </div>
               </div>
 
-              <div className="flex flex-wrap gap-2 border-t border-[#303030] pt-3">
+              <div className="flex flex-wrap gap-2 border-t border-[#26372C] pt-3">
                 {canManage && (
                   <>
                     <Button size="sm" variant="outline" onClick={() => { setError(null); setEditing(ev); }}>
@@ -228,7 +228,7 @@ export function AdminEventsClient({
                       <SlidersHorizontal className="h-3.5 w-3.5" /> Form Builder ({customFields.length})
                     </Button>
                     {ev.publication_status !== "archived" && (
-                      <Button size="sm" variant="ghost" className="text-red-400" onClick={() => setArchiveTarget(ev)}>
+                      <Button size="sm" variant="ghost" className="text-amber-400" onClick={() => setArchiveTarget(ev)}>
                         <Archive className="h-3.5 w-3.5" /> Archive
                       </Button>
                     )}
@@ -236,7 +236,7 @@ export function AdminEventsClient({
                 )}
                 <a
                   href={`/api/admin/export-event-participants?eventId=${ev.id}`}
-                  className="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-[#303030] bg-[#151515] px-3 py-1.5 text-xs font-semibold text-white hover:border-[#C62828]"
+                  className="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-[#26372C] bg-[#0A120D] px-3 py-1.5 text-xs font-semibold text-white hover:border-[#00C853]"
                 >
                   <Download className="h-3.5 w-3.5" /> CSV
                 </a>
@@ -258,7 +258,7 @@ export function AdminEventsClient({
             {error && <ErrorBanner message={error} />}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-[#A1A1AA]">Event Title *</label>
+                <label className="text-xs font-semibold text-[#A3ADA5]">Event Title *</label>
                 <Input
                   required
                   value={editing.title ?? ""}
@@ -266,7 +266,7 @@ export function AdminEventsClient({
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-[#A1A1AA]">URL Slug *</label>
+                <label className="text-xs font-semibold text-[#A3ADA5]">URL Slug *</label>
                 <Input
                   required
                   value={editing.slug ?? ""}
@@ -275,7 +275,7 @@ export function AdminEventsClient({
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-[#A1A1AA]">Category *</label>
+                <label className="text-xs font-semibold text-[#A3ADA5]">Category *</label>
                 <Input
                   required
                   value={editing.category ?? ""}
@@ -283,7 +283,7 @@ export function AdminEventsClient({
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-[#A1A1AA]">Event Status</label>
+                <label className="text-xs font-semibold text-[#A3ADA5]">Event Status</label>
                 <Select
                   value={editing.status ?? "registration_open"}
                   onChange={(e) => setEditing({ ...editing, status: e.target.value as EventRecord["status"] })}
@@ -296,7 +296,7 @@ export function AdminEventsClient({
                 </Select>
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-[#A1A1AA]">Participation Type</label>
+                <label className="text-xs font-semibold text-[#A3ADA5]">Participation Type</label>
                 <Select
                   value={editing.registration_type ?? "individual"}
                   onChange={(e) =>
@@ -313,7 +313,7 @@ export function AdminEventsClient({
               </div>
               <div className="grid grid-cols-3 gap-2">
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold text-[#A1A1AA]">Min Team</label>
+                  <label className="text-xs font-semibold text-[#A3ADA5]">Min Team</label>
                   <Input
                     type="number"
                     min={1}
@@ -322,7 +322,7 @@ export function AdminEventsClient({
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold text-[#A1A1AA]">Max Team</label>
+                  <label className="text-xs font-semibold text-[#A3ADA5]">Max Team</label>
                   <Input
                     type="number"
                     min={1}
@@ -331,7 +331,7 @@ export function AdminEventsClient({
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold text-[#A1A1AA]">Capacity</label>
+                  <label className="text-xs font-semibold text-[#A3ADA5]">Capacity</label>
                   <Input
                     type="number"
                     min={0}
@@ -346,7 +346,7 @@ export function AdminEventsClient({
                 </div>
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-[#A1A1AA]">Date</label>
+                <label className="text-xs font-semibold text-[#A3ADA5]">Date</label>
                 <Input
                   type="date"
                   value={editing.date ?? ""}
@@ -355,7 +355,7 @@ export function AdminEventsClient({
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold text-[#A1A1AA]">Start Time</label>
+                  <label className="text-xs font-semibold text-[#A3ADA5]">Start Time</label>
                   <Input
                     value={editing.time ?? ""}
                     onChange={(e) => setEditing({ ...editing, time: e.target.value })}
@@ -363,7 +363,7 @@ export function AdminEventsClient({
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold text-[#A1A1AA]">End Time</label>
+                  <label className="text-xs font-semibold text-[#A3ADA5]">End Time</label>
                   <Input
                     value={editing.end_time ?? ""}
                     onChange={(e) => setEditing({ ...editing, end_time: e.target.value })}
@@ -372,14 +372,14 @@ export function AdminEventsClient({
                 </div>
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-[#A1A1AA]">Venue</label>
+                <label className="text-xs font-semibold text-[#A3ADA5]">Venue</label>
                 <Input
                   value={editing.venue ?? ""}
                   onChange={(e) => setEditing({ ...editing, venue: e.target.value })}
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-[#A1A1AA]">Assigned Coordinator</label>
+                <label className="text-xs font-semibold text-[#A3ADA5]">Assigned Coordinator</label>
                 <Select
                   value={editing.coordinator_id ?? ""}
                   onChange={(e) => setEditing({ ...editing, coordinator_id: e.target.value || null })}
@@ -393,7 +393,7 @@ export function AdminEventsClient({
                 </Select>
               </div>
               <div className="space-y-1 sm:col-span-2">
-                <label className="text-xs font-semibold text-[#A1A1AA]">Description *</label>
+                <label className="text-xs font-semibold text-[#A3ADA5]">Description *</label>
                 <Textarea
                   required
                   value={editing.description ?? ""}
@@ -401,21 +401,21 @@ export function AdminEventsClient({
                 />
               </div>
               <div className="space-y-1 sm:col-span-2">
-                <label className="text-xs font-semibold text-[#A1A1AA]">Rules & Guidelines</label>
+                <label className="text-xs font-semibold text-[#A3ADA5]">Rules & Guidelines</label>
                 <Textarea
                   value={editing.rules ?? ""}
                   onChange={(e) => setEditing({ ...editing, rules: e.target.value })}
                 />
               </div>
               <div className="space-y-1 sm:col-span-2">
-                <label className="text-xs font-semibold text-[#A1A1AA]">Banner Image</label>
+                <label className="text-xs font-semibold text-[#A3ADA5]">Banner Image</label>
                 <div className="flex gap-2">
                   <Input
                     value={editing.banner_url ?? ""}
                     onChange={(e) => setEditing({ ...editing, banner_url: e.target.value })}
                     placeholder="https://... or upload"
                   />
-                  <label className="inline-flex items-center gap-1.5 rounded-xl border border-[#303030] bg-[#1D1D1D] px-3 text-xs font-semibold text-white cursor-pointer shrink-0">
+                  <label className="inline-flex items-center gap-1.5 rounded-xl border border-[#26372C] bg-[#101B14] px-3 text-xs font-semibold text-white cursor-pointer shrink-0">
                     <Upload className="h-3.5 w-3.5" />
                     {uploadingBanner ? "..." : "Upload"}
                     <input
@@ -429,7 +429,7 @@ export function AdminEventsClient({
               </div>
             </div>
 
-            <div className="flex justify-end gap-3 border-t border-[#303030] pt-4">
+            <div className="flex justify-end gap-3 border-t border-[#26372C] pt-4">
               <Button type="button" variant="outline" onClick={() => setEditing(null)}>
                 Cancel
               </Button>
@@ -456,24 +456,24 @@ export function AdminEventsClient({
                 Configured Fields ({(fieldsByEvent[formBuilderEvent.id] ?? []).length})
               </p>
               {(fieldsByEvent[formBuilderEvent.id] ?? []).length === 0 ? (
-                <p className="text-xs text-[#A1A1AA]">No custom fields added yet.</p>
+                <p className="text-xs text-[#A3ADA5]">No custom fields added yet.</p>
               ) : (
                 <div className="space-y-2">
                   {(fieldsByEvent[formBuilderEvent.id] ?? []).map((f) => (
                     <div
                       key={f.id}
-                      className="flex items-center justify-between rounded-xl border border-[#303030] bg-[#1D1D1D] px-4 py-2.5 text-xs"
+                      className="flex items-center justify-between rounded-xl border border-[#26372C] bg-[#101B14] px-4 py-2.5 text-xs"
                     >
                       <div>
                         <span className="font-bold text-white">{f.label}</span>
-                        <span className="ml-2 text-[#A1A1AA]">
+                        <span className="ml-2 text-[#A3ADA5]">
                           ({f.field_type}) {f.is_required ? "• Required" : "• Optional"}
                         </span>
                       </div>
                       <button
                         type="button"
                         onClick={() => deleteCustomFormFieldAction(f.id)}
-                        className="text-red-400 hover:text-red-300"
+                        className="text-amber-400 hover:text-amber-200"
                         aria-label="Delete field"
                       >
                         <Trash2 className="h-4 w-4" />
@@ -484,8 +484,8 @@ export function AdminEventsClient({
               )}
             </div>
 
-            <form onSubmit={handleAddField} className="space-y-3 border-t border-[#303030] pt-4">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#C62828]">
+            <form onSubmit={handleAddField} className="space-y-3 border-t border-[#26372C] pt-4">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#00C853]">
                 Add Custom Field
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

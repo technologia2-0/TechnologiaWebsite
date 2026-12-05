@@ -2,9 +2,10 @@
 
 import * as React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Search, Calendar, MapPin, Users, ArrowRight } from "lucide-react";
 import type { EventRecord } from "@/types/database";
-import { EVENT_STATUS_LABELS } from "@/lib/constants";
+import { EVENT_STATUS_LABELS, getEventArtwork } from "@/lib/constants";
 import { Input, Select } from "@/components/ui/Input";
 import { EmptyState } from "@/components/ui/EmptyState";
 
@@ -37,9 +38,9 @@ export function EventsCatalogClient({ events }: { events: EventRecord[] }) {
 
   return (
     <div className="space-y-8">
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-3 rounded-2xl border border-[#303030] bg-[#151515] p-4">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-3 rounded-2xl border border-[#26372C] bg-[#0A120D] p-4">
         <div className="relative md:col-span-2">
-          <Search className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#71717A]" />
+          <Search className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#6E7A72]" />
           <Input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -75,42 +76,62 @@ export function EventsCatalogClient({ events }: { events: EventRecord[] }) {
           {filtered.map((ev) => {
             const statusCfg =
               EVENT_STATUS_LABELS[ev.status] ?? EVENT_STATUS_LABELS.registration_open;
+            const art = getEventArtwork(ev.slug);
+            const cover = ev.banner_url || art.image;
+
             return (
               <Link
                 key={ev.id}
                 href={`/events/${ev.slug}`}
-                className="group flex flex-col justify-between rounded-2xl border border-[#303030] bg-[#1D1D1D] p-6 transition-all hover:-translate-y-1 hover:border-[#C62828]/70"
+                className="group flex flex-col justify-between overflow-hidden rounded-2xl doomsday-card"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#C62828]">
+                  <div className="relative h-48 w-full overflow-hidden border-b border-[#26372C] bg-[#0A120D]">
+                    <Image
+                      src={cover}
+                      alt={ev.title}
+                      fill
+                      loading="lazy"
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#101B14] via-[#101B14]/35 to-transparent" />
+                    <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+                      <span className="rounded-md border border-[#AEB8B1]/25 bg-[#050806]/80 px-2.5 py-0.5 font-mono text-[10px] font-bold tracking-widest text-[#AEB8B1]">
+                        {art.code}
+                      </span>
+                      <span
+                        className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${statusCfg.badgeClass}`}
+                      >
+                        {statusCfg.label}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="p-6 pb-4">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#00C853]">
                       {ev.category || ev.event_type}
                     </span>
-                    <span
-                      className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${statusCfg.badgeClass}`}
-                    >
-                      {statusCfg.label}
-                    </span>
+                    <h2 className="mt-1 font-[family-name:var(--font-space-grotesk)] text-xl font-extrabold text-[#F5F7F5] group-hover:text-[#39FF88] transition-colors">
+                      {ev.title}
+                    </h2>
+                    {ev.tagline && (
+                      <p className="mt-1 text-xs font-medium text-[#AEB8B1]">{ev.tagline}</p>
+                    )}
+                    <p className="mt-3 text-sm text-[#A3ADA5] line-clamp-3 leading-relaxed">
+                      {ev.description}
+                    </p>
                   </div>
-                  <h2 className="font-[family-name:var(--font-space-grotesk)] text-xl font-extrabold text-white group-hover:text-red-300 transition-colors">
-                    {ev.title}
-                  </h2>
-                  {ev.tagline && (
-                    <p className="mt-1 text-xs font-medium text-zinc-400">{ev.tagline}</p>
-                  )}
-                  <p className="mt-3 text-sm text-[#A1A1AA] line-clamp-3 leading-relaxed">
-                    {ev.description}
-                  </p>
                 </div>
 
-                <div className="mt-6 space-y-2 border-t border-[#303030] pt-4 text-xs text-[#A1A1AA]">
+                <div className="px-6 pb-6 pt-4 space-y-2 border-t border-[#26372C]/70 text-xs text-[#A3ADA5]">
                   <div className="flex items-center justify-between">
                     <span className="inline-flex items-center gap-1.5">
-                      <Calendar className="h-3.5 w-3.5 text-[#C62828]" />
+                      <Calendar className="h-3.5 w-3.5 text-[#00C853]" />
                       {ev.date || "14–16 Dec 2026"} {ev.time ? `• ${ev.time}` : ""}
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <Users className="h-3.5 w-3.5 text-[#C62828]" />
+                      <Users className="h-3.5 w-3.5 text-[#00C853]" />
                       {ev.registration_type === "individual"
                         ? "Individual"
                         : ev.registration_type === "team"
@@ -120,11 +141,11 @@ export function EventsCatalogClient({ events }: { events: EventRecord[] }) {
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="inline-flex items-center gap-1.5 truncate">
-                      <MapPin className="h-3.5 w-3.5 text-[#C62828]" />
+                      <MapPin className="h-3.5 w-3.5 text-[#00C853]" />
                       {ev.venue || "Main Campus"}
                     </span>
-                    <span className="inline-flex items-center gap-1 font-semibold text-white group-hover:text-[#C62828]">
-                      View & Register <ArrowRight className="h-3.5 w-3.5" />
+                    <span className="inline-flex items-center gap-1 font-semibold text-[#39FF88]">
+                      Explore Event <ArrowRight className="h-3.5 w-3.5" />
                     </span>
                   </div>
                 </div>

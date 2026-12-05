@@ -25,67 +25,67 @@ export default async function AboutPage() {
   return (
     <PublicShell>
       <div className="mx-auto max-w-6xl px-4 sm:px-6 py-16 space-y-16">
-        <header className="space-y-4 border-b border-[#303030] pb-10">
-          <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#C62828]">
+        <header className="space-y-4 border-b border-[#26372C] pb-10">
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#00C853]">
             FEST DOSSIER
           </p>
-          <h1 className="font-[family-name:var(--font-space-grotesk)] text-4xl sm:text-5xl font-black text-white">
+          <h1 className="font-[family-name:var(--font-space-grotesk)] text-4xl sm:text-5xl font-black text-metallic">
             {homepage.about_title}
           </h1>
-          <p className="max-w-3xl text-base sm:text-lg text-[#A1A1AA] leading-relaxed">
+          <p className="max-w-3xl text-base sm:text-lg text-[#A3ADA5] leading-relaxed">
             {homepage.about_description}
           </p>
         </header>
 
         <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="rounded-2xl border border-[#303030] bg-[#1D1D1D] p-7 space-y-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#C62828]/15 border border-[#C62828]/50 text-[#C62828]">
+          <div className="rounded-2xl border border-[#26372C] bg-[#101B14] p-7 space-y-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#008F52]/20 border border-[#00C853]/50 text-[#00C853]">
               <Cpu className="h-5 w-5" />
             </div>
-            <h2 className="text-xl font-bold text-white">Vision</h2>
-            <p className="text-sm text-[#A1A1AA] leading-relaxed">{homepage.vision_text}</p>
+            <h2 className="text-xl font-bold text-[#F5F7F5]">Vision</h2>
+            <p className="text-sm text-[#A3ADA5] leading-relaxed">{homepage.vision_text}</p>
           </div>
 
-          <div className="rounded-2xl border border-[#303030] bg-[#1D1D1D] p-7 space-y-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#C62828]/15 border border-[#C62828]/50 text-[#C62828]">
+          <div className="rounded-2xl border border-[#26372C] bg-[#101B14] p-7 space-y-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#008F52]/20 border border-[#00C853]/50 text-[#00C853]">
               <Shield className="h-5 w-5" />
             </div>
-            <h2 className="text-xl font-bold text-white">Mission</h2>
-            <p className="text-sm text-[#A1A1AA] leading-relaxed">{homepage.mission_text}</p>
+            <h2 className="text-xl font-bold text-[#F5F7F5]">Mission</h2>
+            <p className="text-sm text-[#A3ADA5] leading-relaxed">{homepage.mission_text}</p>
           </div>
         </section>
 
-        <section className="rounded-2xl border border-[#C62828]/40 bg-[#151515] p-8 space-y-6">
+        <section className="rounded-2xl border border-[#00C853]/40 bg-[#0A120D] p-8 space-y-6 emerald-glow-border">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <h2 className="text-2xl font-bold text-white">
+              <h2 className="text-2xl font-bold text-[#F5F7F5]">
                 Edition 2.0: Avengers: Doomsday
               </h2>
-              <p className="mt-1 text-sm text-[#A1A1AA]">
+              <p className="mt-1 text-sm text-[#A3ADA5]">
                 Organised jointly by Computer Science (CS), Information Technology (IT), and Data Science (DS).
               </p>
             </div>
-            <div className="inline-flex items-center gap-2 rounded-xl border border-[#303030] bg-[#1D1D1D] px-4 py-2 text-sm font-semibold text-white">
-              <Calendar className="h-4 w-4 text-[#C62828]" />
+            <div className="inline-flex items-center gap-2 rounded-xl border border-[#26372C] bg-[#101B14] px-4 py-2 text-sm font-semibold text-[#F5F7F5]">
+              <Calendar className="h-4 w-4 text-[#00C853]" />
               {homepage.fest_dates_label}
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm text-[#A1A1AA]">
-            <div className="rounded-xl border border-[#303030] bg-[#1D1D1D] p-4">
-              <p className="font-bold text-white">Unified Student Ecosystem</p>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm text-[#A3ADA5]">
+            <div className="rounded-xl border border-[#26372C] bg-[#101B14] p-4">
+              <p className="font-bold text-[#F5F7F5]">Unified Student Ecosystem</p>
               <p className="mt-1 text-xs">
                 Single student account for multi-event participation, live schedule tracking, QR passes, and instant certificates.
               </p>
             </div>
-            <div className="rounded-xl border border-[#303030] bg-[#1D1D1D] p-4">
-              <p className="font-bold text-white">Transparent PR Scoring</p>
+            <div className="rounded-xl border border-[#26372C] bg-[#101B14] p-4">
+              <p className="font-bold text-[#F5F7F5]">Transparent PR Scoring</p>
               <p className="mt-1 text-xs">
                 100 / 50 / 20 PR point system with CS, IT & DS excluded from Best Department Trophy competition.
               </p>
             </div>
-            <div className="rounded-xl border border-[#303030] bg-[#1D1D1D] p-4">
-              <p className="font-bold text-white">Audited Operations</p>
+            <div className="rounded-xl border border-[#26372C] bg-[#101B14] p-4">
+              <p className="font-bold text-[#F5F7F5]">Audited Operations</p>
               <p className="mt-1 text-xs">
                 Role-based admin controls, live QR attendance check-ins, and real-time analytics exports.
               </p>
@@ -95,20 +95,20 @@ export default async function AboutPage() {
 
         {history && history.length > 0 && (
           <section className="space-y-6">
-            <h2 className="text-2xl font-bold text-white flex items-center gap-2">
-              <Award className="h-5 w-5 text-[#C62828]" /> Past Editions Archive
+            <h2 className="text-2xl font-bold text-[#F5F7F5] flex items-center gap-2">
+              <Award className="h-5 w-5 text-[#00C853]" /> Past Editions Archive
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {history.map((item) => (
-                <div key={item.id} className="rounded-2xl border border-[#303030] bg-[#1D1D1D] p-6 space-y-2">
+                <div key={item.id} className="rounded-2xl border border-[#26372C] bg-[#101B14] p-6 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-lg font-extrabold text-white">Technologia {item.year}</span>
+                    <span className="text-lg font-extrabold text-[#F5F7F5]">Technologia {item.year}</span>
                     {item.theme && (
-                      <span className="text-xs font-semibold text-[#C62828]">{item.theme}</span>
+                      <span className="text-xs font-semibold text-[#00C853]">{item.theme}</span>
                     )}
                   </div>
-                  <p className="text-sm text-[#A1A1AA]">{item.short_description}</p>
-                  <div className="pt-2 flex gap-4 text-xs text-zinc-400">
+                  <p className="text-sm text-[#A3ADA5]">{item.short_description}</p>
+                  <div className="pt-2 flex gap-4 text-xs text-[#AEB8B1]">
                     <span>Participants: {item.participants_count}</span>
                     <span>Events: {item.events_count}</span>
                     {item.winning_department && <span>Trophy: {item.winning_department}</span>}

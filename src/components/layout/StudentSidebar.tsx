@@ -11,12 +11,12 @@ import {
   Award,
   User,
   LogOut,
-  Shield,
   Menu,
   X,
   ExternalLink,
 } from "lucide-react";
 import { logoutAction } from "@/app/auth/actions";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { cn } from "@/lib/utils";
 
 interface StudentSidebarProps {
@@ -50,25 +50,18 @@ export function StudentSidebar({
   ];
 
   const sidebarBody = (
-    <div className="flex h-full flex-col justify-between bg-[#151515] border-r border-[#303030] p-4">
+    <div className="flex h-full flex-col justify-between bg-[#0A120D] border-r border-[#26372C] p-4">
       <div className="space-y-6">
-        <Link href="/" className="flex items-center gap-3 px-2 pt-1">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#C62828]/60 bg-[#C62828]/15 text-[#C62828]">
-            <Shield className="h-5 w-5" />
-          </div>
-          <div>
-            <p className="font-[family-name:var(--font-space-grotesk)] text-sm font-extrabold tracking-wider text-white">
-              TECHNOLOGIA <span className="text-[#C62828]">2.0</span>
-            </p>
-            <p className="text-[10px] uppercase tracking-[0.2em] text-[#A1A1AA]">
-              Student Portal
-            </p>
-          </div>
+        <Link href="/" className="block px-2 pt-1">
+          <BrandLogo size="sm" />
+          <p className="mt-1.5 text-[10px] font-bold uppercase tracking-[0.22em] text-[#00C853]">
+            Student Portal
+          </p>
         </Link>
 
-        <div className="rounded-xl border border-[#303030] bg-[#1D1D1D] p-3">
-          <p className="truncate text-sm font-bold text-white">{studentName}</p>
-          <p className="text-xs text-[#A1A1AA] uppercase">{department} Department</p>
+        <div className="rounded-xl border border-[#26372C] bg-[#101B14] p-3">
+          <p className="truncate text-sm font-bold text-[#F5F7F5]">{studentName}</p>
+          <p className="text-xs text-[#A3ADA5] uppercase">{department} Department</p>
         </div>
 
         <nav className="space-y-1">
@@ -87,16 +80,16 @@ export function StudentSidebar({
                 className={cn(
                   "flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium transition-colors",
                   active
-                    ? "bg-[#C62828]/20 text-white border border-[#C62828]/50"
-                    : "text-[#A1A1AA] hover:bg-white/5 hover:text-white"
+                    ? "bg-[#008F52]/20 text-[#39FF88] border border-[#00C853]/50"
+                    : "text-[#A3ADA5] hover:bg-[#101B14] hover:text-[#F5F7F5]"
                 )}
               >
                 <span className="flex items-center gap-3">
-                  <Icon className={cn("h-4 w-4", active && "text-[#C62828]")} />
+                  <Icon className={cn("h-4 w-4", active && "text-[#39FF88]")} />
                   {item.label}
                 </span>
                 {item.badge !== undefined && (
-                  <span className="rounded-full bg-[#C62828] px-2 py-0.5 text-[10px] font-bold text-white">
+                  <span className="rounded-full bg-[#00C853] px-2 py-0.5 text-[10px] font-bold text-[#050806]">
                     {item.badge}
                   </span>
                 )}
@@ -106,11 +99,11 @@ export function StudentSidebar({
         </nav>
       </div>
 
-      <div className="space-y-2 border-t border-[#303030] pt-4">
+      <div className="space-y-2 border-t border-[#26372C] pt-4">
         {isStaff && (
           <Link
             href="/admin"
-            className="flex items-center justify-between rounded-xl border border-[#C62828]/40 bg-[#C62828]/10 px-3 py-2 text-xs font-semibold text-red-300 hover:bg-[#C62828]/20"
+            className="flex items-center justify-between rounded-xl border border-[#00C853]/40 bg-[#008F52]/15 px-3 py-2 text-xs font-semibold text-[#39FF88] hover:bg-[#008F52]/25"
           >
             <span>Switch to Admin Portal</span>
             <ExternalLink className="h-3.5 w-3.5" />
@@ -118,7 +111,7 @@ export function StudentSidebar({
         )}
         <Link
           href="/events"
-          className="flex items-center justify-between rounded-xl px-3 py-2 text-xs font-medium text-[#A1A1AA] hover:bg-white/5 hover:text-white"
+          className="flex items-center justify-between rounded-xl px-3 py-2 text-xs font-medium text-[#A3ADA5] hover:bg-[#101B14] hover:text-[#F5F7F5]"
         >
           <span>Browse Public Events</span>
           <ExternalLink className="h-3.5 w-3.5" />
@@ -126,7 +119,7 @@ export function StudentSidebar({
         <form action={logoutAction}>
           <button
             type="submit"
-            className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-red-400 hover:bg-[#8B0000]/20 cursor-pointer"
+            className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-amber-300 hover:bg-amber-950/30 cursor-pointer"
           >
             <LogOut className="h-4 w-4" /> Sign Out
           </button>
@@ -138,21 +131,19 @@ export function StudentSidebar({
   return (
     <>
       <aside className="hidden lg:block w-68 shrink-0">
-        <div className="sticky top-0 h-screen">
-          {sidebarBody}
-        </div>
+        <div className="sticky top-0 h-screen">{sidebarBody}</div>
       </aside>
 
       {/* Mobile Top Bar */}
-      <div className="lg:hidden sticky top-0 z-40 flex h-14 items-center justify-between border-b border-[#303030] bg-[#151515] px-4">
-        <Link href="/dashboard" className="font-[family-name:var(--font-space-grotesk)] text-sm font-extrabold text-white">
-          TECHNOLOGIA <span className="text-[#C62828]">2.0</span>
+      <div className="lg:hidden sticky top-0 z-40 flex h-14 items-center justify-between border-b border-[#26372C] bg-[#0A120D] px-4">
+        <Link href="/dashboard">
+          <BrandLogo size="sm" />
         </Link>
         <div className="flex items-center gap-3">
           {unreadCount > 0 && (
-            <Link href="/dashboard/notifications" className="relative text-zinc-300">
+            <Link href="/dashboard/notifications" className="relative text-[#AEB8B1]">
               <Bell className="h-5 w-5" />
-              <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#C62828] text-[9px] font-bold text-white">
+              <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#00C853] text-[9px] font-bold text-[#050806]">
                 {unreadCount}
               </span>
             </Link>
@@ -160,7 +151,7 @@ export function StudentSidebar({
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            className="rounded-lg border border-[#303030] p-1.5 text-zinc-300"
+            className="rounded-lg border border-[#26372C] p-1.5 text-[#AEB8B1]"
             aria-label="Toggle student menu"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -170,9 +161,7 @@ export function StudentSidebar({
 
       {mobileOpen && (
         <div className="lg:hidden fixed inset-0 z-50 flex">
-          <div className="w-72 h-full">
-            {sidebarBody}
-          </div>
+          <div className="w-72 h-full">{sidebarBody}</div>
           <div className="flex-1 bg-black/70" onClick={() => setMobileOpen(false)} />
         </div>
       )}

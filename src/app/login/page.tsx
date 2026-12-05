@@ -3,11 +3,13 @@
 import * as React from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Shield, Lock, Mail, ArrowRight } from "lucide-react";
+import { Lock, Mail, ArrowRight } from "lucide-react";
 import { loginAction } from "@/app/auth/actions";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { ErrorBanner } from "@/components/ui/EmptyState";
+import { MultiverseBackdrop } from "@/components/public/MultiverseBackdrop";
 
 function LoginForm() {
   const searchParams = useSearchParams();
@@ -18,18 +20,16 @@ function LoginForm() {
   const errorMessage = state?.error || urlError;
 
   return (
-    <div className="w-full max-w-md rounded-2xl border border-[#303030] bg-[#151515]/95 p-8 shadow-[0_24px_60px_rgba(0,0,0,0.8)] backdrop-blur-xl">
-      <div className="mb-8 text-center">
-        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-[#C62828]/50 bg-[#C62828]/15 text-[#C62828]">
-          <Shield className="h-6 w-6" />
-        </div>
-        <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#C62828]">
-          TECHNOLOGIA 2.0
+    <div className="w-full max-w-md rounded-2xl border border-[#26372C] bg-[#0A120D]/92 p-8 shadow-[0_24px_70px_rgba(0,0,0,0.85)] backdrop-blur-xl emerald-glow-border">
+      <div className="mb-8 text-center flex flex-col items-center">
+        <BrandLogo size="md" className="mb-4" />
+        <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#00C853]">
+          AVENGERS: DOOMSDAY PORTAL
         </p>
-        <h1 className="mt-2 font-[family-name:var(--font-space-grotesk)] text-2xl font-bold text-white">
+        <h1 className="mt-2 font-[family-name:var(--font-space-grotesk)] text-2xl font-bold text-metallic">
           Access Command Portal
         </h1>
-        <p className="mt-1 text-sm text-[#A1A1AA]">
+        <p className="mt-1 text-sm text-[#A3ADA5]">
           Sign in with your student or authorised organiser credentials.
         </p>
       </div>
@@ -44,11 +44,11 @@ function LoginForm() {
         <input type="hidden" name="next" value={nextPath} />
 
         <div className="space-y-1.5">
-          <label htmlFor="email" className="text-xs font-semibold uppercase tracking-wider text-[#A1A1AA]">
+          <label htmlFor="email" className="text-xs font-semibold uppercase tracking-wider text-[#A3ADA5]">
             Email Address
           </label>
           <div className="relative">
-            <Mail className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#71717A]" />
+            <Mail className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#6E7A72]" />
             <Input
               id="email"
               name="email"
@@ -63,18 +63,18 @@ function LoginForm() {
 
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
-            <label htmlFor="password" className="text-xs font-semibold uppercase tracking-wider text-[#A1A1AA]">
+            <label htmlFor="password" className="text-xs font-semibold uppercase tracking-wider text-[#A3ADA5]">
               Password
             </label>
             <Link
               href="/forgot-password"
-              className="text-xs font-medium text-[#C62828] hover:text-red-400 transition-colors"
+              className="text-xs font-medium text-[#00C853] hover:text-[#39FF88] transition-colors"
             >
               Forgot password?
             </Link>
           </div>
           <div className="relative">
-            <Lock className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#71717A]" />
+            <Lock className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#6E7A72]" />
             <Input
               id="password"
               name="password"
@@ -93,9 +93,9 @@ function LoginForm() {
         </Button>
       </form>
 
-      <div className="mt-6 border-t border-[#303030] pt-5 text-center text-sm text-[#A1A1AA]">
+      <div className="mt-6 border-t border-[#26372C] pt-5 text-center text-sm text-[#A3ADA5]">
         New participant?{" "}
-        <Link href="/register" className="font-semibold text-white hover:text-[#C62828] transition-colors">
+        <Link href="/register" className="font-semibold text-[#F5F7F5] hover:text-[#39FF88] transition-colors">
           Create Student Account
         </Link>
       </div>
@@ -105,13 +105,13 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#090909] px-4 py-12 multiverse-grid">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(198,40,40,0.18),transparent_55%)]" />
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#050806] px-4 py-12">
+      <MultiverseBackdrop />
       <div className="relative z-10 w-full flex flex-col items-center">
-        <Link href="/" className="mb-6 text-xs font-semibold uppercase tracking-[0.2em] text-[#A1A1AA] hover:text-white">
+        <Link href="/" className="mb-6 text-xs font-semibold uppercase tracking-[0.2em] text-[#A3ADA5] hover:text-[#39FF88]">
           ← Back to Technologia 2.0
         </Link>
-        <React.Suspense fallback={<div className="h-96 w-full max-w-md animate-pulse rounded-2xl bg-[#151515]" />}>
+        <React.Suspense fallback={<div className="h-96 w-full max-w-md animate-pulse rounded-2xl bg-[#101B14]" />}>
           <LoginForm />
         </React.Suspense>
       </div>

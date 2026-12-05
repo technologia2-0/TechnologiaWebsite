@@ -48,16 +48,16 @@ export function AdminHelpdeskClient({
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#303030] pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#26372C] pb-6">
         <div>
           <h1 className="font-[family-name:var(--font-space-grotesk)] text-3xl font-black text-white">
             Participant Helpdesk
           </h1>
-          <p className="text-sm text-[#A1A1AA]">
+          <p className="text-sm text-[#A3ADA5]">
             Triage student queries, add internal notes, and dispatch ticket resolutions.
           </p>
         </div>
-        <div className="rounded-xl border border-[#303030] bg-[#1D1D1D] px-4 py-2 text-xs">
+        <div className="rounded-xl border border-[#26372C] bg-[#101B14] px-4 py-2 text-xs">
           Open: <strong>{tickets.filter((t) => t.status === "open").length}</strong> • Avg Resolution:{" "}
           <strong>{avgResolutionHours}h</strong>
         </div>
@@ -72,8 +72,8 @@ export function AdminHelpdeskClient({
               onClick={() => selectTicket(t)}
               className={`w-full text-left rounded-2xl border p-4 space-y-1.5 transition-colors cursor-pointer ${
                 selected?.id === t.id
-                  ? "border-[#C62828] bg-[#1D1D1D]"
-                  : "border-[#303030] bg-[#151515] hover:border-zinc-600"
+                  ? "border-[#00C853] bg-[#101B14]"
+                  : "border-[#26372C] bg-[#0A120D] hover:border-zinc-600"
               }`}
             >
               <div className="flex items-center justify-between">
@@ -84,7 +84,7 @@ export function AdminHelpdeskClient({
                       ? "success"
                       : t.status === "in_progress"
                       ? "warning"
-                      : "crimson"
+                      : "emerald"
                   }
                   className="capitalize"
                 >
@@ -92,7 +92,7 @@ export function AdminHelpdeskClient({
                 </Badge>
               </div>
               <p className="font-bold text-sm text-white">{t.subject}</p>
-              <p className="text-xs text-[#A1A1AA]">
+              <p className="text-xs text-[#A3ADA5]">
                 {t.requester_name} ({t.requester_email})
               </p>
             </button>
@@ -101,8 +101,8 @@ export function AdminHelpdeskClient({
 
         <div className="lg:col-span-7">
           {!selected ? (
-            <div className="rounded-2xl border border-[#303030] bg-[#151515] p-12 text-center text-sm text-[#A1A1AA]">
-              <LifeBuoy className="mx-auto h-8 w-8 text-[#C62828] mb-2" />
+            <div className="rounded-2xl border border-[#26372C] bg-[#0A120D] p-12 text-center text-sm text-[#A3ADA5]">
+              <LifeBuoy className="mx-auto h-8 w-8 text-[#00C853] mb-2" />
               Select a ticket to view details and respond.
             </div>
           ) : (
@@ -120,22 +120,22 @@ export function AdminHelpdeskClient({
                 setBusy(false);
                 setNote("");
               }}
-              className="rounded-2xl border border-[#303030] bg-[#1D1D1D] p-6 space-y-4"
+              className="rounded-2xl border border-[#26372C] bg-[#101B14] p-6 space-y-4"
             >
-              <div className="border-b border-[#303030] pb-4 space-y-1">
+              <div className="border-b border-[#26372C] pb-4 space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs text-[#C62828]">{selected.ticket_code}</span>
-                  <span className="text-xs text-[#A1A1AA]">
+                  <span className="font-mono text-xs text-[#00C853]">{selected.ticket_code}</span>
+                  <span className="text-xs text-[#A3ADA5]">
                     {new Date(selected.created_at).toLocaleString()}
                   </span>
                 </div>
                 <h2 className="text-xl font-bold text-white">{selected.subject}</h2>
-                <p className="text-xs text-[#A1A1AA]">
+                <p className="text-xs text-[#A3ADA5]">
                   From: {selected.requester_name} ({selected.requester_email}) • Category: {selected.category}
                 </p>
               </div>
 
-              <div className="rounded-xl border border-[#303030] bg-[#151515] p-4 text-sm text-zinc-200 whitespace-pre-line">
+              <div className="rounded-xl border border-[#26372C] bg-[#0A120D] p-4 text-sm text-zinc-200 whitespace-pre-line">
                 {selected.description}
               </div>
 
@@ -158,7 +158,7 @@ export function AdminHelpdeskClient({
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-[#A1A1AA]">
+                <label className="text-xs font-semibold text-[#A3ADA5]">
                   Response to Student (sends notification if registered)
                 </label>
                 <Textarea
@@ -170,7 +170,7 @@ export function AdminHelpdeskClient({
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-[#A1A1AA]">Add Internal Note</label>
+                <label className="text-xs font-semibold text-[#A3ADA5]">Add Internal Note</label>
                 <Input
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
@@ -182,7 +182,7 @@ export function AdminHelpdeskClient({
                 <div className="space-y-1.5">
                   <p className="text-xs font-bold text-white">Internal Notes</p>
                   {selected.internal_notes.map((n, idx) => (
-                    <p key={idx} className="rounded-lg bg-[#151515] px-3 py-2 text-xs text-[#A1A1AA]">
+                    <p key={idx} className="rounded-lg bg-[#0A120D] px-3 py-2 text-xs text-[#A3ADA5]">
                       <strong className="text-zinc-200">{n.author}:</strong> {n.note}
                     </p>
                   ))}

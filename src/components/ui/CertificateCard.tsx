@@ -43,25 +43,25 @@ export function CertificateCard({
     const w = doc.internal.pageSize.getWidth();
     const h = doc.internal.pageSize.getHeight();
 
-    // Dark cinematic certificate backdrop
-    doc.setFillColor(9, 9, 9);
+    // Dark Emerald Doomsday certificate backdrop
+    doc.setFillColor(5, 8, 6);
     doc.rect(0, 0, w, h, "F");
 
-    // Outer metallic & crimson border
-    doc.setDrawColor(198, 40, 40);
+    // Outer emerald & metallic silver border
+    doc.setDrawColor(0, 200, 83);
     doc.setLineWidth(1.8);
     doc.rect(10, 10, w - 20, h - 20);
-    doc.setDrawColor(120, 120, 130);
+    doc.setDrawColor(174, 184, 177);
     doc.setLineWidth(0.4);
     doc.rect(14, 14, w - 28, h - 28);
 
     // Header
-    doc.setTextColor(198, 40, 40);
+    doc.setTextColor(0, 200, 83);
     doc.setFont("helvetica", "bold");
     doc.setFontSize(12);
     doc.text("TECHNOLOGIA 2.0  •  AVENGERS: DOOMSDAY EDITION", w / 2, 32, { align: "center" });
 
-    doc.setTextColor(255, 255, 255);
+    doc.setTextColor(245, 247, 245);
     doc.setFontSize(30);
     const title =
       certificateType === "winner"
@@ -71,17 +71,17 @@ export function CertificateCard({
         : "CERTIFICATE OF PARTICIPATION";
     doc.text(title, w / 2, 50, { align: "center" });
 
-    doc.setTextColor(161, 161, 170);
+    doc.setTextColor(163, 173, 165);
     doc.setFont("helvetica", "normal");
     doc.setFontSize(12);
     doc.text("THIS CREDENTIAL IS PROUDLY CONFERRED UPON", w / 2, 68, { align: "center" });
 
-    doc.setTextColor(255, 255, 255);
+    doc.setTextColor(245, 247, 245);
     doc.setFont("helvetica", "bold");
     doc.setFontSize(26);
     doc.text(studentName.toUpperCase(), w / 2, 84, { align: "center" });
 
-    doc.setTextColor(212, 212, 216);
+    doc.setTextColor(174, 184, 177);
     doc.setFont("helvetica", "normal");
     doc.setFontSize(13);
     const line1 = `Department of ${department.toUpperCase()}`;
@@ -95,17 +95,17 @@ export function CertificateCard({
     });
 
     // Signatures
-    doc.setDrawColor(80, 80, 90);
+    doc.setDrawColor(174, 184, 177);
     doc.line(35, 160, 95, 160);
     doc.line(w - 95, 160, w - 35, 160);
     doc.setFontSize(10);
-    doc.setTextColor(255, 255, 255);
+    doc.setTextColor(245, 247, 245);
     doc.text("Chairperson, Technologia 2.0", 65, 167, { align: "center" });
     doc.text("Faculty Convener (CS • IT • DS)", w - 65, 167, { align: "center" });
 
     // Footer verification metadata
     doc.setFontSize(9);
-    doc.setTextColor(161, 161, 170);
+    doc.setTextColor(163, 173, 165);
     doc.text(`Certificate ID: ${certificateCode}   |   Hash: ${qrHash.slice(0, 16)}`, w / 2, 185, {
       align: "center",
     });
@@ -129,17 +129,20 @@ export function CertificateCard({
 
   return (
     <div
-      className="relative overflow-hidden rounded-2xl border border-[#C62828]/40 bg-[#151515] p-6 shadow-[0_12px_40px_rgba(0,0,0,0.6)]"
+      className="relative overflow-hidden rounded-2xl border border-[#00C853]/40 bg-[#0A120D] p-6 shadow-[0_12px_40px_rgba(0,0,0,0.65)]"
       style={
         backgroundUrl
-          ? { backgroundImage: `linear-gradient(rgba(9,9,9,0.88), rgba(9,9,9,0.92)), url(${backgroundUrl})`, backgroundSize: "cover" }
+          ? {
+              backgroundImage: `linear-gradient(rgba(5,8,6,0.88), rgba(5,8,6,0.92)), url(${backgroundUrl})`,
+              backgroundSize: "cover",
+            }
           : undefined
       }
     >
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div className="space-y-3">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#C62828]">
-            <Award className="h-4 w-4" />
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#39FF88]">
+            <Award className="h-4 w-4 text-[#00C853]" />
             <span>
               {certificateType === "winner"
                 ? "Victor Citation"
@@ -148,14 +151,14 @@ export function CertificateCard({
                 : "Participation Credential"}
             </span>
           </div>
-          <h3 className="text-2xl font-extrabold tracking-tight text-white">{eventTitle}</h3>
-          <p className="text-sm text-[#A1A1AA]">
-            Awarded to <span className="font-semibold text-white">{studentName}</span> ({department.toUpperCase()})
+          <h3 className="text-2xl font-extrabold tracking-tight text-[#F5F7F5]">{eventTitle}</h3>
+          <p className="text-sm text-[#A3ADA5]">
+            Awarded to <span className="font-semibold text-[#F5F7F5]">{studentName}</span> ({department.toUpperCase()})
             {positionLabel ? ` • ${positionLabel}` : ""}
           </p>
-          <div className="flex flex-wrap items-center gap-4 pt-1 text-xs text-[#A1A1AA]">
-            <span className="inline-flex items-center gap-1 font-mono text-zinc-200">
-              <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
+          <div className="flex flex-wrap items-center gap-4 pt-1 text-xs text-[#A3ADA5]">
+            <span className="inline-flex items-center gap-1 font-mono text-[#AEB8B1]">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#00C853]" />
               {certificateCode}
             </span>
             <span>Issued {new Date(issuedAt).toLocaleDateString()}</span>

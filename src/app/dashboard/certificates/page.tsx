@@ -19,18 +19,18 @@ export default async function StudentCertificatesPage() {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#303030] pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#26372C] pb-6">
         <div>
           <h1 className="font-[family-name:var(--font-space-grotesk)] text-3xl font-black text-white">
             My Certificates
           </h1>
-          <p className="text-sm text-[#A1A1AA]">
+          <p className="text-sm text-[#A3ADA5]">
             Download official Technologia 2.0 credentials with embedded QR verification codes.
           </p>
         </div>
         <Link
           href="/verify-certificate"
-          className="text-xs font-semibold text-[#C62828] hover:underline"
+          className="text-xs font-semibold text-[#00C853] hover:underline"
         >
           Public Verification Portal →
         </Link>

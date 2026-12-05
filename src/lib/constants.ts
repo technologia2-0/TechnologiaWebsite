@@ -6,7 +6,7 @@ export const FEST_INFO = {
   datesLabel: "14–16 December 2026",
   startDateISO: "2026-12-14T09:00:00+05:30",
   endDateISO: "2026-12-16T18:30:00+05:30",
-  venue: "Main Engineering Campus • Auditorium & Tech Blocks",
+  venue: "Main Engineering Campus • Auditorium & Tech Labs",
   organisingDepartments: ["CS", "IT", "DS"] as const,
 };
 
@@ -27,11 +27,11 @@ export function isDepartmentTrophyEligible(deptCode: string | null | undefined):
 export const EVENT_STATUS_LABELS: Record<EventStatus, { label: string; badgeClass: string }> = {
   upcoming: {
     label: "Upcoming",
-    badgeClass: "bg-zinc-800/80 text-zinc-200 border-zinc-600/60",
+    badgeClass: "bg-[#101B14] text-[#AEB8B1] border-[#26372C]",
   },
   registration_open: {
     label: "Registration Open",
-    badgeClass: "bg-emerald-950/70 text-emerald-300 border-emerald-600/50",
+    badgeClass: "bg-[#008F52]/25 text-[#39FF88] border-[#00C853]/60",
   },
   registration_closed: {
     label: "Registration Closed",
@@ -39,21 +39,77 @@ export const EVENT_STATUS_LABELS: Record<EventStatus, { label: string; badgeClas
   },
   full: {
     label: "Full",
-    badgeClass: "bg-orange-950/70 text-orange-300 border-orange-600/50",
+    badgeClass: "bg-amber-950/80 text-amber-200 border-amber-500/60",
   },
   live: {
     label: "Live Now",
-    badgeClass: "bg-[#C62828]/25 text-red-300 border-[#C62828]",
+    badgeClass: "bg-[#00C853]/25 text-[#39FF88] border-[#39FF88]/70",
   },
   completed: {
     label: "Completed",
-    badgeClass: "bg-zinc-900 text-zinc-400 border-zinc-700",
+    badgeClass: "bg-[#0A120D] text-[#A3ADA5] border-[#26372C]",
   },
   cancelled: {
     label: "Cancelled",
-    badgeClass: "bg-red-950/80 text-red-400 border-red-800",
+    badgeClass: "bg-zinc-900 text-zinc-400 border-zinc-700",
   },
 };
+
+export const EVENT_ARTWORK_BY_SLUG: Record<
+  string,
+  { image: string; code: string; accentHint: string }
+> = {
+  "quantum-keys": {
+    image: "/images/events/quantum-keys.webp",
+    code: "SECTOR 01",
+    accentHint: "WPM & Precision Protocol",
+  },
+  "infinity-imagination": {
+    image: "/images/events/infinity-imagination.webp",
+    code: "SECTOR 02",
+    accentHint: "Generative AI Forge",
+  },
+  "incursion-relay": {
+    image: "/images/events/incursion-relay.webp",
+    code: "SECTOR 03",
+    accentHint: "Temporal Signal Relay",
+  },
+  "the-spidey-sense": {
+    image: "/images/events/the-spidey-sense.webp",
+    code: "SECTOR 04",
+    accentHint: "Neural Trivia Matrix",
+  },
+  "reality-glitch": {
+    image: "/images/events/reality-glitch.webp",
+    code: "SECTOR 05",
+    accentHint: "Multiverse Reel Craft",
+  },
+  "the-vision-project": {
+    image: "/images/events/the-vision-project.webp",
+    code: "SECTOR 06",
+    accentHint: "Venture Architecture",
+  },
+  "lost-dimensions": {
+    image: "/images/events/lost-dimensions.webp",
+    code: "SECTOR 07",
+    accentHint: "Cryptographic Hunt",
+  },
+  "secret-wars": {
+    image: "/images/events/secret-wars.webp",
+    code: "SECTOR 08",
+    accentHint: "Classified Directive",
+  },
+};
+
+export function getEventArtwork(slug: string) {
+  return (
+    EVENT_ARTWORK_BY_SLUG[slug] ?? {
+      image: "/images/doomsday-multiverse-bg.webp",
+      code: "ARENA",
+      accentHint: "Technologia 2.0",
+    }
+  );
+}
 
 export const COMMITTEE_GROUPS = [
   "Chairperson",

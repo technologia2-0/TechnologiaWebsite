@@ -14,16 +14,16 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
     const variants = {
       default:
-        "bg-[#C62828] text-white hover:bg-[#A61E1E] border border-[#EF4444]/30 shadow-[0_0_24px_rgba(198,40,40,0.3)]",
+        "bg-gradient-to-r from-[#008F52] to-[#00C853] text-[#050806] font-bold hover:from-[#00A85E] hover:to-[#39FF88] border border-[#39FF88]/40 shadow-[0_0_24px_rgba(0,200,83,0.28)] hover:shadow-[0_0_32px_rgba(57,255,136,0.38)]",
       secondary:
-        "bg-[#1D1D1D] text-white hover:bg-[#262626] border border-[#303030]",
+        "bg-[#16231A] text-[#F5F7F5] hover:bg-[#1E3024] border border-[#26372C]",
       outline:
-        "border border-[#303030] bg-transparent hover:border-[#C62828]/70 hover:bg-[#C62828]/10 text-white",
-      ghost: "hover:bg-white/5 hover:text-white text-[#A1A1AA]",
+        "border border-[#26372C] bg-[#0A120D]/70 hover:border-[#00C853]/70 hover:bg-[#008F52]/15 text-[#F5F7F5]",
+      ghost: "hover:bg-[#16231A]/70 hover:text-[#F5F7F5] text-[#A3ADA5]",
       glass:
-        "bg-[#151515]/80 backdrop-blur-md border border-white/10 hover:border-[#C62828]/50 hover:bg-[#1D1D1D] text-white",
+        "bg-[#101B14]/75 backdrop-blur-md border border-[#AEB8B1]/20 hover:border-[#00C853]/60 hover:bg-[#16231A] text-[#F5F7F5]",
       danger:
-        "bg-[#8B0000] text-white hover:bg-[#6E0000] border border-red-500/40",
+        "bg-amber-950/90 text-amber-100 hover:bg-amber-900 border border-amber-500/40",
     };
 
     const sizes = {
@@ -36,7 +36,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     return (
       <Comp
         className={cn(
-          "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C62828] focus-visible:ring-offset-2 focus-visible:ring-offset-[#090909] disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
+          "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00C853] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050806] disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
           variants[variant],
           sizes[size],
           className

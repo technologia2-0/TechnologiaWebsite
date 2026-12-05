@@ -19,8 +19,8 @@ export function QrCodeDisplay({ value, size = 180, label, className }: QrCodeDis
       width: size,
       margin: 2,
       color: {
-        dark: "#090909",
-        light: "#FFFFFF",
+        dark: "#050806",
+        light: "#F5F7F5",
       },
     })
       .then((url) => {
@@ -35,7 +35,7 @@ export function QrCodeDisplay({ value, size = 180, label, className }: QrCodeDis
 
   return (
     <div className={`inline-flex flex-col items-center gap-2 ${className ?? ""}`}>
-      <div className="rounded-xl border border-[#C62828]/50 bg-white p-2.5 shadow-[0_0_24px_rgba(198,40,40,0.2)]">
+      <div className="rounded-xl border border-[#00C853]/50 bg-[#F5F7F5] p-2.5 shadow-[0_0_24px_rgba(0,200,83,0.2)]">
         {dataUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -53,7 +53,7 @@ export function QrCodeDisplay({ value, size = 180, label, className }: QrCodeDis
         )}
       </div>
       {label && (
-        <span className="font-mono text-xs tracking-wider text-[#A1A1AA]">{label}</span>
+        <span className="font-mono text-xs tracking-wider text-[#A3ADA5]">{label}</span>
       )}
     </div>
   );

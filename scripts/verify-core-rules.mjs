@@ -87,3 +87,37 @@ console.log("PASS: All 8 flagship events verified in constants and database migr
 assert.ok(constantsSrc.includes("first: 100") && constantsSrc.includes("second: 50") && constantsSrc.includes("third: 20"));
 assert.ok(constantsSrc.includes('"CS", "IT", "DS"'));
 console.log("PASS: PR distribution (100/50/20) and CS/IT/DS exclusion constants verified.");
+
+// 4. Verify official logo, Doomsday hero/backdrop, and all 8 event WebP assets exist
+const requiredAssets = [
+  "public/images/technologia-logo.png",
+  "public/images/doomsday-hero-character.webp",
+  "public/images/doomsday-multiverse-bg.webp",
+  ...eightSlugs.map((s) => `public/images/events/${s}.webp`),
+];
+
+for (const rel of requiredAssets) {
+  assert.ok(fs.existsSync(path.join(ROOT, rel)), `Missing visual asset: ${rel}`);
+}
+console.log(`PASS: All ${requiredAssets.length} Doomsday visual assets & official logo verified.`);
+
+// 5. Verify no legacy red palette hex codes remain in src/
+function walk(dir) {
+  const out = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...walk(p));
+    else if (p.endsWith(".ts") || p.endsWith(".tsx") || p.endsWith(".css")) out.push(p);
+  }
+  return out;
+}
+
+const forbiddenHex = ["#C62828", "#8B0000", "#090909"];
+for (const file of walk(path.join(ROOT, "src"))) {
+  const txt = fs.readFileSync(file, "utf8");
+  for (const hex of forbiddenHex) {
+    assert.ok(!txt.includes(hex), `Legacy red/dark hex ${hex} still found in ${file}`);
+  }
+}
+console.log("PASS: Zero legacy red palette hex codes remain in src/.");
+

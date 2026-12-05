@@ -163,12 +163,12 @@ export function AdminRegistrationsClient({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#303030] pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#26372C] pb-6">
         <div>
           <h1 className="font-[family-name:var(--font-space-grotesk)] text-3xl font-black text-white">
             Registration Management
           </h1>
-          <p className="text-sm text-[#A1A1AA]">
+          <p className="text-sm text-[#A3ADA5]">
             {filtered.length} matching registrations • Search, inspect teams, approve, reject, or export.
           </p>
         </div>
@@ -178,9 +178,9 @@ export function AdminRegistrationsClient({
       </div>
 
       {/* Filters */}
-      <div className="grid grid-cols-1 md:grid-cols-5 gap-3 rounded-2xl border border-[#303030] bg-[#151515] p-4">
+      <div className="grid grid-cols-1 md:grid-cols-5 gap-3 rounded-2xl border border-[#26372C] bg-[#0A120D] p-4">
         <div className="relative md:col-span-2">
-          <Search className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#71717A]" />
+          <Search className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#6E7A72]" />
           <Input
             value={query}
             onChange={(e) => { setQuery(e.target.value); setPage(1); }}
@@ -222,9 +222,9 @@ export function AdminRegistrationsClient({
           description="Adjust your search or filter criteria to inspect participant registrations."
         />
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-[#303030] bg-[#1D1D1D]">
+        <div className="overflow-x-auto rounded-2xl border border-[#26372C] bg-[#101B14]">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-[#303030] bg-[#151515] text-[11px] uppercase tracking-wider text-[#A1A1AA]">
+            <thead className="border-b border-[#26372C] bg-[#0A120D] text-[11px] uppercase tracking-wider text-[#A3ADA5]">
               <tr>
                 <th className="px-4 py-3.5">Reg ID</th>
                 <th className="px-4 py-3.5">Participant</th>
@@ -236,7 +236,7 @@ export function AdminRegistrationsClient({
                 <th className="px-4 py-3.5 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#303030]">
+            <tbody className="divide-y divide-[#26372C]">
               {paged.map((r) => (
                 <tr key={r.id} className="hover:bg-white/[0.02]">
                   <td className="px-4 py-3 font-mono font-bold text-white">
@@ -244,7 +244,7 @@ export function AdminRegistrationsClient({
                   </td>
                   <td className="px-4 py-3">
                     <div className="font-semibold text-white">{r.profile?.full_name || "Unknown"}</div>
-                    <div className="text-[#A1A1AA]">{r.profile?.email}</div>
+                    <div className="text-[#A3ADA5]">{r.profile?.email}</div>
                   </td>
                   <td className="px-4 py-3 uppercase text-zinc-300">
                     {r.profile?.department_code || "N/A"}
@@ -252,7 +252,7 @@ export function AdminRegistrationsClient({
                   <td className="px-4 py-3 font-medium text-white">{r.event?.title || "Event"}</td>
                   <td className="px-4 py-3 text-zinc-300">
                     <span className="capitalize">{r.registration_type}</span>
-                    {r.team?.name && <span className="block text-[#A1A1AA]">{r.team.name}</span>}
+                    {r.team?.name && <span className="block text-[#A3ADA5]">{r.team.name}</span>}
                   </td>
                   <td className="px-4 py-3">
                     <Badge
@@ -272,9 +272,9 @@ export function AdminRegistrationsClient({
                   </td>
                   <td className="px-4 py-3">
                     {r.checked_in ? (
-                      <Badge variant="crimson">Present</Badge>
+                      <Badge variant="emerald">Present</Badge>
                     ) : (
-                      <span className="text-[#71717A]">Not scanned</span>
+                      <span className="text-[#6E7A72]">Not scanned</span>
                     )}
                   </td>
                   <td className="px-4 py-3 text-right">
@@ -282,7 +282,7 @@ export function AdminRegistrationsClient({
                       <button
                         type="button"
                         onClick={() => setDetailRow(r)}
-                        className="rounded-lg border border-[#303030] p-1.5 text-zinc-300 hover:border-white"
+                        className="rounded-lg border border-[#26372C] p-1.5 text-zinc-300 hover:border-white"
                         title="View details"
                       >
                         <Eye className="h-3.5 w-3.5" />
@@ -313,7 +313,7 @@ export function AdminRegistrationsClient({
                               code: r.registration_code || "",
                             })
                           }
-                          className="rounded-lg border border-red-800/60 p-1.5 text-red-400 hover:bg-red-950/40"
+                          className="rounded-lg border border-amber-600/60 p-1.5 text-amber-400 hover:bg-amber-950/40"
                           title="Reject"
                         >
                           <XCircle className="h-3.5 w-3.5" />
@@ -329,7 +329,7 @@ export function AdminRegistrationsClient({
                               code: r.registration_code || "",
                             })
                           }
-                          className="rounded-lg border border-[#303030] p-1.5 text-zinc-400 hover:text-white"
+                          className="rounded-lg border border-[#26372C] p-1.5 text-zinc-400 hover:text-white"
                           title="Cancel"
                         >
                           <Ban className="h-3.5 w-3.5" />
@@ -346,7 +346,7 @@ export function AdminRegistrationsClient({
 
       {/* Pagination */}
       {totalPages > 1 && (
-        <div className="flex items-center justify-between text-xs text-[#A1A1AA]">
+        <div className="flex items-center justify-between text-xs text-[#A3ADA5]">
           <span>
             Page {safePage} of {totalPages}
           </span>
@@ -380,23 +380,23 @@ export function AdminRegistrationsClient({
       >
         {detailRow && (
           <div className="space-y-5 text-sm">
-            <div className="grid grid-cols-2 gap-3 rounded-xl border border-[#303030] bg-[#1D1D1D] p-4 text-xs">
-              <div><span className="text-[#A1A1AA]">Name:</span> <strong className="text-white">{detailRow.profile?.full_name}</strong></div>
-              <div><span className="text-[#A1A1AA]">Email:</span> <strong className="text-white">{detailRow.profile?.email}</strong></div>
-              <div><span className="text-[#A1A1AA]">Phone:</span> <strong className="text-white">{detailRow.profile?.phone || "N/A"}</strong></div>
-              <div><span className="text-[#A1A1AA]">Dept:</span> <strong className="text-white">{detailRow.profile?.department_code}</strong></div>
-              <div><span className="text-[#A1A1AA]">College:</span> <strong className="text-white">{detailRow.profile?.college_name}</strong></div>
-              <div><span className="text-[#A1A1AA]">Course / Year:</span> <strong className="text-white">{detailRow.profile?.course} ({detailRow.profile?.year_semester})</strong></div>
+            <div className="grid grid-cols-2 gap-3 rounded-xl border border-[#26372C] bg-[#101B14] p-4 text-xs">
+              <div><span className="text-[#A3ADA5]">Name:</span> <strong className="text-white">{detailRow.profile?.full_name}</strong></div>
+              <div><span className="text-[#A3ADA5]">Email:</span> <strong className="text-white">{detailRow.profile?.email}</strong></div>
+              <div><span className="text-[#A3ADA5]">Phone:</span> <strong className="text-white">{detailRow.profile?.phone || "N/A"}</strong></div>
+              <div><span className="text-[#A3ADA5]">Dept:</span> <strong className="text-white">{detailRow.profile?.department_code}</strong></div>
+              <div><span className="text-[#A3ADA5]">College:</span> <strong className="text-white">{detailRow.profile?.college_name}</strong></div>
+              <div><span className="text-[#A3ADA5]">Course / Year:</span> <strong className="text-white">{detailRow.profile?.course} ({detailRow.profile?.year_semester})</strong></div>
             </div>
 
             {detailRow.team && (
-              <div className="space-y-2 rounded-xl border border-[#303030] bg-[#1D1D1D] p-4 text-xs">
+              <div className="space-y-2 rounded-xl border border-[#26372C] bg-[#101B14] p-4 text-xs">
                 <p className="font-bold text-white">Team: {detailRow.team.name} ({detailRow.team.team_code})</p>
                 {detailRow.team.project_title && <p className="text-zinc-300">Project: {detailRow.team.project_title}</p>}
-                {detailRow.team.problem_statement && <p className="text-[#A1A1AA]">Problem: {detailRow.team.problem_statement}</p>}
-                {detailRow.team.proposed_solution && <p className="text-[#A1A1AA]">Solution: {detailRow.team.proposed_solution}</p>}
+                {detailRow.team.problem_statement && <p className="text-[#A3ADA5]">Problem: {detailRow.team.problem_statement}</p>}
+                {detailRow.team.proposed_solution && <p className="text-[#A3ADA5]">Solution: {detailRow.team.proposed_solution}</p>}
                 <div className="pt-2 space-y-1">
-                  <p className="font-semibold text-[#C62828]">Roster:</p>
+                  <p className="font-semibold text-[#00C853]">Roster:</p>
                   {(detailRow.team.team_members ?? []).map((m, idx) => (
                     <p key={idx} className="text-zinc-300">
                       • {m.member_name} ({m.role_in_team}) {m.department ? `— ${m.department}` : ""} {m.roll_number ? `[${m.roll_number}]` : ""}
@@ -407,23 +407,23 @@ export function AdminRegistrationsClient({
             )}
 
             {(detailRow.submission_url || detailRow.submission_notes) && (
-              <div className="rounded-xl border border-[#303030] bg-[#1D1D1D] p-4 text-xs space-y-1">
+              <div className="rounded-xl border border-[#26372C] bg-[#101B14] p-4 text-xs space-y-1">
                 <p className="font-bold text-white">Submission Details</p>
                 {detailRow.submission_url && (
-                  <a href={detailRow.submission_url} target="_blank" rel="noreferrer" className="text-[#C62828] underline break-all">
+                  <a href={detailRow.submission_url} target="_blank" rel="noreferrer" className="text-[#00C853] underline break-all">
                     {detailRow.submission_url}
                   </a>
                 )}
-                {detailRow.submission_notes && <p className="text-[#A1A1AA]">{detailRow.submission_notes}</p>}
+                {detailRow.submission_notes && <p className="text-[#A3ADA5]">{detailRow.submission_notes}</p>}
               </div>
             )}
 
             {detailRow.answers && detailRow.answers.length > 0 && (
-              <div className="rounded-xl border border-[#303030] bg-[#1D1D1D] p-4 text-xs space-y-2">
+              <div className="rounded-xl border border-[#26372C] bg-[#101B14] p-4 text-xs space-y-2">
                 <p className="font-bold text-white">Custom Form Answers</p>
                 {detailRow.answers.map((a, idx) => (
-                  <div key={idx} className="border-b border-[#303030] pb-1.5 last:border-0">
-                    <span className="text-[#A1A1AA]">{a.field_label || a.field_key}: </span>
+                  <div key={idx} className="border-b border-[#26372C] pb-1.5 last:border-0">
+                    <span className="text-[#A3ADA5]">{a.field_label || a.field_key}: </span>
                     <span className="text-white">{a.answer_text || a.file_url || "—"}</span>
                   </div>
                 ))}

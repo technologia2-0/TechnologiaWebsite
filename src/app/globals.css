@@ -1,18 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #090909;
-  --color-secondary-bg: #151515;
-  --color-card-bg: #1D1D1D;
-  --color-foreground: #FFFFFF;
-  --color-muted: #A1A1AA;
-  --color-border: #303030;
+  --color-background: #050806;
+  --color-secondary-bg: #0A120D;
+  --color-card-bg: #101B14;
+  --color-elevated: #16231A;
+  --color-foreground: #F5F7F5;
+  --color-muted: #A3ADA5;
+  --color-border: #26372C;
 
-  --color-primary: #C62828;
-  --color-primary-dark: #8B0000;
-  --color-primary-foreground: #FFFFFF;
-  --color-silver: #D4D4D8;
-  --color-silver-dim: #71717A;
+  --color-primary: #00C853;
+  --color-emerald: #008F52;
+  --color-energy: #39FF88;
+  --color-silver: #AEB8B1;
+  --color-primary-foreground: #050806;
 
   --font-display: var(--font-space-grotesk), system-ui, sans-serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
@@ -23,96 +24,141 @@
   --font-inter: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-space-grotesk: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
   --font-jetbrains-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
-  --background: #090909;
-  --secondary-bg: #151515;
-  --card-bg: #1D1D1D;
-  --foreground: #FFFFFF;
-  --text-secondary: #A1A1AA;
-  --accent-primary: #C62828;
-  --accent-secondary: #8B0000;
-  --border-color: #303030;
+  --background: #050806;
+  --secondary-bg: #0A120D;
+  --card-bg: #101B14;
+  --elevated-bg: #16231A;
+  --foreground: #F5F7F5;
+  --text-secondary: #A3ADA5;
+  --accent-primary: #00C853;
+  --accent-emerald: #008F52;
+  --accent-energy: #39FF88;
+  --metallic-silver: #AEB8B1;
+  --border-color: #26372C;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #090909;
-  color: #FFFFFF;
+  background-color: #050806;
+  color: #F5F7F5;
 }
 
 body {
-  background-color: #090909;
-  color: #FFFFFF;
+  background-color: #050806;
+  color: #F5F7F5;
   font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Custom Dark Crimson Scrollbar */
+/* Dark Forest & Emerald Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #090909;
+  background: #050806;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #303030;
+  background: #26372C;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #C62828;
+  background: #008F52;
+}
+
+@keyframes emerald-pulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes slow-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 @layer utilities {
   .doomsday-panel {
-    background-color: #151515;
-    border: 1px solid #303030;
+    background-color: #0A120D;
+    border: 1px solid #26372C;
   }
 
   .doomsday-card {
-    background-color: #1D1D1D;
-    border: 1px solid #303030;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    background: linear-gradient(165deg, rgba(22, 35, 26, 0.72) 0%, rgba(16, 27, 20, 0.96) 55%, rgba(10, 18, 13, 0.98) 100%);
+    border: 1px solid #26372C;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
     transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
   }
 
   .doomsday-card:hover {
-    border-color: rgba(198, 40, 40, 0.55);
-    box-shadow: 0 14px 36px rgba(139, 0, 0, 0.2);
+    border-color: rgba(0, 200, 83, 0.55);
+    box-shadow: 0 18px 42px rgba(0, 143, 82, 0.18), 0 0 20px rgba(0, 200, 83, 0.08);
   }
 
   .doomsday-glass {
-    background: rgba(21, 21, 21, 0.78);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(10, 18, 13, 0.78);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(174, 184, 177, 0.14);
   }
 
-  .crimson-glow-border {
-    border: 1px solid rgba(198, 40, 40, 0.45);
-    box-shadow: 0 0 22px rgba(198, 40, 40, 0.16), inset 0 0 18px rgba(139, 0, 0, 0.08);
+  .emerald-glow-border {
+    border: 1px solid rgba(0, 200, 83, 0.42);
+    box-shadow: 0 0 28px rgba(0, 200, 83, 0.14), inset 0 0 18px rgba(0, 143, 82, 0.08);
   }
 
   .text-metallic {
-    background: linear-gradient(135deg, #FFFFFF 0%, #D4D4D8 45%, #71717A 100%);
+    background: linear-gradient(135deg, #F5F7F5 0%, #AEB8B1 52%, #7D8981 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
 
-  .text-crimson-gradient {
-    background: linear-gradient(135deg, #EF4444 0%, #C62828 50%, #8B0000 100%);
+  .text-emerald-gradient {
+    background: linear-gradient(135deg, #39FF88 0%, #00C853 45%, #008F52 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
 
-  .multiverse-grid {
-    background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-    background-size: 48px 48px;
+  .doomsday-atmosphere {
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 0%, rgba(0, 143, 82, 0.16), transparent 65%),
+      radial-gradient(circle at 85% 25%, rgba(0, 200, 83, 0.09), transparent 45%),
+      linear-gradient(180deg, #050806 0%, #0A120D 52%, #050806 100%);
+  }
+
+  .metallic-sheen {
+    background: linear-gradient(135deg, rgba(174, 184, 177, 0.12) 0%, rgba(16, 27, 20, 0.85) 42%, rgba(5, 8, 6, 0.95) 100%);
+  }
+
+  .animate-emerald-pulse {
+    animation: emerald-pulse 5s ease-in-out infinite;
+  }
+
+  .animate-slow-drift {
+    animation: slow-drift 8s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-emerald-pulse,
+  .animate-slow-drift {
+    animation: none !important;
   }
 }
 

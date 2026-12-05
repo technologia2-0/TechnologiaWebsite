@@ -47,11 +47,11 @@ export function AdminRolesClient({
 
   return (
     <div className="space-y-10">
-      <div className="border-b border-[#303030] pb-6">
+      <div className="border-b border-[#26372C] pb-6">
         <h1 className="font-[family-name:var(--font-space-grotesk)] text-3xl font-black text-white">
           Role-Based Access Control
         </h1>
-        <p className="text-sm text-[#A1A1AA]">
+        <p className="text-sm text-[#A3ADA5]">
           Assign staff roles across all 10 hierarchy levels and configure granular module permissions.
         </p>
       </div>
@@ -60,10 +60,10 @@ export function AdminRolesClient({
       <section className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <h2 className="text-lg font-bold text-white flex items-center gap-2">
-            <ShieldCheck className="h-5 w-5 text-[#C62828]" /> Staff & User Role Assignment
+            <ShieldCheck className="h-5 w-5 text-[#00C853]" /> Staff & User Role Assignment
           </h2>
           <div className="relative w-full sm:w-72">
-            <Search className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#71717A]" />
+            <Search className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#6E7A72]" />
             <Input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -73,9 +73,9 @@ export function AdminRolesClient({
           </div>
         </div>
 
-        <div className="overflow-x-auto rounded-2xl border border-[#303030] bg-[#1D1D1D]">
+        <div className="overflow-x-auto rounded-2xl border border-[#26372C] bg-[#101B14]">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-[#303030] bg-[#151515] text-[11px] uppercase text-[#A1A1AA]">
+            <thead className="border-b border-[#26372C] bg-[#0A120D] text-[11px] uppercase text-[#A3ADA5]">
               <tr>
                 <th className="px-4 py-3">User</th>
                 <th className="px-4 py-3">Department</th>
@@ -83,16 +83,16 @@ export function AdminRolesClient({
                 <th className="px-4 py-3 text-right">Change Role</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#303030]">
+            <tbody className="divide-y divide-[#26372C]">
               {filteredUsers.slice(0, 60).map((u) => (
                 <tr key={u.id}>
                   <td className="px-4 py-3">
                     <span className="font-bold text-white">{u.full_name}</span>
-                    <span className="block text-[#A1A1AA]">{u.email}</span>
+                    <span className="block text-[#A3ADA5]">{u.email}</span>
                   </td>
                   <td className="px-4 py-3 text-zinc-300">{u.department_code || "OTHER"}</td>
                   <td className="px-4 py-3">
-                    <Badge variant={u.role_key === "student" ? "outline" : "crimson"}>
+                    <Badge variant={u.role_key === "student" ? "outline" : "emerald"}>
                       {u.role_key.replace(/_/g, " ")}
                     </Badge>
                   </td>
@@ -115,11 +115,11 @@ export function AdminRolesClient({
       </section>
 
       {/* Permission Matrix */}
-      <section className="rounded-2xl border border-[#303030] bg-[#1D1D1D] p-6 space-y-4">
+      <section className="rounded-2xl border border-[#26372C] bg-[#101B14] p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 className="text-lg font-bold text-white">Permission Matrix</h2>
-            <p className="text-xs text-[#A1A1AA]">
+            <p className="text-xs text-[#A3ADA5]">
               Select a role to view or toggle its database-enforced capabilities.
             </p>
           </div>
@@ -142,8 +142,8 @@ export function AdminRolesClient({
                 key={p.key}
                 className={`flex items-start gap-3 rounded-xl border p-3.5 text-xs cursor-pointer transition-colors ${
                   granted
-                    ? "border-[#C62828]/60 bg-[#151515]"
-                    : "border-[#303030] bg-[#151515]/50"
+                    ? "border-[#00C853]/60 bg-[#0A120D]"
+                    : "border-[#26372C] bg-[#0A120D]/50"
                 }`}
               >
                 <input
@@ -155,7 +155,7 @@ export function AdminRolesClient({
                 />
                 <div>
                   <p className="font-mono font-bold text-white">{p.key}</p>
-                  <p className="text-[#A1A1AA]">{p.description}</p>
+                  <p className="text-[#A3ADA5]">{p.description}</p>
                 </div>
               </label>
             );

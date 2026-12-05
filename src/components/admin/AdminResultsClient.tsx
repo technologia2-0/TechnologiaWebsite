@@ -95,11 +95,11 @@ export function AdminResultsClient({
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-[#303030] pb-6">
+      <div className="border-b border-[#26372C] pb-6">
         <h1 className="font-[family-name:var(--font-space-grotesk)] text-3xl font-black text-white">
           Results & PR Distribution
         </h1>
-        <p className="text-sm text-[#A1A1AA]">
+        <p className="text-sm text-[#A3ADA5]">
           1st Prize: 100 PR • 2nd Prize: 50 PR • 3rd Prize: 20 PR. CS, IT & DS students win individual awards; excluded from Best Dept Trophy.
         </p>
       </div>
@@ -107,15 +107,15 @@ export function AdminResultsClient({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         <form
           onSubmit={handleAssign}
-          className="lg:col-span-5 rounded-2xl border border-[#303030] bg-[#1D1D1D] p-6 space-y-4"
+          className="lg:col-span-5 rounded-2xl border border-[#26372C] bg-[#101B14] p-6 space-y-4"
         >
           <h2 className="text-lg font-bold text-white flex items-center gap-2">
-            <Trophy className="h-5 w-5 text-[#C62828]" /> Enter Event Winner
+            <Trophy className="h-5 w-5 text-[#00C853]" /> Enter Event Winner
           </h2>
           {error && <ErrorBanner message={error} />}
 
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-[#A1A1AA]">Event</label>
+            <label className="text-xs font-semibold text-[#A3ADA5]">Event</label>
             <Select value={selectedEventId} onChange={(e) => setSelectedEventId(e.target.value)}>
               {events.map((ev) => (
                 <option key={ev.id} value={ev.id}>{ev.title}</option>
@@ -124,7 +124,7 @@ export function AdminResultsClient({
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-[#A1A1AA]">Registered Participant</label>
+            <label className="text-xs font-semibold text-[#A3ADA5]">Registered Participant</label>
             <Select value={effectiveUserId} onChange={(e) => setSelectedUserId(e.target.value)}>
               {eventParticipants.length === 0 ? (
                 <option value="">No participants registered yet</option>
@@ -139,7 +139,7 @@ export function AdminResultsClient({
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-[#A1A1AA]">Position & Auto PR</label>
+            <label className="text-xs font-semibold text-[#A3ADA5]">Position & Auto PR</label>
             <Select value={position} onChange={(e) => setPosition(e.target.value as typeof position)}>
               <option value="first">First Prize (100 PR Points)</option>
               <option value="second">Second Prize (50 PR Points)</option>
@@ -148,7 +148,7 @@ export function AdminResultsClient({
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-[#A1A1AA]">Score / Metric (Optional)</label>
+            <label className="text-xs font-semibold text-[#A3ADA5]">Score / Metric (Optional)</label>
             <Input
               value={scoreMetric}
               onChange={(e) => setScoreMetric(e.target.value)}
@@ -157,7 +157,7 @@ export function AdminResultsClient({
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-[#A1A1AA]">Judge Remarks (Optional)</label>
+            <label className="text-xs font-semibold text-[#A3ADA5]">Judge Remarks (Optional)</label>
             <Input
               value={remarks}
               onChange={(e) => setRemarks(e.target.value)}
@@ -183,9 +183,9 @@ export function AdminResultsClient({
 
         <div className="lg:col-span-7 space-y-4">
           <h2 className="text-lg font-bold text-white">Recorded Winners ({results.length})</h2>
-          <div className="overflow-x-auto rounded-2xl border border-[#303030] bg-[#1D1D1D]">
+          <div className="overflow-x-auto rounded-2xl border border-[#26372C] bg-[#101B14]">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#303030] bg-[#151515] text-[11px] uppercase text-[#A1A1AA]">
+              <thead className="border-b border-[#26372C] bg-[#0A120D] text-[11px] uppercase text-[#A3ADA5]">
                 <tr>
                   <th className="px-4 py-3">Event</th>
                   <th className="px-4 py-3">Winner</th>
@@ -196,17 +196,17 @@ export function AdminResultsClient({
                   <th className="px-4 py-3 text-right">Remove</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#303030]">
+              <tbody className="divide-y divide-[#26372C]">
                 {results.map((r) => (
                   <tr key={r.id}>
                     <td className="px-4 py-3 font-semibold text-white">{r.event_title}</td>
                     <td className="px-4 py-3">
                       <span className="text-white">{r.student_name}</span>
-                      {r.score_metric && <span className="block text-[#A1A1AA]">{r.score_metric}</span>}
+                      {r.score_metric && <span className="block text-[#A3ADA5]">{r.score_metric}</span>}
                     </td>
                     <td className="px-4 py-3 text-zinc-300">{r.department_code}</td>
                     <td className="px-4 py-3 uppercase">
-                      <Badge variant="crimson">{r.position}</Badge>
+                      <Badge variant="emerald">{r.position}</Badge>
                     </td>
                     <td className="px-4 py-3 font-mono font-bold text-white">{r.points_awarded}</td>
                     <td className="px-4 py-3">
@@ -219,7 +219,7 @@ export function AdminResultsClient({
                         <button
                           type="button"
                           onClick={() => deleteResultAction(r.id)}
-                          className="text-red-400 hover:text-red-300"
+                          className="text-amber-400 hover:text-amber-200"
                           title="Delete draft result"
                         >
                           <Trash2 className="h-4 w-4" />
