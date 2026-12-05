@@ -40,14 +40,14 @@ export default async function ResultsPage() {
   return (
     <PublicShell>
       <div className="mx-auto max-w-6xl px-4 sm:px-6 py-16 space-y-10">
-        <header className="space-y-3 border-b border-[#26372C] pb-8">
-          <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#00C853]">
+        <header className="space-y-3 border-b border-[#23272B] pb-8">
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#00A859]">
             VERIFIED STANDINGS
           </p>
           <h1 className="font-[family-name:var(--font-space-grotesk)] text-4xl sm:text-5xl font-black text-metallic">
             Competition Results
           </h1>
-          <p className="text-base text-[#A3ADA5]">
+          <p className="text-base text-[#9BA3AB]">
             Official locked results across all Technologia 2.0 events. First: 100 PR • Second: 50 PR • Third: 20 PR.
           </p>
         </header>
@@ -61,15 +61,15 @@ export default async function ResultsPage() {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {Array.from(grouped.entries()).map(([eventId, group]) => (
-              <div key={eventId} className="rounded-2xl border border-[#26372C] bg-[#101B14] p-6 space-y-4">
-                <div className="flex items-center justify-between border-b border-[#26372C] pb-3">
+              <div key={eventId} className="rounded-2xl border border-[#23272B] bg-[#131619] p-6 space-y-4">
+                <div className="flex items-center justify-between border-b border-[#23272B] pb-3">
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#00C853]">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#00A859]">
                       {group.category}
                     </p>
                     <h2 className="text-xl font-bold text-[#F5F7F5]">{group.eventTitle}</h2>
                   </div>
-                  <Trophy className="h-5 w-5 text-[#00C853]" />
+                  <Trophy className="h-5 w-5 text-[#00A859]" />
                 </div>
 
                 <div className="space-y-2.5">
@@ -82,15 +82,15 @@ export default async function ResultsPage() {
                     return (
                       <div
                         key={item.id}
-                        className="flex items-center justify-between rounded-xl border border-[#26372C] bg-[#0A120D] px-4 py-3"
+                        className="flex items-center justify-between rounded-xl border border-[#23272B] bg-[#0E1012] px-4 py-3"
                       >
                         <div className="flex items-center gap-3">
-                          <Medal className="h-4 w-4 text-[#00C853]" />
+                          <Medal className="h-4 w-4 text-[#00A859]" />
                           <div>
                             <p className="text-sm font-bold text-[#F5F7F5]">
                               {prof?.full_name ?? "Participant"}
                             </p>
-                            <p className="text-xs text-[#A3ADA5]">
+                            <p className="text-xs text-[#9BA3AB]">
                               {(prof?.department_code || prof?.department || "DEPT").toUpperCase()}
                             </p>
                           </div>
@@ -99,7 +99,7 @@ export default async function ResultsPage() {
                           <Badge variant={item.position === "first" ? "emerald" : "silver"} className="uppercase">
                             {item.position}
                           </Badge>
-                          <p className="mt-1 font-mono text-xs text-[#AEB8B1]">
+                          <p className="mt-1 font-mono text-xs text-[#B8C0C8]">
                             +{item.points_awarded} PR
                           </p>
                         </div>

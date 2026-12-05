@@ -17,14 +17,14 @@ export default async function EventsPage() {
   return (
     <PublicShell>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-16 space-y-10">
-        <header className="space-y-3 border-b border-[#26372C] pb-8">
-          <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#00C853]">
+        <header className="space-y-3 border-b border-[#23272B] pb-8">
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#00A859]">
             COMPETITION ARENAS
           </p>
           <h1 className="font-[family-name:var(--font-space-grotesk)] text-4xl sm:text-5xl font-black text-metallic">
             Technologia 2.0 Events
           </h1>
-          <p className="max-w-2xl text-base text-[#A3ADA5]">
+          <p className="max-w-2xl text-base text-[#9BA3AB]">
             Browse official rules, team sizes, schedules, venues, and live registration availability across all eight competitions.
           </p>
         </header>

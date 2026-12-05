@@ -40,14 +40,14 @@ export default async function CommitteePage() {
   return (
     <PublicShell>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-16 space-y-12">
-        <header className="space-y-3 border-b border-[#26372C] pb-8">
-          <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#00C853]">
+        <header className="space-y-3 border-b border-[#23272B] pb-8">
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#00A859]">
             FEST COMMAND STRUCTURE
           </p>
           <h1 className="font-[family-name:var(--font-space-grotesk)] text-4xl sm:text-5xl font-black text-metallic">
             Organising Committee
           </h1>
-          <p className="max-w-2xl text-base text-[#A3ADA5]">
+          <p className="max-w-2xl text-base text-[#9BA3AB]">
             The student leadership and departmental coordinators orchestrating Technologia 2.0 across CS, IT, and DS.
           </p>
         </header>
@@ -72,7 +72,7 @@ export default async function CommitteePage() {
                     {list.map((m) => (
                       <div
                         key={m.id}
-                        className="rounded-2xl border border-[#26372C] bg-[#101B14] p-5 flex flex-col justify-between gap-4 hover:border-[#00C853]/60 transition-colors"
+                        className="rounded-2xl border border-[#23272B] bg-[#131619] p-5 flex flex-col justify-between gap-4 hover:border-[#00A859]/60 transition-colors"
                       >
                         <div className="flex items-center gap-3.5">
                           {m.image_url ? (
@@ -81,41 +81,41 @@ export default async function CommitteePage() {
                               alt={m.name}
                               width={56}
                               height={56}
-                              className="h-14 w-14 rounded-full object-cover border border-[#00C853]/50"
+                              className="h-14 w-14 rounded-full object-cover border border-[#00A859]/50"
                             />
                           ) : (
-                            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-[#00C853]/50 bg-[#0A120D] font-bold text-lg text-[#39FF88]">
+                            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-[#00A859]/50 bg-[#0E1012] font-bold text-lg text-[#34D399]">
                               {m.name.slice(0, 2).toUpperCase()}
                             </div>
                           )}
                           <div className="min-w-0">
                             <h3 className="truncate text-base font-bold text-[#F5F7F5]">{m.name}</h3>
-                            <p className="truncate text-xs font-semibold text-[#00C853]">
+                            <p className="truncate text-xs font-semibold text-[#00A859]">
                               {m.designation}
                             </p>
-                            <p className="truncate text-xs text-[#A3ADA5]">
+                            <p className="truncate text-xs text-[#9BA3AB]">
                               {m.department} {m.year ? `• ${m.year}` : ""}
                             </p>
                           </div>
                         </div>
 
                         {m.description && (
-                          <p className="text-xs text-[#A3ADA5] line-clamp-2">{m.description}</p>
+                          <p className="text-xs text-[#9BA3AB] line-clamp-2">{m.description}</p>
                         )}
 
-                        <div className="flex items-center gap-3 pt-2 border-t border-[#26372C] text-[#A3ADA5]">
+                        <div className="flex items-center gap-3 pt-2 border-t border-[#23272B] text-[#9BA3AB]">
                           {m.email && (
-                            <a href={`mailto:${m.email}`} aria-label={`Email ${m.name}`} className="hover:text-[#39FF88]">
+                            <a href={`mailto:${m.email}`} aria-label={`Email ${m.name}`} className="hover:text-[#34D399]">
                               <Mail className="h-4 w-4" />
                             </a>
                           )}
                           {m.linkedin_url && (
-                            <a href={m.linkedin_url} target="_blank" rel="noreferrer" aria-label={`LinkedIn ${m.name}`} className="hover:text-[#39FF88]">
+                            <a href={m.linkedin_url} target="_blank" rel="noreferrer" aria-label={`LinkedIn ${m.name}`} className="hover:text-[#34D399]">
                               <Globe className="h-4 w-4" />
                             </a>
                           )}
                           {m.github_url && (
-                            <a href={m.github_url} target="_blank" rel="noreferrer" aria-label={`GitHub ${m.name}`} className="hover:text-[#39FF88]">
+                            <a href={m.github_url} target="_blank" rel="noreferrer" aria-label={`GitHub ${m.name}`} className="hover:text-[#34D399]">
                               <Code2 className="h-4 w-4" />
                             </a>
                           )}

@@ -35,12 +35,12 @@ export function AdminLeaderboardClient({
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#26372C] pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#23272B] pb-6">
         <div>
           <h1 className="font-[family-name:var(--font-space-grotesk)] text-3xl font-black text-white">
             Leaderboard Control
           </h1>
-          <p className="text-sm text-[#A3ADA5]">
+          <p className="text-sm text-[#9BA3AB]">
             Control Day-3 public leaderboard release and inspect live departmental PR calculations.
           </p>
         </div>
@@ -74,9 +74,9 @@ export function AdminLeaderboardClient({
         )}
       </div>
 
-      <div className="rounded-2xl border border-[#00C853]/50 bg-[#0A120D] p-5 flex items-start gap-3">
-        <ShieldAlert className="h-5 w-5 text-[#00C853] shrink-0 mt-0.5" />
-        <div className="text-sm text-[#A3ADA5]">
+      <div className="rounded-2xl border border-[#00A859]/50 bg-[#0E1012] p-5 flex items-start gap-3">
+        <ShieldAlert className="h-5 w-5 text-[#00A859] shrink-0 mt-0.5" />
+        <div className="text-sm text-[#9BA3AB]">
           <strong className="text-white">
             Public Status: {isPublished ? "PUBLISHED (Visible to Everyone)" : `HIDDEN (Day ${currentDay} Seal Active)`}
           </strong>
@@ -87,18 +87,18 @@ export function AdminLeaderboardClient({
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="rounded-2xl border border-[#26372C] bg-[#101B14] p-6 space-y-4">
+        <div className="rounded-2xl border border-[#23272B] bg-[#131619] p-6 space-y-4">
           <h2 className="text-lg font-bold text-white flex items-center gap-2">
-            <Trophy className="h-5 w-5 text-[#00C853]" /> Trophy-Eligible Departments
+            <Trophy className="h-5 w-5 text-[#00A859]" /> Trophy-Eligible Departments
           </h2>
           {eligibleStandings.length === 0 ? (
-            <p className="text-sm text-[#A3ADA5]">No PR points awarded to eligible departments yet.</p>
+            <p className="text-sm text-[#9BA3AB]">No PR points awarded to eligible departments yet.</p>
           ) : (
             <div className="space-y-3">
               {eligibleStandings.map((d, idx) => (
                 <div
                   key={d.department}
-                  className="flex items-center justify-between rounded-xl border border-[#26372C] bg-[#0A120D] px-4 py-3"
+                  className="flex items-center justify-between rounded-xl border border-[#23272B] bg-[#0E1012] px-4 py-3"
                 >
                   <div className="flex items-center gap-3">
                     <Badge variant="emerald">#{idx + 1}</Badge>
@@ -111,20 +111,20 @@ export function AdminLeaderboardClient({
           )}
         </div>
 
-        <div className="rounded-2xl border border-[#26372C] bg-[#101B14] p-6 space-y-4">
+        <div className="rounded-2xl border border-[#23272B] bg-[#131619] p-6 space-y-4">
           <h2 className="text-lg font-bold text-white">Organising Departments (Excluded from Trophy)</h2>
           {organisingStandings.length === 0 ? (
-            <p className="text-sm text-[#A3ADA5]">No individual podium wins recorded for CS/IT/DS yet.</p>
+            <p className="text-sm text-[#9BA3AB]">No individual podium wins recorded for CS/IT/DS yet.</p>
           ) : (
             <div className="space-y-3">
               {organisingStandings.map((d) => (
                 <div
                   key={d.department}
-                  className="flex items-center justify-between rounded-xl border border-[#26372C] bg-[#0A120D] px-4 py-3"
+                  className="flex items-center justify-between rounded-xl border border-[#23272B] bg-[#0E1012] px-4 py-3"
                 >
                   <div>
                     <span className="font-bold text-zinc-200">{d.department}</span>
-                    <span className="ml-2 text-xs text-[#A3ADA5]">({d.winsCount} individual wins)</span>
+                    <span className="ml-2 text-xs text-[#9BA3AB]">({d.winsCount} individual wins)</span>
                   </div>
                   <Badge variant="outline">Excluded from Trophy</Badge>
                 </div>

@@ -3,8 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, LayoutDashboard, LogIn } from "lucide-react";
+import { Menu, X, LayoutDashboard } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { cn } from "@/lib/utils";
@@ -31,13 +30,13 @@ export function PublicNavbar({ isAuthenticated = false, isStaff = false }: Publi
   const [open, setOpen] = React.useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#26372C] bg-[#050806]/85 backdrop-blur-xl shadow-[0_6px_28px_rgba(0,0,0,0.65)]">
+    <header className="sticky top-0 z-40 border-b border-[#23272B] bg-[#070809]/90 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 gap-4">
-        <Link href="/" className="shrink-0 transition-opacity hover:opacity-90">
+        <Link href="/" className="shrink-0 transition-opacity hover:opacity-85">
           <BrandLogo size="sm" priority />
         </Link>
 
-        <nav className="hidden xl:flex items-center gap-0.5">
+        <nav className="hidden xl:flex items-center gap-1">
           {NAV_LINKS.map((item) => {
             const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
@@ -45,13 +44,14 @@ export function PublicNavbar({ isAuthenticated = false, isStaff = false }: Publi
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "relative rounded-lg px-2.5 py-1.5 text-xs font-semibold tracking-wide transition-colors",
-                  active
-                    ? "text-[#39FF88] bg-[#101B14] border border-[#00C853]/45"
-                    : "text-[#A3ADA5] hover:text-[#F5F7F5] hover:bg-[#101B14]/70"
+                  "relative px-3 py-2 text-xs font-medium tracking-wide transition-colors",
+                  active ? "text-white" : "text-[#9BA3AB] hover:text-white"
                 )}
               >
                 {item.label}
+                {active && (
+                  <span className="absolute inset-x-3 -bottom-[13px] h-[2px] bg-[#00A859]" />
+                )}
               </Link>
             );
           })}
@@ -69,7 +69,7 @@ export function PublicNavbar({ isAuthenticated = false, isStaff = false }: Publi
             <>
               <Link href="/login">
                 <Button variant="ghost" size="sm">
-                  <LogIn className="h-4 w-4" /> Sign In
+                  Sign In
                 </Button>
               </Link>
               <Link href="/register">
@@ -83,90 +83,82 @@ export function PublicNavbar({ isAuthenticated = false, isStaff = false }: Publi
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-label="Toggle navigation"
-          className="xl:hidden rounded-lg border border-[#26372C] bg-[#101B14] p-2 text-[#AEB8B1] hover:border-[#00C853] hover:text-[#F5F7F5]"
+          className="xl:hidden rounded-lg border border-[#23272B] bg-[#0E1012] p-2 text-[#B8C0C8] hover:border-[#3B4249] hover:text-white"
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.22 }}
-            className="xl:hidden overflow-hidden border-t border-[#26372C] bg-[#0A120D]/95 backdrop-blur-xl px-4 py-4 space-y-3"
-          >
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-              {NAV_LINKS.map((item) => {
-                const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                    className={cn(
-                      "rounded-xl px-3 py-2 text-sm font-medium transition-colors",
-                      active
-                        ? "bg-[#008F52]/20 text-[#39FF88] border border-[#00C853]/50"
-                        : "text-[#A3ADA5] hover:bg-[#101B14] hover:text-[#F5F7F5]"
-                    )}
-                  >
-                    {item.label}
-                  </Link>
-                );
-              })}
-              <Link
-                href="/about"
-                onClick={() => setOpen(false)}
-                className="rounded-xl px-3 py-2 text-sm font-medium text-[#A3ADA5] hover:bg-[#101B14] hover:text-[#F5F7F5]"
-              >
-                About
-              </Link>
-              <Link
-                href="/announcements"
-                onClick={() => setOpen(false)}
-                className="rounded-xl px-3 py-2 text-sm font-medium text-[#A3ADA5] hover:bg-[#101B14] hover:text-[#F5F7F5]"
-              >
-                Announcements
-              </Link>
-              <Link
-                href="/contact"
-                onClick={() => setOpen(false)}
-                className="rounded-xl px-3 py-2 text-sm font-medium text-[#A3ADA5] hover:bg-[#101B14] hover:text-[#F5F7F5]"
-              >
-                Contact
-              </Link>
-            </div>
-
-            <div className="flex gap-2 pt-3 border-t border-[#26372C]">
-              {isAuthenticated ? (
+      {open && (
+        <div className="xl:hidden border-t border-[#23272B] bg-[#0E1012] px-4 py-4 space-y-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+            {NAV_LINKS.map((item) => {
+              const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+              return (
                 <Link
-                  href={isStaff ? "/admin" : "/dashboard"}
-                  className="w-full"
+                  key={item.href}
+                  href={item.href}
                   onClick={() => setOpen(false)}
+                  className={cn(
+                    "rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                    active
+                      ? "bg-[#1A1E22] text-white border-l-2 border-[#00A859]"
+                      : "text-[#9BA3AB] hover:bg-[#131619] hover:text-white"
+                  )}
                 >
-                  <Button className="w-full">
-                    {isStaff ? "Open Admin Portal" : "Open Student Portal"}
+                  {item.label}
+                </Link>
+              );
+            })}
+            <Link
+              href="/about"
+              onClick={() => setOpen(false)}
+              className="rounded-lg px-3 py-2 text-sm font-medium text-[#9BA3AB] hover:bg-[#131619] hover:text-white"
+            >
+              About
+            </Link>
+            <Link
+              href="/announcements"
+              onClick={() => setOpen(false)}
+              className="rounded-lg px-3 py-2 text-sm font-medium text-[#9BA3AB] hover:bg-[#131619] hover:text-white"
+            >
+              Announcements
+            </Link>
+            <Link
+              href="/contact"
+              onClick={() => setOpen(false)}
+              className="rounded-lg px-3 py-2 text-sm font-medium text-[#9BA3AB] hover:bg-[#131619] hover:text-white"
+            >
+              Contact
+            </Link>
+          </div>
+
+          <div className="flex gap-2 pt-3 border-t border-[#23272B]">
+            {isAuthenticated ? (
+              <Link
+                href={isStaff ? "/admin" : "/dashboard"}
+                className="w-full"
+                onClick={() => setOpen(false)}
+              >
+                <Button className="w-full">
+                  {isStaff ? "Open Admin Portal" : "Open Student Portal"}
+                </Button>
+              </Link>
+            ) : (
+              <>
+                <Link href="/login" className="flex-1" onClick={() => setOpen(false)}>
+                  <Button variant="outline" className="w-full">
+                    Sign In
                   </Button>
                 </Link>
-              ) : (
-                <>
-                  <Link href="/login" className="flex-1" onClick={() => setOpen(false)}>
-                    <Button variant="outline" className="w-full">
-                      Sign In
-                    </Button>
-                  </Link>
-                  <Link href="/register" className="flex-1" onClick={() => setOpen(false)}>
-                    <Button className="w-full">Register</Button>
-                  </Link>
-                </>
-              )}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+                <Link href="/register" className="flex-1" onClick={() => setOpen(false)}>
+                  <Button className="w-full">Register</Button>
+                </Link>
+              </>
+            )}
+          </div>
+        </div>
+      )}
     </header>
   );
 }

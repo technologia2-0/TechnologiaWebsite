@@ -38,12 +38,12 @@ export function NotificationsClient({ items }: { items: StudentNotificationItem[
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#26372C] pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#23272B] pb-6">
         <div>
           <h1 className="font-[family-name:var(--font-space-grotesk)] text-3xl font-black text-white">
             Notifications
           </h1>
-          <p className="text-sm text-[#A3ADA5]">
+          <p className="text-sm text-[#9BA3AB]">
             {unreadCount} unread alert{unreadCount === 1 ? "" : "s"} across your events & announcements.
           </p>
         </div>
@@ -68,8 +68,8 @@ export function NotificationsClient({ items }: { items: StudentNotificationItem[
               key={item.recipientId}
               className={`rounded-2xl border p-5 transition-colors ${
                 item.isRead
-                  ? "border-[#26372C] bg-[#0A120D]"
-                  : "border-[#00C853]/60 bg-[#101B14] emerald-glow-border"
+                  ? "border-[#23272B] bg-[#0E1012]"
+                  : "border-[#00A859]/60 bg-[#131619] "
               }`}
             >
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
@@ -88,12 +88,12 @@ export function NotificationsClient({ items }: { items: StudentNotificationItem[
                       {item.type}
                     </Badge>
                     {!item.isRead && <Badge variant="emerald">Unread</Badge>}
-                    <span className="text-xs text-[#6E7A72]">
+                    <span className="text-xs text-[#687078]">
                       {new Date(item.createdAt).toLocaleString()}
                     </span>
                   </div>
                   <h2 className="text-base font-bold text-white">{item.title}</h2>
-                  <p className="text-sm text-[#A3ADA5] leading-relaxed">{item.message}</p>
+                  <p className="text-sm text-[#9BA3AB] leading-relaxed">{item.message}</p>
                 </div>
 
                 {!item.isRead && (

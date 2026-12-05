@@ -143,11 +143,11 @@ export function AdminCertificatesClient({
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-[#26372C] pb-6">
+      <div className="border-b border-[#23272B] pb-6">
         <h1 className="font-[family-name:var(--font-space-grotesk)] text-3xl font-black text-white">
           Certificate Management
         </h1>
-        <p className="text-sm text-[#A3ADA5]">
+        <p className="text-sm text-[#9BA3AB]">
           Configure certificate templates, bulk-issue credentials, and monitor QR verification history.
         </p>
       </div>
@@ -161,9 +161,9 @@ export function AdminCertificatesClient({
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Bulk Generator */}
-        <div className="rounded-2xl border border-[#26372C] bg-[#101B14] p-6 space-y-4">
+        <div className="rounded-2xl border border-[#23272B] bg-[#131619] p-6 space-y-4">
           <h2 className="text-base font-bold text-white flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-[#00C853]" /> Bulk Certificate Generator
+            <Sparkles className="h-4 w-4 text-[#00A859]" /> Bulk Certificate Generator
           </h2>
           <Select value={bulkEventId} onChange={(e) => setBulkEventId(e.target.value)}>
             {events.map((ev) => (
@@ -186,9 +186,9 @@ export function AdminCertificatesClient({
         </div>
 
         {/* Single Certificate Issuer */}
-        <form onSubmit={handleSingle} className="rounded-2xl border border-[#26372C] bg-[#101B14] p-6 space-y-3">
+        <form onSubmit={handleSingle} className="rounded-2xl border border-[#23272B] bg-[#131619] p-6 space-y-3">
           <h2 className="text-base font-bold text-white flex items-center gap-2">
-            <Award className="h-4 w-4 text-[#00C853]" /> Issue Individual Certificate
+            <Award className="h-4 w-4 text-[#00A859]" /> Issue Individual Certificate
           </h2>
           <Select value={userId} onChange={(e) => setUserId(e.target.value)}>
             {students.map((s) => (
@@ -217,7 +217,7 @@ export function AdminCertificatesClient({
         </form>
 
         {/* Template Builder */}
-        <form onSubmit={handleCreateTemplate} className="rounded-2xl border border-[#26372C] bg-[#101B14] p-6 space-y-3">
+        <form onSubmit={handleCreateTemplate} className="rounded-2xl border border-[#23272B] bg-[#131619] p-6 space-y-3">
           <h2 className="text-base font-bold text-white">Create Template</h2>
           <Input required placeholder="Template Name" value={tplName} onChange={(e) => setTplName(e.target.value)} />
           <Select value={tplType} onChange={(e) => setTplType(e.target.value as typeof tplType)}>
@@ -229,7 +229,7 @@ export function AdminCertificatesClient({
           <Textarea rows={2} value={tplBody} onChange={(e) => setTplBody(e.target.value)} />
           <div className="flex gap-2">
             <Input placeholder="Background URL" value={tplBg} onChange={(e) => setTplBg(e.target.value)} />
-            <label className="inline-flex items-center gap-1 rounded-xl border border-[#26372C] bg-[#0A120D] px-3 text-xs cursor-pointer">
+            <label className="inline-flex items-center gap-1 rounded-xl border border-[#23272B] bg-[#0E1012] px-3 text-xs cursor-pointer">
               <Upload className="h-3.5 w-3.5" />
               <input type="file" accept="image/*" className="hidden" onChange={(e) => handleUploadBg(e.target.files?.[0])} />
             </label>
@@ -243,9 +243,9 @@ export function AdminCertificatesClient({
       {/* Issued Certificates Registry */}
       <div className="space-y-3">
         <h2 className="text-lg font-bold text-white">Issued Certificates ({certificates.length})</h2>
-        <div className="overflow-x-auto rounded-2xl border border-[#26372C] bg-[#101B14]">
+        <div className="overflow-x-auto rounded-2xl border border-[#23272B] bg-[#131619]">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-[#26372C] bg-[#0A120D] text-[11px] uppercase text-[#A3ADA5]">
+            <thead className="border-b border-[#23272B] bg-[#0E1012] text-[11px] uppercase text-[#9BA3AB]">
               <tr>
                 <th className="px-4 py-3">Certificate ID</th>
                 <th className="px-4 py-3">Recipient</th>
@@ -255,13 +255,13 @@ export function AdminCertificatesClient({
                 <th className="px-4 py-3">Verified</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#26372C]">
+            <tbody className="divide-y divide-[#23272B]">
               {certificates.map((c) => (
                 <tr key={c.id}>
                   <td className="px-4 py-3 font-mono font-bold text-white">{c.certificate_code}</td>
                   <td className="px-4 py-3">
                     <span className="font-semibold text-white">{c.recipient_name}</span>
-                    <span className="block text-[#A3ADA5]">{c.recipient_department}</span>
+                    <span className="block text-[#9BA3AB]">{c.recipient_department}</span>
                   </td>
                   <td className="px-4 py-3 text-zinc-300">{c.event_title}</td>
                   <td className="px-4 py-3">

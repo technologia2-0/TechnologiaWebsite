@@ -45,20 +45,20 @@ export function Modal({
     >
       <div
         className={cn(
-          "relative w-full max-h-[90vh] overflow-y-auto rounded-2xl border border-[#26372C] bg-[#0A120D] shadow-[0_24px_70px_rgba(0,0,0,0.85)]",
+          "relative w-full max-h-[90vh] overflow-y-auto rounded-2xl border border-[#23272B] bg-[#0E1012] shadow-[0_24px_70px_rgba(0,0,0,0.85)]",
           maxWidthClass
         )}
       >
-        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-[#26372C] bg-[#0A120D]/95 px-6 py-4 backdrop-blur-md">
+        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-[#23272B] bg-[#0E1012]/95 px-6 py-4 backdrop-blur-md">
           <div>
             <h2 className="text-lg font-bold text-[#F5F7F5]">{title}</h2>
-            {subtitle && <p className="mt-0.5 text-xs text-[#A3ADA5]">{subtitle}</p>}
+            {subtitle && <p className="mt-0.5 text-xs text-[#9BA3AB]">{subtitle}</p>}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="rounded-lg border border-[#26372C] p-1.5 text-[#A3ADA5] transition-colors hover:border-[#00C853] hover:text-[#F5F7F5] cursor-pointer"
+            className="rounded-lg border border-[#23272B] p-1.5 text-[#9BA3AB] transition-colors hover:border-[#00A859] hover:text-[#F5F7F5] cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>

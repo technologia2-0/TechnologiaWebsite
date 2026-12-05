@@ -27,11 +27,11 @@ export function isDepartmentTrophyEligible(deptCode: string | null | undefined):
 export const EVENT_STATUS_LABELS: Record<EventStatus, { label: string; badgeClass: string }> = {
   upcoming: {
     label: "Upcoming",
-    badgeClass: "bg-[#101B14] text-[#AEB8B1] border-[#26372C]",
+    badgeClass: "bg-[#131619] text-[#B8C0C8] border-[#23272B]",
   },
   registration_open: {
     label: "Registration Open",
-    badgeClass: "bg-[#008F52]/25 text-[#39FF88] border-[#00C853]/60",
+    badgeClass: "bg-[#1A1E22] text-[#34D399] border-[#00A859]/60",
   },
   registration_closed: {
     label: "Registration Closed",
@@ -43,11 +43,11 @@ export const EVENT_STATUS_LABELS: Record<EventStatus, { label: string; badgeClas
   },
   live: {
     label: "Live Now",
-    badgeClass: "bg-[#00C853]/25 text-[#39FF88] border-[#39FF88]/70",
+    badgeClass: "bg-[#00A859]/25 text-[#34D399] border-[#34D399]/70",
   },
   completed: {
     label: "Completed",
-    badgeClass: "bg-[#0A120D] text-[#A3ADA5] border-[#26372C]",
+    badgeClass: "bg-[#0E1012] text-[#9BA3AB] border-[#23272B]",
   },
   cancelled: {
     label: "Cancelled",

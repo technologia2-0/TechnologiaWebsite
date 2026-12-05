@@ -70,17 +70,17 @@ export function AdminSponsorsClient({ sponsors }: { sponsors: SponsorRecord[] })
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-[#26372C] pb-6">
+      <div className="border-b border-[#23272B] pb-6">
         <h1 className="font-[family-name:var(--font-space-grotesk)] text-3xl font-black text-white">
           Sponsor Management
         </h1>
-        <p className="text-sm text-[#A3ADA5]">
+        <p className="text-sm text-[#9BA3AB]">
           Manage sponsorship tiers, logos, partner contacts, and public visibility.
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <form onSubmit={handleSubmit} className="lg:col-span-5 rounded-2xl border border-[#26372C] bg-[#101B14] p-6 space-y-3">
+        <form onSubmit={handleSubmit} className="lg:col-span-5 rounded-2xl border border-[#23272B] bg-[#131619] p-6 space-y-3">
           <h2 className="text-lg font-bold text-white">{editId ? "Edit Sponsor" : "Add Sponsor"}</h2>
           {error && <ErrorBanner message={error} />}
           <Input required placeholder="Sponsor Name *" value={name} onChange={(e) => setName(e.target.value)} />
@@ -100,7 +100,7 @@ export function AdminSponsorsClient({ sponsors }: { sponsors: SponsorRecord[] })
           </div>
           <div className="flex gap-2">
             <Input placeholder="Logo URL" value={logoUrl} onChange={(e) => setLogoUrl(e.target.value)} />
-            <label className="inline-flex items-center gap-1 rounded-xl border border-[#26372C] bg-[#0A120D] px-3 text-xs cursor-pointer">
+            <label className="inline-flex items-center gap-1 rounded-xl border border-[#23272B] bg-[#0E1012] px-3 text-xs cursor-pointer">
               <Upload className="h-3.5 w-3.5" />
               <input type="file" accept="image/*" className="hidden" onChange={(e) => handleUpload(e.target.files?.[0])} />
             </label>
@@ -127,13 +127,13 @@ export function AdminSponsorsClient({ sponsors }: { sponsors: SponsorRecord[] })
           <h2 className="text-lg font-bold text-white">Sponsors ({sponsors.length})</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {sponsors.map((s) => (
-              <div key={s.id} className="rounded-xl border border-[#26372C] bg-[#101B14] p-4 flex items-center justify-between gap-3">
+              <div key={s.id} className="rounded-xl border border-[#23272B] bg-[#131619] p-4 flex items-center justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2">
                     <p className="text-sm font-bold text-white">{s.name}</p>
                     <Badge variant="emerald" className="uppercase">{s.category}</Badge>
                   </div>
-                  <p className="text-xs text-[#A3ADA5]">
+                  <p className="text-xs text-[#9BA3AB]">
                     {s.status} • {s.is_public ? "Public" : "Hidden"}
                   </p>
                 </div>

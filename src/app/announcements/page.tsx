@@ -26,14 +26,14 @@ export default async function AnnouncementsPage() {
   return (
     <PublicShell>
       <div className="mx-auto max-w-5xl px-4 sm:px-6 py-16 space-y-10">
-        <header className="space-y-3 border-b border-[#26372C] pb-8">
-          <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#00C853]">
+        <header className="space-y-3 border-b border-[#23272B] pb-8">
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#00A859]">
             COMMAND TRANSMISSIONS
           </p>
           <h1 className="font-[family-name:var(--font-space-grotesk)] text-4xl sm:text-5xl font-black text-metallic">
             Official Announcements
           </h1>
-          <p className="text-base text-[#A3ADA5]">
+          <p className="text-base text-[#9BA3AB]">
             Stay updated with schedule updates, venue notices, and fest briefings.
           </p>
         </header>
@@ -49,7 +49,7 @@ export default async function AnnouncementsPage() {
             {list.map((a) => (
               <article
                 key={a.id}
-                className="rounded-2xl border border-[#26372C] bg-[#101B14] p-6 space-y-3"
+                className="rounded-2xl border border-[#23272B] bg-[#131619] p-6 space-y-3"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
@@ -61,12 +61,12 @@ export default async function AnnouncementsPage() {
                       <Badge variant="outline">{a.target_audience}</Badge>
                     )}
                   </div>
-                  <span className="text-xs text-[#A3ADA5]">
+                  <span className="text-xs text-[#9BA3AB]">
                     {new Date(a.created_at).toLocaleString()}
                   </span>
                 </div>
                 <h2 className="text-xl font-bold text-[#F5F7F5]">{a.title}</h2>
-                <p className="text-sm text-[#A3ADA5] whitespace-pre-line leading-relaxed">
+                <p className="text-sm text-[#9BA3AB] whitespace-pre-line leading-relaxed">
                   {a.description || a.content}
                 </p>
               </article>

@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const viewport: Viewport = {
-  themeColor: "#050806",
+  themeColor: "#070809",
   width: "device-width",
   initialScale: 1,
 };
@@ -46,7 +46,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark h-full antialiased" suppressHydrationWarning>
       <body
-        className="min-h-full flex flex-col bg-[#050806] text-[#F5F7F5] selection:bg-[#00C853]/30 selection:text-[#F5F7F5]"
+        className="min-h-full flex flex-col bg-[#070809] text-[#F5F6F7] selection:bg-[#00A859]/25 selection:text-white"
         suppressHydrationWarning
       >
         {children}

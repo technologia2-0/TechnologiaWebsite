@@ -13,7 +13,7 @@ export default function VerifyCertificatePage() {
     <PublicShell>
       <div className="mx-auto max-w-5xl px-4 sm:px-6 py-16">
         <React.Suspense
-          fallback={<div className="mx-auto max-w-2xl h-64 animate-pulse rounded-2xl bg-[#0A120D]" />}
+          fallback={<div className="mx-auto max-w-2xl h-64 animate-pulse rounded-2xl bg-[#0E1012]" />}
         >
           <VerifyCertificateClient />
         </React.Suspense>

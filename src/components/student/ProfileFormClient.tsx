@@ -27,25 +27,25 @@ export function ProfileFormClient({ profile, email }: { profile: Profile | null;
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="space-y-1.5">
-          <label className="text-xs font-semibold uppercase tracking-wider text-[#A3ADA5]">
+          <label className="text-xs font-semibold uppercase tracking-wider text-[#9BA3AB]">
             Full Name *
           </label>
           <Input name="full_name" defaultValue={profile?.full_name ?? ""} required />
         </div>
         <div className="space-y-1.5">
-          <label className="text-xs font-semibold uppercase tracking-wider text-[#A3ADA5]">
+          <label className="text-xs font-semibold uppercase tracking-wider text-[#9BA3AB]">
             Email (Verified)
           </label>
           <Input value={email} disabled />
         </div>
         <div className="space-y-1.5">
-          <label className="text-xs font-semibold uppercase tracking-wider text-[#A3ADA5]">
+          <label className="text-xs font-semibold uppercase tracking-wider text-[#9BA3AB]">
             Phone Number
           </label>
           <Input name="phone" defaultValue={profile?.phone ?? ""} />
         </div>
         <div className="space-y-1.5">
-          <label className="text-xs font-semibold uppercase tracking-wider text-[#A3ADA5]">
+          <label className="text-xs font-semibold uppercase tracking-wider text-[#9BA3AB]">
             Student ID / Roll No.
           </label>
           <Input
@@ -54,13 +54,13 @@ export function ProfileFormClient({ profile, email }: { profile: Profile | null;
           />
         </div>
         <div className="space-y-1.5 sm:col-span-2">
-          <label className="text-xs font-semibold uppercase tracking-wider text-[#A3ADA5]">
+          <label className="text-xs font-semibold uppercase tracking-wider text-[#9BA3AB]">
             College Name
           </label>
           <Input name="college_name" defaultValue={profile?.college_name ?? ""} />
         </div>
         <div className="space-y-1.5">
-          <label className="text-xs font-semibold uppercase tracking-wider text-[#A3ADA5]">
+          <label className="text-xs font-semibold uppercase tracking-wider text-[#9BA3AB]">
             Department
           </label>
           <Select
@@ -75,13 +75,13 @@ export function ProfileFormClient({ profile, email }: { profile: Profile | null;
           </Select>
         </div>
         <div className="space-y-1.5">
-          <label className="text-xs font-semibold uppercase tracking-wider text-[#A3ADA5]">
+          <label className="text-xs font-semibold uppercase tracking-wider text-[#9BA3AB]">
             Course
           </label>
           <Input name="course" defaultValue={profile?.course ?? ""} placeholder="B.Sc. IT / B.Tech CS" />
         </div>
         <div className="space-y-1.5 sm:col-span-2">
-          <label className="text-xs font-semibold uppercase tracking-wider text-[#A3ADA5]">
+          <label className="text-xs font-semibold uppercase tracking-wider text-[#9BA3AB]">
             Year / Semester
           </label>
           <Input name="year_semester" defaultValue={profile?.year_semester ?? ""} placeholder="TY / Sem 5" />

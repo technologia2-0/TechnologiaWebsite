@@ -56,14 +56,14 @@ export default async function SchedulePage() {
   return (
     <PublicShell>
       <div className="mx-auto max-w-6xl px-4 sm:px-6 py-16 space-y-12">
-        <header className="space-y-3 border-b border-[#26372C] pb-8">
-          <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#00C853]">
+        <header className="space-y-3 border-b border-[#23272B] pb-8">
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#00A859]">
             THREE-DAY TIMELINE • 14–16 DEC 2026
           </p>
           <h1 className="font-[family-name:var(--font-space-grotesk)] text-4xl sm:text-5xl font-black text-metallic">
             Fest Schedule
           </h1>
-          <p className="max-w-2xl text-base text-[#A3ADA5]">
+          <p className="max-w-2xl text-base text-[#9BA3AB]">
             Live timetable managed centrally by Technologia 2.0 organisers. Any schedule update syncs here automatically.
           </p>
         </header>
@@ -86,7 +86,7 @@ export default async function SchedulePage() {
                 </div>
 
                 {dayItems.length === 0 ? (
-                  <p className="rounded-xl border border-[#26372C] bg-[#0A120D] p-5 text-sm text-[#A3ADA5]">
+                  <p className="rounded-xl border border-[#23272B] bg-[#0E1012] p-5 text-sm text-[#9BA3AB]">
                     Schedule slots for Day {day} will appear here once published.
                   </p>
                 ) : (
@@ -94,12 +94,12 @@ export default async function SchedulePage() {
                     {dayItems.map((item) => (
                       <div
                         key={item.id}
-                        className="flex flex-col md:flex-row md:items-center justify-between gap-4 rounded-2xl border border-[#26372C] bg-[#101B14] p-5 hover:border-[#00C853]/60 transition-colors"
+                        className="flex flex-col md:flex-row md:items-center justify-between gap-4 rounded-2xl border border-[#23272B] bg-[#131619] p-5 hover:border-[#00A859]/60 transition-colors"
                       >
                         <div className="space-y-1.5">
                           <div className="flex items-center gap-3">
-                            <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-[#39FF88]">
-                              <Clock className="h-3.5 w-3.5 text-[#00C853]" />
+                            <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-[#34D399]">
+                              <Clock className="h-3.5 w-3.5 text-[#00A859]" />
                               {item.start_time}
                               {item.end_time ? ` – ${item.end_time}` : ""}
                             </span>
@@ -108,18 +108,18 @@ export default async function SchedulePage() {
                             </Badge>
                           </div>
                           <h3 className="text-lg font-bold text-[#F5F7F5]">{item.title}</h3>
-                          <div className="flex flex-wrap items-center gap-4 text-xs text-[#A3ADA5]">
+                          <div className="flex flex-wrap items-center gap-4 text-xs text-[#9BA3AB]">
                             <span className="inline-flex items-center gap-1.5">
-                              <Calendar className="h-3.5 w-3.5 text-[#00C853]" />
+                              <Calendar className="h-3.5 w-3.5 text-[#00A859]" />
                               {item.date}
                             </span>
                             <span className="inline-flex items-center gap-1.5">
-                              <MapPin className="h-3.5 w-3.5 text-[#00C853]" />
+                              <MapPin className="h-3.5 w-3.5 text-[#00A859]" />
                               {item.venue}
                             </span>
                             {item.coordinator && (
                               <span className="inline-flex items-center gap-1.5">
-                                <UserCheck className="h-3.5 w-3.5 text-[#00C853]" />
+                                <UserCheck className="h-3.5 w-3.5 text-[#00A859]" />
                                 {item.coordinator}
                               </span>
                             )}
@@ -129,7 +129,7 @@ export default async function SchedulePage() {
                         {item.slug && (
                           <Link
                             href={`/events/${item.slug}`}
-                            className="shrink-0 rounded-xl border border-[#26372C] bg-[#0A120D] px-4 py-2 text-xs font-semibold text-[#F5F7F5] hover:border-[#00C853] hover:text-[#39FF88] transition-colors"
+                            className="shrink-0 rounded-xl border border-[#23272B] bg-[#0E1012] px-4 py-2 text-xs font-semibold text-[#F5F7F5] hover:border-[#00A859] hover:text-[#34D399] transition-colors"
                           >
                             View Event →
                           </Link>

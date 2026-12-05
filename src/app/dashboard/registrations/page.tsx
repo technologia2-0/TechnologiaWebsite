@@ -28,7 +28,7 @@ export default async function StudentRegistrationsPage() {
   }
 
   return (
-    <React.Suspense fallback={<div className="h-96 animate-pulse rounded-2xl bg-[#0A120D]" />}>
+    <React.Suspense fallback={<div className="h-96 animate-pulse rounded-2xl bg-[#0E1012]" />}>
       <RegistrationsClient
         events={events}
         fieldsByEvent={fieldsByEvent}

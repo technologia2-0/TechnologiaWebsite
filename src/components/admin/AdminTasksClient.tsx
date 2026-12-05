@@ -63,12 +63,12 @@ export function AdminTasksClient({
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#26372C] pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#23272B] pb-6">
         <div>
           <h1 className="font-[family-name:var(--font-space-grotesk)] text-3xl font-black text-white">
             Internal Task Management
           </h1>
-          <p className="text-sm text-[#A3ADA5]">
+          <p className="text-sm text-[#9BA3AB]">
             Assign fest checklists, track overdue operational deliverables, and collaborate via comments.
           </p>
         </div>
@@ -83,7 +83,7 @@ export function AdminTasksClient({
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <form onSubmit={handleSubmit} className="lg:col-span-4 rounded-2xl border border-[#26372C] bg-[#101B14] p-6 space-y-3 h-fit">
+        <form onSubmit={handleSubmit} className="lg:col-span-4 rounded-2xl border border-[#23272B] bg-[#131619] p-6 space-y-3 h-fit">
           <h2 className="text-lg font-bold text-white">Create Task</h2>
           {error && <ErrorBanner message={error} />}
           <Input required placeholder="Task Title *" value={title} onChange={(e) => setTitle(e.target.value)} />
@@ -121,7 +121,7 @@ export function AdminTasksClient({
               <div
                 key={t.id}
                 className={`rounded-2xl border p-5 space-y-3 ${
-                  overdue ? "border-[#00C853] bg-[#101B14]" : "border-[#26372C] bg-[#101B14]"
+                  overdue ? "border-[#00A859] bg-[#131619]" : "border-[#23272B] bg-[#131619]"
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -136,7 +136,7 @@ export function AdminTasksClient({
                     </Badge>
                     {overdue && <Badge variant="danger">Overdue</Badge>}
                     {t.assigned_to_name && (
-                      <span className="text-xs text-[#A3ADA5]">Assigned: {t.assigned_to_name}</span>
+                      <span className="text-xs text-[#9BA3AB]">Assigned: {t.assigned_to_name}</span>
                     )}
                   </div>
                   <Select
@@ -155,7 +155,7 @@ export function AdminTasksClient({
 
                 <div>
                   <h3 className="text-base font-bold text-white">{t.title}</h3>
-                  {t.description && <p className="mt-1 text-xs text-[#A3ADA5]">{t.description}</p>}
+                  {t.description && <p className="mt-1 text-xs text-[#9BA3AB]">{t.description}</p>}
                   {t.due_date && (
                     <p className="mt-1 text-[11px] text-zinc-400">
                       Deadline: {new Date(t.due_date).toLocaleString()}
@@ -164,9 +164,9 @@ export function AdminTasksClient({
                 </div>
 
                 {/* Comments */}
-                <div className="border-t border-[#26372C] pt-3 space-y-2">
+                <div className="border-t border-[#23272B] pt-3 space-y-2">
                   {(t.comments ?? []).map((c, idx) => (
-                    <div key={idx} className="text-xs text-zinc-300 bg-[#0A120D] rounded-lg px-3 py-1.5">
+                    <div key={idx} className="text-xs text-zinc-300 bg-[#0E1012] rounded-lg px-3 py-1.5">
                       <strong className="text-white">{c.author}:</strong> {c.text}
                     </div>
                   ))}

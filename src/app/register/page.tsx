@@ -18,26 +18,26 @@ export default function RegisterPage() {
   });
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#050806] px-4 py-12">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#070809] px-4 py-12">
       <MultiverseBackdrop />
 
       <div className="relative z-10 w-full max-w-2xl">
         <div className="mb-6 text-center">
-          <Link href="/" className="text-xs font-semibold uppercase tracking-[0.2em] text-[#A3ADA5] hover:text-[#39FF88]">
+          <Link href="/" className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9BA3AB] hover:text-[#34D399]">
             ← Back to Technologia 2.0
           </Link>
         </div>
 
-        <div className="rounded-2xl border border-[#26372C] bg-[#0A120D]/92 p-6 sm:p-8 shadow-[0_24px_70px_rgba(0,0,0,0.85)] backdrop-blur-xl emerald-glow-border">
-          <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#26372C] pb-5">
+        <div className="rounded-2xl border border-[#23272B] bg-[#0E1012]/92 p-6 sm:p-8 shadow-[0_24px_70px_rgba(0,0,0,0.85)] backdrop-blur-xl ">
+          <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#23272B] pb-5">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#00C853]">
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#00A859]">
                 ONE ACCOUNT • ALL EIGHT ARENAS
               </p>
               <h1 className="mt-1 font-[family-name:var(--font-space-grotesk)] text-2xl font-bold text-metallic">
                 Student Registration
               </h1>
-              <p className="text-xs text-[#A3ADA5]">
+              <p className="text-xs text-[#9BA3AB]">
                 Create your unified Technologia 2.0 profile to register across multiple competitions.
               </p>
             </div>
@@ -51,11 +51,11 @@ export default function RegisterPage() {
           )}
 
           {state?.message ? (
-            <div className="space-y-5 rounded-xl border border-[#00C853]/50 bg-[#101B14] p-6 text-center">
-              <CheckCircle2 className="mx-auto h-10 w-10 text-[#39FF88]" />
+            <div className="space-y-5 rounded-xl border border-[#00A859]/50 bg-[#131619] p-6 text-center">
+              <CheckCircle2 className="mx-auto h-10 w-10 text-[#34D399]" />
               <div className="space-y-1">
                 <h2 className="text-lg font-bold text-[#F5F7F5]">Verification Email Dispatched</h2>
-                <p className="text-sm text-[#AEB8B1]">{state.message}</p>
+                <p className="text-sm text-[#B8C0C8]">{state.message}</p>
               </div>
               <Link href="/login">
                 <Button className="mt-2">Proceed to Sign In</Button>
@@ -64,28 +64,28 @@ export default function RegisterPage() {
           ) : (
             <form action={formAction} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5 sm:col-span-2">
-                <label className="text-xs font-semibold uppercase tracking-wider text-[#A3ADA5]">
+                <label className="text-xs font-semibold uppercase tracking-wider text-[#9BA3AB]">
                   Full Name *
                 </label>
                 <Input name="full_name" required placeholder="Enter your full name" />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold uppercase tracking-wider text-[#A3ADA5]">
+                <label className="text-xs font-semibold uppercase tracking-wider text-[#9BA3AB]">
                   Email Address *
                 </label>
                 <Input name="email" type="email" required placeholder="student@college.edu" />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold uppercase tracking-wider text-[#A3ADA5]">
+                <label className="text-xs font-semibold uppercase tracking-wider text-[#9BA3AB]">
                   Phone Number *
                 </label>
                 <Input name="phone" type="tel" required placeholder="+91 98765 43210" />
               </div>
 
               <div className="space-y-1.5 sm:col-span-2">
-                <label className="text-xs font-semibold uppercase tracking-wider text-[#A3ADA5]">
+                <label className="text-xs font-semibold uppercase tracking-wider text-[#9BA3AB]">
                   College Name *
                 </label>
                 <Input
@@ -97,7 +97,7 @@ export default function RegisterPage() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold uppercase tracking-wider text-[#A3ADA5]">
+                <label className="text-xs font-semibold uppercase tracking-wider text-[#9BA3AB]">
                   Department *
                 </label>
                 <Select name="department" required defaultValue="CS">
@@ -110,14 +110,14 @@ export default function RegisterPage() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold uppercase tracking-wider text-[#A3ADA5]">
+                <label className="text-xs font-semibold uppercase tracking-wider text-[#9BA3AB]">
                   Course *
                 </label>
                 <Input name="course" required placeholder="B.Sc. CS / B.Tech IT / B.Sc. DS" />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold uppercase tracking-wider text-[#A3ADA5]">
+                <label className="text-xs font-semibold uppercase tracking-wider text-[#9BA3AB]">
                   Year / Semester *
                 </label>
                 <Select name="year_semester" required defaultValue="SY / Sem 4">
@@ -133,14 +133,14 @@ export default function RegisterPage() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold uppercase tracking-wider text-[#A3ADA5]">
+                <label className="text-xs font-semibold uppercase tracking-wider text-[#9BA3AB]">
                   Student ID / Roll Number
                 </label>
                 <Input name="student_identifier" placeholder="e.g. CS2026-042" />
               </div>
 
               <div className="space-y-1.5 sm:col-span-2">
-                <label className="text-xs font-semibold uppercase tracking-wider text-[#A3ADA5]">
+                <label className="text-xs font-semibold uppercase tracking-wider text-[#9BA3AB]">
                   Password (min 8 characters) *
                 </label>
                 <Input
@@ -161,9 +161,9 @@ export default function RegisterPage() {
             </form>
           )}
 
-          <div className="mt-6 border-t border-[#26372C] pt-5 text-center text-sm text-[#A3ADA5]">
+          <div className="mt-6 border-t border-[#23272B] pt-5 text-center text-sm text-[#9BA3AB]">
             Already have a Technologia 2.0 account?{" "}
-            <Link href="/login" className="font-semibold text-[#F5F7F5] hover:text-[#39FF88] transition-colors">
+            <Link href="/login" className="font-semibold text-[#F5F7F5] hover:text-[#34D399] transition-colors">
               Sign In
             </Link>
           </div>

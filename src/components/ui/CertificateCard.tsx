@@ -43,12 +43,12 @@ export function CertificateCard({
     const w = doc.internal.pageSize.getWidth();
     const h = doc.internal.pageSize.getHeight();
 
-    // Dark Emerald Doomsday certificate backdrop
-    doc.setFillColor(5, 8, 6);
+    // Dark obsidian certificate backdrop
+    doc.setFillColor(7, 8, 9);
     doc.rect(0, 0, w, h, "F");
 
     // Outer emerald & metallic silver border
-    doc.setDrawColor(0, 200, 83);
+    doc.setDrawColor(0, 168, 89);
     doc.setLineWidth(1.8);
     doc.rect(10, 10, w - 20, h - 20);
     doc.setDrawColor(174, 184, 177);
@@ -56,7 +56,7 @@ export function CertificateCard({
     doc.rect(14, 14, w - 28, h - 28);
 
     // Header
-    doc.setTextColor(0, 200, 83);
+    doc.setTextColor(0, 168, 89);
     doc.setFont("helvetica", "bold");
     doc.setFontSize(12);
     doc.text("TECHNOLOGIA 2.0  •  AVENGERS: DOOMSDAY EDITION", w / 2, 32, { align: "center" });
@@ -129,7 +129,7 @@ export function CertificateCard({
 
   return (
     <div
-      className="relative overflow-hidden rounded-2xl border border-[#00C853]/40 bg-[#0A120D] p-6 shadow-[0_12px_40px_rgba(0,0,0,0.65)]"
+      className="relative overflow-hidden rounded-2xl border border-[#00A859]/40 bg-[#0E1012] p-6 shadow-[0_12px_40px_rgba(0,0,0,0.65)]"
       style={
         backgroundUrl
           ? {
@@ -141,8 +141,8 @@ export function CertificateCard({
     >
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div className="space-y-3">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#39FF88]">
-            <Award className="h-4 w-4 text-[#00C853]" />
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#34D399]">
+            <Award className="h-4 w-4 text-[#00A859]" />
             <span>
               {certificateType === "winner"
                 ? "Victor Citation"
@@ -152,13 +152,13 @@ export function CertificateCard({
             </span>
           </div>
           <h3 className="text-2xl font-extrabold tracking-tight text-[#F5F7F5]">{eventTitle}</h3>
-          <p className="text-sm text-[#A3ADA5]">
+          <p className="text-sm text-[#9BA3AB]">
             Awarded to <span className="font-semibold text-[#F5F7F5]">{studentName}</span> ({department.toUpperCase()})
             {positionLabel ? ` • ${positionLabel}` : ""}
           </p>
-          <div className="flex flex-wrap items-center gap-4 pt-1 text-xs text-[#A3ADA5]">
-            <span className="inline-flex items-center gap-1 font-mono text-[#AEB8B1]">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#00C853]" />
+          <div className="flex flex-wrap items-center gap-4 pt-1 text-xs text-[#9BA3AB]">
+            <span className="inline-flex items-center gap-1 font-mono text-[#B8C0C8]">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#00A859]" />
               {certificateCode}
             </span>
             <span>Issued {new Date(issuedAt).toLocaleDateString()}</span>

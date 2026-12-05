@@ -64,18 +64,18 @@ export function AdminStudentsClient({
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-[#26372C] pb-6">
+      <div className="border-b border-[#23272B] pb-6">
         <h1 className="font-[family-name:var(--font-space-grotesk)] text-3xl font-black text-white">
           Student Directory
         </h1>
-        <p className="text-sm text-[#A3ADA5]">
+        <p className="text-sm text-[#9BA3AB]">
           {filtered.length} student profiles • View participation history, attendance, and certificate counts.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 rounded-2xl border border-[#26372C] bg-[#0A120D] p-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 rounded-2xl border border-[#23272B] bg-[#0E1012] p-4">
         <div className="relative md:col-span-2">
-          <Search className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#6E7A72]" />
+          <Search className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#687078]" />
           <Input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -99,9 +99,9 @@ export function AdminStudentsClient({
           description="No student accounts match your current search or department filter."
         />
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-[#26372C] bg-[#101B14]">
+        <div className="overflow-x-auto rounded-2xl border border-[#23272B] bg-[#131619]">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-[#26372C] bg-[#0A120D] text-[11px] uppercase tracking-wider text-[#A3ADA5]">
+            <thead className="border-b border-[#23272B] bg-[#0E1012] text-[11px] uppercase tracking-wider text-[#9BA3AB]">
               <tr>
                 <th className="px-4 py-3.5">Student</th>
                 <th className="px-4 py-3.5">Department & Course</th>
@@ -112,16 +112,16 @@ export function AdminStudentsClient({
                 <th className="px-4 py-3.5 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#26372C]">
+            <tbody className="divide-y divide-[#23272B]">
               {filtered.map((s) => (
                 <tr key={s.id} className="hover:bg-white/[0.02]">
                   <td className="px-4 py-3">
                     <div className="font-bold text-white">{s.full_name}</div>
-                    <div className="text-[#A3ADA5]">{s.email || "No email"}</div>
+                    <div className="text-[#9BA3AB]">{s.email || "No email"}</div>
                   </td>
                   <td className="px-4 py-3">
                     <span className="font-semibold text-white">{s.department_code || "OTHER"}</span>
-                    <span className="block text-[#A3ADA5]">
+                    <span className="block text-[#9BA3AB]">
                       {s.course || "—"} {s.year_semester ? `(${s.year_semester})` : ""}
                     </span>
                   </td>
@@ -170,25 +170,25 @@ export function AdminStudentsClient({
       >
         {selected && (
           <div className="space-y-4 text-xs">
-            <div className="grid grid-cols-2 gap-3 rounded-xl border border-[#26372C] bg-[#101B14] p-4">
-              <div><span className="text-[#A3ADA5]">Phone:</span> <strong className="text-white">{selected.phone || "N/A"}</strong></div>
-              <div><span className="text-[#A3ADA5]">Student ID:</span> <strong className="text-white">{selected.student_identifier || "N/A"}</strong></div>
-              <div><span className="text-[#A3ADA5]">Department:</span> <strong className="text-white">{selected.department_code}</strong></div>
-              <div><span className="text-[#A3ADA5]">Certificates:</span> <strong className="text-white">{selected.certificatesCount}</strong></div>
+            <div className="grid grid-cols-2 gap-3 rounded-xl border border-[#23272B] bg-[#131619] p-4">
+              <div><span className="text-[#9BA3AB]">Phone:</span> <strong className="text-white">{selected.phone || "N/A"}</strong></div>
+              <div><span className="text-[#9BA3AB]">Student ID:</span> <strong className="text-white">{selected.student_identifier || "N/A"}</strong></div>
+              <div><span className="text-[#9BA3AB]">Department:</span> <strong className="text-white">{selected.department_code}</strong></div>
+              <div><span className="text-[#9BA3AB]">Certificates:</span> <strong className="text-white">{selected.certificatesCount}</strong></div>
             </div>
             <div className="space-y-2">
               <p className="font-bold uppercase tracking-wider text-white">Event Participation History</p>
               {selected.registrations.length === 0 ? (
-                <p className="text-[#A3ADA5]">No event registrations recorded.</p>
+                <p className="text-[#9BA3AB]">No event registrations recorded.</p>
               ) : (
                 selected.registrations.map((r, i) => (
                   <div
                     key={i}
-                    className="flex items-center justify-between rounded-xl border border-[#26372C] bg-[#0A120D] px-4 py-2.5"
+                    className="flex items-center justify-between rounded-xl border border-[#23272B] bg-[#0E1012] px-4 py-2.5"
                   >
                     <div>
                       <p className="font-bold text-white">{r.event_title}</p>
-                      <p className="font-mono text-[#A3ADA5]">{r.registration_code}</p>
+                      <p className="font-mono text-[#9BA3AB]">{r.registration_code}</p>
                     </div>
                     <div className="flex gap-2">
                       <Badge variant="outline" className="capitalize">{r.status}</Badge>

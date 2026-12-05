@@ -30,14 +30,14 @@ export default async function GalleryPage() {
   return (
     <PublicShell>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-16 space-y-12">
-        <header className="space-y-3 border-b border-[#26372C] pb-8">
-          <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#00C853]">
+        <header className="space-y-3 border-b border-[#23272B] pb-8">
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#00A859]">
             MEDIA CHRONICLES
           </p>
           <h1 className="font-[family-name:var(--font-space-grotesk)] text-4xl sm:text-5xl font-black text-metallic">
             Fest Gallery
           </h1>
-          <p className="max-w-2xl text-base text-[#A3ADA5]">
+          <p className="max-w-2xl text-base text-[#9BA3AB]">
             Captured moments, event highlights, and behind-the-scenes snapshots across Technologia 2.0.
           </p>
         </header>
@@ -66,9 +66,9 @@ export default async function GalleryPage() {
             {photos.map((item) => (
               <figure
                 key={item.id}
-                className="group overflow-hidden rounded-2xl border border-[#26372C] bg-[#101B14]"
+                className="group overflow-hidden rounded-2xl border border-[#23272B] bg-[#131619]"
               >
-                <div className="relative aspect-video w-full overflow-hidden bg-[#0A120D]">
+                <div className="relative aspect-video w-full overflow-hidden bg-[#0E1012]">
                   <Image
                     src={item.url}
                     alt={item.title || item.event_name || "Technologia photo"}
@@ -91,7 +91,7 @@ export default async function GalleryPage() {
                       )}
                     </div>
                     {item.description && (
-                      <p className="text-xs text-[#A3ADA5] line-clamp-2">{item.description}</p>
+                      <p className="text-xs text-[#9BA3AB] line-clamp-2">{item.description}</p>
                     )}
                   </figcaption>
                 )}

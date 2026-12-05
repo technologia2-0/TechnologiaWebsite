@@ -411,15 +411,15 @@ export function AdminReportsClient({ data }: { data: ReportsRawData }) {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#26372C] pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#23272B] pb-6">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#00C853]">
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#00A859]">
             AUDITED DATA EXPORTS
           </p>
           <h1 className="mt-1 font-[family-name:var(--font-space-grotesk)] text-3xl font-black text-white">
             Reports & Download Centre
           </h1>
-          <p className="text-sm text-[#A3ADA5]">
+          <p className="text-sm text-[#9BA3AB]">
             Generate real filtered reports in Excel (.xlsx), CSV (.csv), and branded PDF (.pdf).
           </p>
         </div>
@@ -438,10 +438,10 @@ export function AdminReportsClient({ data }: { data: ReportsRawData }) {
       </div>
 
       {/* Controls */}
-      <div className="rounded-2xl border border-[#26372C] bg-[#0A120D] p-5 space-y-4">
+      <div className="rounded-2xl border border-[#23272B] bg-[#0E1012] p-5 space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-3">
           <div className="md:col-span-2">
-            <label className="text-[11px] font-semibold uppercase text-[#A3ADA5] block mb-1">
+            <label className="text-[11px] font-semibold uppercase text-[#9BA3AB] block mb-1">
               Report Type
             </label>
             <Select value={reportType} onChange={(e) => { setReportType(e.target.value as ReportType); setSelectedCols(null); }}>
@@ -451,7 +451,7 @@ export function AdminReportsClient({ data }: { data: ReportsRawData }) {
             </Select>
           </div>
           <div>
-            <label className="text-[11px] font-semibold uppercase text-[#A3ADA5] block mb-1">Event</label>
+            <label className="text-[11px] font-semibold uppercase text-[#9BA3AB] block mb-1">Event</label>
             <Select value={eventFilter} onChange={(e) => setEventFilter(e.target.value)}>
               <option value="all">All Events</option>
               {data.events.map((ev) => (
@@ -460,7 +460,7 @@ export function AdminReportsClient({ data }: { data: ReportsRawData }) {
             </Select>
           </div>
           <div>
-            <label className="text-[11px] font-semibold uppercase text-[#A3ADA5] block mb-1">Department</label>
+            <label className="text-[11px] font-semibold uppercase text-[#9BA3AB] block mb-1">Department</label>
             <Select value={deptFilter} onChange={(e) => setDeptFilter(e.target.value)}>
               <option value="all">All Departments</option>
               {["CS", "IT", "DS", "EXTC", "MECH", "CIVIL", "OTHER"].map((d) => (
@@ -469,7 +469,7 @@ export function AdminReportsClient({ data }: { data: ReportsRawData }) {
             </Select>
           </div>
           <div>
-            <label className="text-[11px] font-semibold uppercase text-[#A3ADA5] block mb-1">Status</label>
+            <label className="text-[11px] font-semibold uppercase text-[#9BA3AB] block mb-1">Status</label>
             <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
               <option value="all">All Statuses</option>
               <option value="approved">Approved</option>
@@ -479,11 +479,11 @@ export function AdminReportsClient({ data }: { data: ReportsRawData }) {
           </div>
           <div className="grid grid-cols-2 gap-1.5">
             <div>
-              <label className="text-[11px] font-semibold uppercase text-[#A3ADA5] block mb-1">From</label>
+              <label className="text-[11px] font-semibold uppercase text-[#9BA3AB] block mb-1">From</label>
               <Input type="date" value={dateFrom} onChange={(e) => setDateFrom(e.target.value)} />
             </div>
             <div>
-              <label className="text-[11px] font-semibold uppercase text-[#A3ADA5] block mb-1">To</label>
+              <label className="text-[11px] font-semibold uppercase text-[#9BA3AB] block mb-1">To</label>
               <Input type="date" value={dateTo} onChange={(e) => setDateTo(e.target.value)} />
             </div>
           </div>
@@ -491,8 +491,8 @@ export function AdminReportsClient({ data }: { data: ReportsRawData }) {
 
         {/* Column Picker */}
         {allColumns.length > 0 && (
-          <div className="border-t border-[#26372C] pt-3">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#A3ADA5] mb-2">
+          <div className="border-t border-[#23272B] pt-3">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#9BA3AB] mb-2">
               Columns to Include ({activeCols.length}/{allColumns.length})
             </p>
             <div className="flex flex-wrap gap-2">
@@ -503,8 +503,8 @@ export function AdminReportsClient({ data }: { data: ReportsRawData }) {
                     key={col}
                     className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs cursor-pointer ${
                       checked
-                        ? "border-[#00C853]/60 bg-[#00C853]/15 text-white"
-                        : "border-[#26372C] bg-[#101B14] text-[#A3ADA5]"
+                        ? "border-[#00A859]/60 bg-[#00A859]/15 text-white"
+                        : "border-[#23272B] bg-[#131619] text-[#9BA3AB]"
                     }`}
                   >
                     <input
@@ -529,26 +529,26 @@ export function AdminReportsClient({ data }: { data: ReportsRawData }) {
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <h2 className="text-base font-bold text-white flex items-center gap-2">
-            <Table className="h-4 w-4 text-[#00C853]" /> Data Preview
+            <Table className="h-4 w-4 text-[#00A859]" /> Data Preview
           </h2>
           <Badge variant="outline">{rawRows.length} rows matching filters</Badge>
         </div>
 
-        <div className="overflow-x-auto rounded-2xl border border-[#26372C] bg-[#101B14]">
+        <div className="overflow-x-auto rounded-2xl border border-[#23272B] bg-[#131619]">
           {rawRows.length === 0 ? (
-            <p className="p-8 text-center text-sm text-[#A3ADA5]">
+            <p className="p-8 text-center text-sm text-[#9BA3AB]">
               No matching database records for the selected report & filters.
             </p>
           ) : (
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#26372C] bg-[#0A120D] text-[11px] uppercase text-[#A3ADA5]">
+              <thead className="border-b border-[#23272B] bg-[#0E1012] text-[11px] uppercase text-[#9BA3AB]">
                 <tr>
                   {activeCols.map((col) => (
                     <th key={col} className="px-4 py-3 whitespace-nowrap">{col}</th>
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#26372C]">
+              <tbody className="divide-y divide-[#23272B]">
                 {rawRows.slice(0, 50).map((row, idx) => (
                   <tr key={idx} className="hover:bg-white/[0.02]">
                     {activeCols.map((col) => (

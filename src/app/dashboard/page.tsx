@@ -56,13 +56,13 @@ export default async function StudentDashboardOverviewPage() {
   return (
     <div className="space-y-8">
       {/* Welcome Banner */}
-      <div className="rounded-2xl border border-[#00C853]/40 bg-[radial-gradient(circle_at_top_right,rgba(0,200,83,0.22),#0A120D_65%)] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="rounded-2xl border border-[#00A859]/40 bg-[radial-gradient(circle_at_top_right,rgba(0,168,89,0.22),#0E1012_65%)] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-2">
           <Badge variant="emerald">TECHNOLOGIA 2.0 • STUDENT COMMAND</Badge>
           <h1 className="font-[family-name:var(--font-space-grotesk)] text-2xl sm:text-3xl font-black text-white">
             Welcome back, {profile?.full_name || "Participant"}
           </h1>
-          <p className="text-sm text-[#A3ADA5]">
+          <p className="text-sm text-[#9BA3AB]">
             {profile?.college_name || "Technologia Host Institute"} •{" "}
             {(profile?.department_code || profile?.department || "CS").toUpperCase()} •{" "}
             {profile?.course || "Student"} {profile?.year_semester ? `(${profile.year_semester})` : ""}
@@ -82,29 +82,29 @@ export default async function StudentDashboardOverviewPage() {
 
       {/* KPI Metrics */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="rounded-2xl border border-[#26372C] bg-[#101B14] p-5">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#A3ADA5]">
+        <div className="rounded-2xl border border-[#23272B] bg-[#131619] p-5">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#9BA3AB]">
             <span>Total Registrations</span>
-            <Ticket className="h-4 w-4 text-[#00C853]" />
+            <Ticket className="h-4 w-4 text-[#00A859]" />
           </div>
           <p className="mt-2 font-mono text-3xl font-black text-white">{regs.length}</p>
         </div>
-        <div className="rounded-2xl border border-[#26372C] bg-[#101B14] p-5">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#A3ADA5]">
+        <div className="rounded-2xl border border-[#23272B] bg-[#131619] p-5">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#9BA3AB]">
             <span>Confirmed Passes</span>
             <CheckCircle2 className="h-4 w-4 text-emerald-400" />
           </div>
           <p className="mt-2 font-mono text-3xl font-black text-white">{confirmedRegs.length}</p>
         </div>
-        <div className="rounded-2xl border border-[#26372C] bg-[#101B14] p-5">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#A3ADA5]">
+        <div className="rounded-2xl border border-[#23272B] bg-[#131619] p-5">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#9BA3AB]">
             <span>Unread Alerts</span>
-            <Bell className="h-4 w-4 text-[#00C853]" />
+            <Bell className="h-4 w-4 text-[#00A859]" />
           </div>
           <p className="mt-2 font-mono text-3xl font-black text-white">{unreadNotifs}</p>
         </div>
-        <div className="rounded-2xl border border-[#26372C] bg-[#101B14] p-5">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#A3ADA5]">
+        <div className="rounded-2xl border border-[#23272B] bg-[#131619] p-5">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#9BA3AB]">
             <span>Certificates</span>
             <Award className="h-4 w-4 text-amber-400" />
           </div>
@@ -119,9 +119,9 @@ export default async function StudentDashboardOverviewPage() {
         <div className="lg:col-span-8 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-bold text-white flex items-center gap-2">
-              <QrCode className="h-5 w-5 text-[#00C853]" /> Your Event Passes
+              <QrCode className="h-5 w-5 text-[#00A859]" /> Your Event Passes
             </h2>
-            <Link href="/dashboard/registrations" className="text-xs font-semibold text-[#00C853] hover:underline">
+            <Link href="/dashboard/registrations" className="text-xs font-semibold text-[#00A859] hover:underline">
               Manage All →
             </Link>
           </div>
@@ -155,7 +155,7 @@ export default async function StudentDashboardOverviewPage() {
                 return (
                   <div
                     key={reg.id}
-                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-[#26372C] bg-[#101B14] p-5"
+                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-[#23272B] bg-[#131619] p-5"
                   >
                     <div className="space-y-1.5">
                       <div className="flex items-center gap-2">
@@ -176,8 +176,8 @@ export default async function StudentDashboardOverviewPage() {
                         </span>
                       </div>
                       <h3 className="text-lg font-bold text-white">{ev?.title || "Event"}</h3>
-                      <p className="text-xs text-[#A3ADA5] flex items-center gap-2">
-                        <Calendar className="h-3.5 w-3.5 text-[#00C853]" />
+                      <p className="text-xs text-[#9BA3AB] flex items-center gap-2">
+                        <Calendar className="h-3.5 w-3.5 text-[#00A859]" />
                         {ev?.date || "14–16 Dec 2026"} {ev?.time ? `• ${ev.time}` : ""} •{" "}
                         {ev?.venue || "Main Campus"}
                       </p>
@@ -192,15 +192,15 @@ export default async function StudentDashboardOverviewPage() {
 
         {/* Notifications + Results Sidebar */}
         <div className="lg:col-span-4 space-y-6">
-          <div className="rounded-2xl border border-[#26372C] bg-[#101B14] p-5 space-y-4">
+          <div className="rounded-2xl border border-[#23272B] bg-[#131619] p-5 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="text-base font-bold text-white">Recent Alerts</h2>
-              <Link href="/dashboard/notifications" className="text-xs text-[#00C853] hover:underline">
+              <Link href="/dashboard/notifications" className="text-xs text-[#00A859] hover:underline">
                 View all
               </Link>
             </div>
             {(notifications ?? []).length === 0 ? (
-              <p className="text-xs text-[#A3ADA5]">No notifications received yet.</p>
+              <p className="text-xs text-[#9BA3AB]">No notifications received yet.</p>
             ) : (
               <div className="space-y-3">
                 {(notifications ?? []).map((nr) => {
@@ -212,15 +212,15 @@ export default async function StudentDashboardOverviewPage() {
                   return (
                     <div
                       key={nr.id}
-                      className="rounded-xl border border-[#26372C] bg-[#0A120D] p-3 space-y-1"
+                      className="rounded-xl border border-[#23272B] bg-[#0E1012] p-3 space-y-1"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <p className="text-xs font-bold text-white truncate">
                           {n?.title || "Notification"}
                         </p>
-                        {!nr.is_read && <span className="h-2 w-2 rounded-full bg-[#00C853]" />}
+                        {!nr.is_read && <span className="h-2 w-2 rounded-full bg-[#00A859]" />}
                       </div>
-                      <p className="text-xs text-[#A3ADA5] line-clamp-2">{n?.message}</p>
+                      <p className="text-xs text-[#9BA3AB] line-clamp-2">{n?.message}</p>
                     </div>
                   );
                 })}
@@ -228,10 +228,10 @@ export default async function StudentDashboardOverviewPage() {
             )}
           </div>
 
-          <div className="rounded-2xl border border-[#26372C] bg-[#101B14] p-5 space-y-3">
+          <div className="rounded-2xl border border-[#23272B] bg-[#131619] p-5 space-y-3">
             <h2 className="text-base font-bold text-white">Your Verified Results</h2>
             {(results ?? []).length === 0 ? (
-              <p className="text-xs text-[#A3ADA5]">
+              <p className="text-xs text-[#9BA3AB]">
                 Event results will appear here once locked by the organising committee.
               </p>
             ) : (
@@ -239,7 +239,7 @@ export default async function StudentDashboardOverviewPage() {
                 {(results ?? []).map((r) => (
                   <div
                     key={r.id}
-                    className="flex items-center justify-between rounded-xl border border-[#26372C] bg-[#0A120D] px-3 py-2.5 text-xs"
+                    className="flex items-center justify-between rounded-xl border border-[#23272B] bg-[#0E1012] px-3 py-2.5 text-xs"
                   >
                     <span className="font-semibold text-white">
                       {(r.events as { title?: string } | null)?.title}

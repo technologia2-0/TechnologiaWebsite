@@ -28,11 +28,11 @@ export default async function StudentSchedulePage() {
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-[#26372C] pb-6">
+      <div className="border-b border-[#23272B] pb-6">
         <h1 className="font-[family-name:var(--font-space-grotesk)] text-3xl font-black text-white">
           My Event Schedule
         </h1>
-        <p className="text-sm text-[#A3ADA5]">
+        <p className="text-sm text-[#9BA3AB]">
           Live timeslots and venues for your registered competitions and overall Technologia 2.0 agenda.
         </p>
       </div>
@@ -60,7 +60,7 @@ export default async function StudentSchedulePage() {
               return (
                 <div
                   key={reg.event_id}
-                  className="rounded-2xl border border-[#00C853]/40 bg-[#101B14] p-5 space-y-2"
+                  className="rounded-2xl border border-[#00A859]/40 bg-[#131619] p-5 space-y-2"
                 >
                   <div className="flex items-center justify-between">
                     <Badge variant="emerald">
@@ -69,17 +69,17 @@ export default async function StudentSchedulePage() {
                     <span className="font-mono text-xs text-zinc-400">{reg.registration_code}</span>
                   </div>
                   <h3 className="text-lg font-bold text-white">{ev?.title || "Event"}</h3>
-                  <div className="flex flex-wrap gap-4 text-xs text-[#A3ADA5]">
+                  <div className="flex flex-wrap gap-4 text-xs text-[#9BA3AB]">
                     <span className="inline-flex items-center gap-1.5">
-                      <Calendar className="h-3.5 w-3.5 text-[#00C853]" />
+                      <Calendar className="h-3.5 w-3.5 text-[#00A859]" />
                       {ev?.date || "14–16 Dec 2026"}
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <Clock className="h-3.5 w-3.5 text-[#00C853]" />
+                      <Clock className="h-3.5 w-3.5 text-[#00A859]" />
                       {ev?.time || "TBA"} {ev?.end_time ? `– ${ev.end_time}` : ""}
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <MapPin className="h-3.5 w-3.5 text-[#00C853]" />
+                      <MapPin className="h-3.5 w-3.5 text-[#00A859]" />
                       {ev?.venue || "Main Campus"}
                     </span>
                   </div>
@@ -101,26 +101,26 @@ export default async function StudentSchedulePage() {
                   key={s.id}
                   className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border p-4 ${
                     isMine
-                      ? "border-[#00C853]/50 bg-[#101B14]"
-                      : "border-[#26372C] bg-[#0A120D]"
+                      ? "border-[#00A859]/50 bg-[#131619]"
+                      : "border-[#23272B] bg-[#0E1012]"
                   }`}
                 >
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
                       <Badge variant="outline">Day {s.day_number}</Badge>
-                      <span className="font-mono text-xs text-[#00C853]">
+                      <span className="font-mono text-xs text-[#00A859]">
                         {s.schedule_date} • {s.start_time}
                         {s.end_time ? `–${s.end_time}` : ""}
                       </span>
                       {isMine && <Badge variant="success">My Event</Badge>}
                     </div>
                     <p className="font-bold text-white">{s.title}</p>
-                    <p className="text-xs text-[#A3ADA5]">{s.venue}</p>
+                    <p className="text-xs text-[#9BA3AB]">{s.venue}</p>
                   </div>
                   {(s.events as { slug?: string } | null)?.slug && (
                     <Link
                       href={`/events/${(s.events as { slug?: string }).slug}`}
-                      className="text-xs font-semibold text-[#00C853] hover:underline"
+                      className="text-xs font-semibold text-[#00A859] hover:underline"
                     >
                       Event Info →
                     </Link>

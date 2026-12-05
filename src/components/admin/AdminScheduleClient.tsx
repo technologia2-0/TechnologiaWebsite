@@ -71,11 +71,11 @@ export function AdminScheduleClient({
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-[#26372C] pb-6">
+      <div className="border-b border-[#23272B] pb-6">
         <h1 className="font-[family-name:var(--font-space-grotesk)] text-3xl font-black text-white">
           Schedule Management
         </h1>
-        <p className="text-sm text-[#A3ADA5]">
+        <p className="text-sm text-[#9BA3AB]">
           Central timetable synced to /schedule and /dashboard/schedule, with automatic participant alerts.
         </p>
       </div>
@@ -83,7 +83,7 @@ export function AdminScheduleClient({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         <form
           onSubmit={handleSubmit}
-          className="lg:col-span-5 rounded-2xl border border-[#26372C] bg-[#101B14] p-6 space-y-4"
+          className="lg:col-span-5 rounded-2xl border border-[#23272B] bg-[#131619] p-6 space-y-4"
         >
           <h2 className="text-lg font-bold text-white">
             {editId ? "Edit Schedule Slot" : "Add Schedule Slot"}
@@ -91,7 +91,7 @@ export function AdminScheduleClient({
           {error && <ErrorBanner message={error} />}
 
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-[#A3ADA5]">Linked Event</label>
+            <label className="text-xs font-semibold text-[#9BA3AB]">Linked Event</label>
             <Select
               value={eventId}
               onChange={(e) => {
@@ -155,7 +155,7 @@ export function AdminScheduleClient({
           {schedules.map((s) => (
             <div
               key={s.id}
-              className="flex items-center justify-between gap-4 rounded-2xl border border-[#26372C] bg-[#101B14] p-4 text-xs"
+              className="flex items-center justify-between gap-4 rounded-2xl border border-[#23272B] bg-[#131619] p-4 text-xs"
             >
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
@@ -166,7 +166,7 @@ export function AdminScheduleClient({
                   <Badge variant="outline" className="capitalize">{s.status}</Badge>
                 </div>
                 <p className="text-sm font-bold text-white">{s.title}</p>
-                <p className="text-[#A3ADA5]">{s.venue} {s.coordinator_name ? `• ${s.coordinator_name}` : ""}</p>
+                <p className="text-[#9BA3AB]">{s.venue} {s.coordinator_name ? `• ${s.coordinator_name}` : ""}</p>
               </div>
               <div className="flex gap-2">
                 <button type="button" onClick={() => loadForEdit(s)} className="text-zinc-300 hover:text-white">

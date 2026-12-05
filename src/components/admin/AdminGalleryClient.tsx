@@ -42,11 +42,11 @@ export function AdminGalleryClient({
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-[#26372C] pb-6">
+      <div className="border-b border-[#23272B] pb-6">
         <h1 className="font-[family-name:var(--font-space-grotesk)] text-3xl font-black text-white">
           Gallery & Media Manager
         </h1>
-        <p className="text-sm text-[#A3ADA5]">
+        <p className="text-sm text-[#9BA3AB]">
           Organise photo albums and upload event photographs synced to /gallery and homepage.
         </p>
       </div>
@@ -63,7 +63,7 @@ export function AdminGalleryClient({
             if (res.error) setError(res.error);
             else setAlbumTitle("");
           }}
-          className="rounded-2xl border border-[#26372C] bg-[#101B14] p-6 space-y-3"
+          className="rounded-2xl border border-[#23272B] bg-[#131619] p-6 space-y-3"
         >
           <h2 className="text-base font-bold text-white">Create Gallery Album</h2>
           <div className="flex gap-2">
@@ -85,7 +85,7 @@ export function AdminGalleryClient({
               setEventName("");
             }
           }}
-          className="rounded-2xl border border-[#26372C] bg-[#101B14] p-6 space-y-3"
+          className="rounded-2xl border border-[#23272B] bg-[#131619] p-6 space-y-3"
         >
           <h2 className="text-base font-bold text-white">Add Photograph</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -94,7 +94,7 @@ export function AdminGalleryClient({
           </div>
           <div className="flex gap-2">
             <Input required placeholder="Image URL or upload →" value={url} onChange={(e) => setUrl(e.target.value)} />
-            <label className="inline-flex items-center gap-1 rounded-xl border border-[#26372C] bg-[#0A120D] px-3 text-xs cursor-pointer">
+            <label className="inline-flex items-center gap-1 rounded-xl border border-[#23272B] bg-[#0E1012] px-3 text-xs cursor-pointer">
               <Upload className="h-3.5 w-3.5" />
               <input type="file" accept="image/*" className="hidden" onChange={(e) => handleUpload(e.target.files?.[0])} />
             </label>
@@ -113,14 +113,14 @@ export function AdminGalleryClient({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {items.map((item) => (
-          <div key={item.id} className="rounded-2xl border border-[#26372C] bg-[#101B14] overflow-hidden">
-            <div className="relative aspect-video bg-[#0A120D]">
+          <div key={item.id} className="rounded-2xl border border-[#23272B] bg-[#131619] overflow-hidden">
+            <div className="relative aspect-video bg-[#0E1012]">
               <Image src={item.url} alt={item.title || "Gallery"} fill className="object-cover" />
             </div>
             <div className="p-3 flex items-center justify-between text-xs">
               <div className="truncate">
                 <p className="font-bold text-white truncate">{item.title || "Photo"}</p>
-                <p className="text-[#A3ADA5] truncate">{item.event_name || "General"}</p>
+                <p className="text-[#9BA3AB] truncate">{item.event_name || "General"}</p>
               </div>
               <button type="button" onClick={() => deleteGalleryItemAction(item.id)} className="text-amber-400 hover:text-amber-200">
                 <Trash2 className="h-4 w-4" />

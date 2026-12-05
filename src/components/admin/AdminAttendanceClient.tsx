@@ -117,29 +117,29 @@ export function AdminAttendanceClient({
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-[#26372C] pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="border-b border-[#23272B] pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="font-[family-name:var(--font-space-grotesk)] text-3xl font-black text-white">
             QR Attendance Command
           </h1>
-          <p className="text-sm text-[#A3ADA5]">
+          <p className="text-sm text-[#9BA3AB]">
             Mobile-friendly QR check-in scanner with duplicate detection and audited manual corrections.
           </p>
         </div>
-        <div className="rounded-xl border border-[#00C853]/40 bg-[#101B14] px-4 py-2 text-xs">
+        <div className="rounded-xl border border-[#00A859]/40 bg-[#131619] px-4 py-2 text-xs">
           Checked In: <strong className="font-mono text-white">{checkedInCount} / {totalCount}</strong> ({pct}%)
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Scanner Panel */}
-        <div className="lg:col-span-5 rounded-2xl border border-[#26372C] bg-[#101B14] p-6 space-y-4">
+        <div className="lg:col-span-5 rounded-2xl border border-[#23272B] bg-[#131619] p-6 space-y-4">
           <h2 className="text-lg font-bold text-white flex items-center gap-2">
-            <QrCode className="h-5 w-5 text-[#00C853]" /> Scanner Terminal
+            <QrCode className="h-5 w-5 text-[#00A859]" /> Scanner Terminal
           </h2>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-[#A3ADA5]">Scope to Event (Optional)</label>
+            <label className="text-xs font-semibold text-[#9BA3AB]">Scope to Event (Optional)</label>
             <Select value={selectedEventId} onChange={(e) => setSelectedEventId(e.target.value)}>
               <option value="">Any Event Pass</option>
               {events.map((ev) => (
@@ -167,7 +167,7 @@ export function AdminAttendanceClient({
 
           <div
             id="qr-reader-region"
-            className={`overflow-hidden rounded-xl border border-[#26372C] bg-[#050806] ${
+            className={`overflow-hidden rounded-xl border border-[#23272B] bg-[#070809] ${
               scannerActive ? "min-h-[260px]" : "hidden"
             }`}
           />
@@ -177,7 +177,7 @@ export function AdminAttendanceClient({
               e.preventDefault();
               handleVerifyCode(manualCode);
             }}
-            className="flex gap-2 pt-2 border-t border-[#26372C]"
+            className="flex gap-2 pt-2 border-t border-[#23272B]"
           >
             <Input
               value={manualCode}
@@ -197,7 +197,7 @@ export function AdminAttendanceClient({
                   ? "border-emerald-600/60 bg-emerald-950/30 text-emerald-200"
                   : scanResult.status === "duplicate"
                   ? "border-amber-600/60 bg-amber-950/30 text-amber-200"
-                  : "border-[#00C853]/60 bg-[#008F52]/25 text-amber-200"
+                  : "border-[#00A859]/60 bg-[#1A1E22] text-amber-200"
               }`}
             >
               {scanResult.status === "success" ? (
@@ -215,7 +215,7 @@ export function AdminAttendanceClient({
         {/* Participant Attendance Roster */}
         <div className="lg:col-span-7 space-y-4">
           <div className="relative">
-            <Search className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#6E7A72]" />
+            <Search className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#687078]" />
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -224,9 +224,9 @@ export function AdminAttendanceClient({
             />
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-[#26372C] bg-[#101B14]">
+          <div className="overflow-x-auto rounded-2xl border border-[#23272B] bg-[#131619]">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#26372C] bg-[#0A120D] text-[11px] uppercase text-[#A3ADA5]">
+              <thead className="border-b border-[#23272B] bg-[#0E1012] text-[11px] uppercase text-[#9BA3AB]">
                 <tr>
                   <th className="px-4 py-3">Reg Code</th>
                   <th className="px-4 py-3">Participant</th>
@@ -235,13 +235,13 @@ export function AdminAttendanceClient({
                   {canOverride && <th className="px-4 py-3 text-right">Manual</th>}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#26372C]">
+              <tbody className="divide-y divide-[#23272B]">
                 {filteredRegs.slice(0, 60).map((r) => (
                   <tr key={r.id}>
                     <td className="px-4 py-3 font-mono text-white">{r.registration_code}</td>
                     <td className="px-4 py-3">
                       <span className="font-semibold text-white">{r.student_name}</span>
-                      <span className="block text-[#A3ADA5]">{r.student_dept}</span>
+                      <span className="block text-[#9BA3AB]">{r.student_dept}</span>
                     </td>
                     <td className="px-4 py-3 text-zinc-300">{r.event_title}</td>
                     <td className="px-4 py-3">

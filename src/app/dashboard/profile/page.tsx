@@ -21,30 +21,30 @@ export default async function StudentProfilePage() {
 
   return (
     <div className="space-y-10">
-      <div className="border-b border-[#26372C] pb-6">
+      <div className="border-b border-[#23272B] pb-6">
         <h1 className="font-[family-name:var(--font-space-grotesk)] text-3xl font-black text-white">
           Profile & Helpdesk Support
         </h1>
-        <p className="text-sm text-[#A3ADA5]">
+        <p className="text-sm text-[#9BA3AB]">
           Keep your student details accurate for certificates and attendance verification.
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <div className="lg:col-span-7 rounded-2xl border border-[#26372C] bg-[#101B14] p-6">
+        <div className="lg:col-span-7 rounded-2xl border border-[#23272B] bg-[#131619] p-6">
           <h2 className="text-lg font-bold text-white mb-5">Student Information</h2>
           <ProfileFormClient profile={profile} email={user.email ?? ""} />
         </div>
 
         <div className="lg:col-span-5 space-y-6">
-          <div className="rounded-2xl border border-[#26372C] bg-[#101B14] p-6 space-y-4">
+          <div className="rounded-2xl border border-[#23272B] bg-[#131619] p-6 space-y-4">
             <h2 className="text-lg font-bold text-white">My Helpdesk Tickets</h2>
             {!tickets || tickets.length === 0 ? (
-              <p className="text-xs text-[#A3ADA5]">No support queries submitted yet.</p>
+              <p className="text-xs text-[#9BA3AB]">No support queries submitted yet.</p>
             ) : (
               <div className="space-y-3">
                 {tickets.map((t) => (
-                  <div key={t.id} className="rounded-xl border border-[#26372C] bg-[#0A120D] p-3.5 space-y-1.5">
+                  <div key={t.id} className="rounded-xl border border-[#23272B] bg-[#0E1012] p-3.5 space-y-1.5">
                     <div className="flex items-center justify-between">
                       <span className="font-mono text-xs text-zinc-400">{t.ticket_code}</span>
                       <Badge
@@ -58,7 +58,7 @@ export default async function StudentProfilePage() {
                     </div>
                     <p className="text-sm font-bold text-white">{t.subject}</p>
                     {t.resolution_response && (
-                      <p className="text-xs text-emerald-300 border-t border-[#26372C] pt-2">
+                      <p className="text-xs text-emerald-300 border-t border-[#23272B] pt-2">
                         Reply: {t.resolution_response}
                       </p>
                     )}
@@ -68,7 +68,7 @@ export default async function StudentProfilePage() {
             )}
           </div>
 
-          <div className="rounded-2xl border border-[#26372C] bg-[#101B14] p-6">
+          <div className="rounded-2xl border border-[#23272B] bg-[#131619] p-6">
             <h2 className="text-lg font-bold text-white mb-4">Submit New Query</h2>
             <HelpdeskForm
               defaultName={profile?.full_name ?? ""}

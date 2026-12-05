@@ -22,12 +22,12 @@ export function HelpdeskForm({ defaultName = "", defaultEmail = "", events = [] 
 
   if (state?.ticketCode) {
     return (
-      <div className="rounded-2xl border border-[#00C853]/60 bg-[#0A120D] p-6 space-y-3 text-center">
-        <CheckCircle2 className="mx-auto h-10 w-10 text-[#39FF88]" />
+      <div className="rounded-2xl border border-[#00A859]/60 bg-[#0E1012] p-6 space-y-3 text-center">
+        <CheckCircle2 className="mx-auto h-10 w-10 text-[#34D399]" />
         <h3 className="text-lg font-bold text-[#F5F7F5]">Helpdesk Ticket Submitted</h3>
-        <p className="text-sm text-[#AEB8B1]">
+        <p className="text-sm text-[#B8C0C8]">
           Your reference code is{" "}
-          <span className="font-mono font-bold text-[#39FF88]">{state.ticketCode}</span>. Our
+          <span className="font-mono font-bold text-[#34D399]">{state.ticketCode}</span>. Our
           organising team will review and respond shortly.
         </p>
       </div>
@@ -40,13 +40,13 @@ export function HelpdeskForm({ defaultName = "", defaultEmail = "", events = [] 
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="space-y-1.5">
-          <label className="text-xs font-semibold uppercase tracking-wider text-[#A3ADA5]">
+          <label className="text-xs font-semibold uppercase tracking-wider text-[#9BA3AB]">
             Your Name *
           </label>
           <Input name="requester_name" defaultValue={defaultName} required placeholder="Full name" />
         </div>
         <div className="space-y-1.5">
-          <label className="text-xs font-semibold uppercase tracking-wider text-[#A3ADA5]">
+          <label className="text-xs font-semibold uppercase tracking-wider text-[#9BA3AB]">
             Email Address *
           </label>
           <Input

@@ -4,7 +4,7 @@ export function Skeleton({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "animate-pulse rounded-xl bg-gradient-to-r from-[#0A120D] via-[#16231A] to-[#0A120D]",
+        "animate-pulse rounded-xl bg-gradient-to-r from-[#0E1012] via-[#1A1E22] to-[#0E1012]",
         className
       )}
     />
